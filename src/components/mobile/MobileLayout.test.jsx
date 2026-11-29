@@ -85,6 +85,15 @@ test('carousel: next/prev loop and pager label updates', () => {
   expect(tileTitle()).toBe('Cairn');
 });
 
+test('the pager status region announces the new position as text', () => {
+  renderLayout();
+  const status = screen.getByRole('status');
+  expect(within(status).getByText('1 of 7')).toBeInTheDocument();
+  next();
+  expect(within(status).getByText('2 of 7')).toBeInTheDocument();
+  expect(within(status).queryByText('1 of 7')).not.toBeInTheDocument();
+});
+
 test('changing selector resets to the first tile', () => {
   renderLayout();
   next();

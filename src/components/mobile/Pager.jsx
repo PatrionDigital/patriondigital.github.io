@@ -27,6 +27,8 @@ export default function Pager({ index, total, onPrev, onNext }) {
         aria-label={`${index + 1} of ${total}`}
         className="inline-flex min-w-[72px] items-center justify-center gap-1.5 font-mono text-[17px] font-medium"
       >
+        {/* Live regions announce their content, not their label. */}
+        <span className="sr-only">{`${index + 1} of ${total}`}</span>
         <span aria-hidden="true" className="inline-flex">
           <NumberFlow value={index + 1} />
         </span>

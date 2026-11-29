@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, test, vi } from 'vitest';
 import Carousel from './Carousel';
 import Pager from './Pager';
@@ -89,7 +89,8 @@ test('Pager renders NumberFlow for the current number, then / total', () => {
   render(<Pager index={4} total={7} onPrev={onPrev} onNext={onNext} />);
   const label = screen.getByLabelText('5 of 7');
   expect(screen.getByTestId('number-flow')).toHaveTextContent('5');
-  expect(label).toHaveTextContent('5/ 7');
+  expect(label).toHaveTextContent('5 of 75/ 7');
+  expect(within(label).getByText('5 of 7')).toHaveClass('sr-only');
   fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
   fireEvent.click(screen.getByRole('button', { name: 'Next' }));
   expect(onPrev).toHaveBeenCalledTimes(1);
