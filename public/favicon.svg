@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#001489" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <polygon points="47,25 31,19 12,17 5,21 11,28 31,30 47,30"/>
+  <polygon points="47,32 32,34 13,39 8,44 14,47 32,43 47,36"/>
+  <polygon transform="translate(100 0) scale(-1 1)" points="47,25 31,19 12,17 5,21 11,28 31,30 47,30"/>
+  <polygon transform="translate(100 0) scale(-1 1)" points="47,32 32,34 13,39 8,44 14,47 32,43 47,36"/>
+  <polygon points="50,11 53.5,13 53.5,17.5 50,19.5 46.5,17.5 46.5,13"/>
+  <polygon points="50,21 54,27 50,35 46,27"/>
+  <polygon points="48.2,36 51.8,36 50.9,92 49.1,92"/>
+</svg>
