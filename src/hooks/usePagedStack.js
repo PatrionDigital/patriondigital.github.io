@@ -27,13 +27,14 @@ function scrollEl(el, top, behavior) {
   else el.scrollTop = top;
 }
 
-export function usePagedStack({ count, resetKey, initialAnchor = 0, reducedMotion = false }) {
-  const [state, setState] = useState(() => resetState(0, count, resetKey, initialAnchor));
+export function usePagedStack({ count, resetKey, reducedMotion = false }) {
+  const [state, setState] = useState(() => resetState(0, count, resetKey, 0));
 
-  // A new filter rebuilds the pages from page 1 (or from the card being jumped to).
+  // A new filter rebuilds the pages from page 1, or from the card primed by
+  // startAt (a jump to a card the old filter hid). The primed card is used once.
   let current = state;
   if (state.key !== resetKey) {
-    current = resetState(state.panelH, count, resetKey, initialAnchor);
+    current = resetState(state.panelH, count, resetKey, state.primed ?? 0);
     setState(current);
   }
 
@@ -86,15 +87,20 @@ export function usePagedStack({ count, resetKey, initialAnchor = 0, reducedMotio
     [layout],
   );
 
+  // Smooth unless reduced motion; `behavior: 'auto'` forces a jump.
   const goPage = useCallback(
-    (n) => {
+    (n, behavior) => {
       const target = clampPage(n, layout.pageCount);
-      scrollEl(elRef.current, layout.stickAt[target] ?? 0, reducedMotion ? 'auto' : 'smooth');
+      const how = behavior ?? (reducedMotion ? 'auto' : 'smooth');
+      scrollEl(elRef.current, layout.stickAt[target] ?? 0, how);
     },
     [layout, reducedMotion],
   );
 
   const goToIndex = useCallback((index) => goPage(Math.floor(index / layout.perPage)), [goPage, layout]);
 
-  return { layout, page, attach, onScroll, goPage, goToIndex };
+  // Call alongside the change of resetKey: the rebuilt pages start at `index`.
+  const startAt = useCallback((index) => setState((s) => ({ ...s, primed: index })), []);
+
+  return { layout, page, attach, onScroll, goPage, goToIndex, startAt };
 }

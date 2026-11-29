@@ -36,26 +36,72 @@ function filterCredits(list, filter) {
   return filter === 'all' ? list : list.filter((c) => c.company === filter);
 }
 
+function initialView() {
+  return {
+    section: 'works',
+    index: { works: 0, credits: 0 },
+    openCredit: null,
+    // the route this view last followed
+    synced: { filter: 'all', workSlug: null },
+  };
+}
+
+// Follow the hash route: a new works filter starts the carousel at its first
+// tile; a work route (deep link, Open →, Back/Forward) shows Works with that
+// work's item page, the carousel on its tile so "← Works" lands there.
+function followRoute(view, route) {
+  let index = view.index;
+  let { section, openCredit } = view;
+  if (route.filter !== view.synced.filter) index = { ...index, works: 0 };
+  if (route.workSlug && route.workSlug !== view.synced.workSlug) {
+    const at = filterWorks(works, route.filter).findIndex((w) => w.slug === route.workSlug);
+    if (at >= 0) index = { ...index, works: at };
+    section = 'works';
+    openCredit = null;
+  }
+  return { section, index, openCredit, synced: { filter: route.filter, workSlug: route.workSlug } };
+}
+
 // The phone screen: header band, content area, selector and bottom bar. The
 // page never scrolls; only the Contact list and item pages scroll inside.
-export default function MobileLayout() {
-  const [section, setSection] = useState('works');
-  const [worksFilter, setWorksFilter] = useState('all');
+// The works filter and the open work come from the hash route (as on
+// desktop), so links work and Back closes an item page; Credits and Contact
+// stay out of the URL.
+export default function MobileLayout({ route, setRoute }) {
   const [creditsFilter, setCreditsFilter] = useState('all');
-  const [index, setIndex] = useState({ works: 0, credits: 0 });
-  const [openItem, setOpenItem] = useState(null);
+  const [viewState, setView] = useState(() => followRoute(initialView(), route));
+  let view = viewState;
+  if (view.synced.filter !== route.filter || view.synced.workSlug !== route.workSlug) {
+    view = followRoute(view, route);
+    setView(view);
+  }
+  const { section, index, openCredit } = view;
+  const worksFilter = route.filter;
+  const openWork =
+    section === 'works' && route.workSlug ? works.find((w) => w.slug === route.workSlug) : null;
+  const openItem = openCredit
+    ? { type: 'credit', credit: openCredit }
+    : openWork
+      ? { type: 'work', work: openWork }
+      : null;
+  const openKey = openCredit
+    ? `credit:${openCredit.company}-${openCredit.title}`
+    : openWork
+      ? `work:${openWork.slug}`
+      : null;
+
   const carouselRef = useRef(null);
   const wasOpen = useRef(false);
 
   // Hand focus back to the carousel when an item page closes.
   useEffect(() => {
-    if (openItem) {
+    if (openKey) {
       wasOpen.current = true;
     } else if (wasOpen.current) {
       wasOpen.current = false;
       carouselRef.current?.focus({ preventScroll: true });
     }
-  }, [openItem]);
+  }, [openKey]);
 
   const inCarousel = section === 'works' || section === 'credits';
   const filter = section === 'works' ? worksFilter : creditsFilter;
@@ -66,25 +112,29 @@ export default function MobileLayout() {
         ? filterCredits(credits, creditsFilter)
         : [];
 
+  const closeWork = () => setRoute({ filter: route.filter, workSlug: null });
+
   const selectSection = (key) => {
     wasOpen.current = false;
-    setOpenItem(null);
-    setSection(key);
+    if (route.workSlug) closeWork();
+    setView((v) => ({ ...v, section: key, openCredit: null }));
   };
 
   const changeFilter = (key) => {
-    if (section === 'works') setWorksFilter(key);
+    if (section === 'works') setRoute({ filter: key, workSlug: null });
     else setCreditsFilter(key);
-    setIndex((current) => ({ ...current, [section]: 0 }));
+    setView((v) => ({ ...v, index: { ...v.index, [section]: 0 } }));
   };
 
-  const setSectionIndex = (i) => setIndex((current) => ({ ...current, [section]: i }));
+  const setSectionIndex = (i) => setView((v) => ({ ...v, index: { ...v.index, [section]: i } }));
 
   const renderItem =
     section === 'works'
-      ? (work) => <WorkTile work={work} onOpen={() => setOpenItem({ type: 'work', work })} />
+      ? (work) => (
+          <WorkTile work={work} onOpen={() => setRoute({ filter: route.filter, workSlug: work.slug })} />
+        )
       : (credit) => (
-          <CreditTile credit={credit} onOpen={() => setOpenItem({ type: 'credit', credit })} />
+          <CreditTile credit={credit} onOpen={() => setView((v) => ({ ...v, openCredit: credit }))} />
         );
 
   const getKey =
@@ -125,7 +175,11 @@ export default function MobileLayout() {
           <MobileItemPage
             item={openItem}
             backLabel={TITLES[section]}
-            onBack={() => setOpenItem(null)}
+            onBack={
+              openItem.type === 'work'
+                ? closeWork
+                : () => setView((v) => ({ ...v, openCredit: null }))
+            }
           />
         )}
       </main>

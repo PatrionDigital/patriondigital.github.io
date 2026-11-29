@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 
 const FILTERS = ['games', 'tools'];
-const WORK_PREFIX = '#/work/';
 const DEFAULT_ROUTE = { filter: 'all', workSlug: null };
+// `#/work/<slug>` (All) or `#games/work/<slug>`, `#tools/work/<slug>`: an item
+// page opened from a filtered list keeps that filter, so its siblings and
+// "← All work" stay within it.
+const WORK_ROUTE = /^#([^/]*)\/work\/(.*)$/;
 
 function decode(value) {
   try {
@@ -12,20 +15,23 @@ function decode(value) {
   }
 }
 
+const filterOf = (name) => (FILTERS.includes(name) ? name : 'all');
+
 export function parseHash(hash, knownSlugs) {
   const raw = decode(hash ?? '');
   if (raw === null || raw === '' || raw === '#') return DEFAULT_ROUTE;
-  if (raw.startsWith(WORK_PREFIX)) {
-    const slug = raw.slice(WORK_PREFIX.length);
-    return { filter: 'all', workSlug: knownSlugs.includes(slug) ? slug : null };
+  const work = WORK_ROUTE.exec(raw);
+  if (work) {
+    const [, filter, slug] = work;
+    return { filter: filterOf(filter), workSlug: knownSlugs.includes(slug) ? slug : null };
   }
-  const name = raw.replace(/^#/, '');
-  return { filter: FILTERS.includes(name) ? name : 'all', workSlug: null };
+  return { filter: filterOf(raw.replace(/^#/, '')), workSlug: null };
 }
 
 export function toHash({ filter, workSlug }) {
-  if (workSlug) return `${WORK_PREFIX}${workSlug}`;
-  if (filter && filter !== 'all') return `#${filter}`;
+  const filtered = filter && filter !== 'all';
+  if (workSlug) return `#${filtered ? filter : ''}/work/${workSlug}`;
+  if (filtered) return `#${filter}`;
   return '';
 }
 
@@ -52,8 +58,11 @@ export function useHashRoute(knownSlugs) {
     (next) => {
       const slugs = slugsKey ? slugsKey.split('\n') : [];
       const hash = toHash(next);
-      const url = hash || window.location.pathname + window.location.search;
-      window.history.pushState(null, '', url);
+      // Re-picking the current filter (or route) adds no history entry.
+      if (hash !== window.location.hash) {
+        const url = hash || window.location.pathname + window.location.search;
+        window.history.pushState(null, '', url);
+      }
       setRouteState(parseHash(hash, slugs));
     },
     [slugsKey],

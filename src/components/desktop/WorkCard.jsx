@@ -69,6 +69,7 @@ export default function WorkCard({ work, titleOf, detailsHref, onDetails, onJump
           <PlayButton work={work} />
           <a
             href={detailsHref}
+            data-part="details"
             onClick={details}
             className="inline-flex min-h-10 items-center rounded-[2px] bg-surface px-3.5 text-sm font-semibold text-ink no-underline"
             style={{ border: '1.5px solid var(--c-ink)' }}

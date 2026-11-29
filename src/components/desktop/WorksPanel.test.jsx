@@ -256,15 +256,82 @@ test('reduced motion: pager jumps without smooth scrolling and pages never shrin
   expect(sheets[0].style.transform).toBe('none');
 });
 
-test('Details opens the item page (the hash route resets the filter); back returns to the list', () => {
+test('Details from a filter keeps it: siblings walk the filter; back returns to it', () => {
   window.history.replaceState(null, '', '/#tools');
   render(<Harness />);
   fireEvent.click(within(card('tumbler')).getByRole('link', { name: /details/i }));
+  expect(window.location.hash).toBe('#tools/work/tumbler');
   expect(screen.getByRole('heading', { level: 2, name: 'Tumbler' })).toBeInTheDocument();
-  expect(screen.getByText('2 of 7')).toBeInTheDocument();
-  expect(screen.queryByRole('button', { name: 'All 7' })).toBeNull();
+  expect(screen.getByText('1 of 5')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Tools 5' })).toBeNull();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Clutch →' }));
+  expect(window.location.hash).toBe('#tools/work/clutch');
+  expect(screen.getByText('2 of 5')).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: '← All work' }));
+  expect(window.location.hash).toBe('#tools');
+  expect(screen.getByRole('button', { name: 'Tools 5' })).toHaveAttribute('aria-pressed', 'true');
+  expect(card('clutch')).toBeTruthy();
+});
+
+test('the Details link points at the filtered work route', () => {
+  window.history.replaceState(null, '', '/#games');
+  render(<Harness />);
+  expect(within(card('chameleons')).getByRole('link', { name: /details/i })).toHaveAttribute(
+    'href',
+    '#games/work/chameleons',
+  );
+});
+
+test('closing an item page returns focus to its card, on the page holding it', () => {
+  window.history.replaceState(null, '', '/#tools');
+  render(<Harness />);
+  expect(screen.getByText('Page 1 of 2')).toBeInTheDocument();
+  fireEvent.click(within(card('tumbler')).getByRole('link', { name: /details/i }));
+  // walk to Cairn, the 5th tool: page 2 at 3 cards per page
+  for (const name of ['Clutch →', 'Gantry →', 'Mortise →', 'Cairn →']) {
+    fireEvent.click(screen.getByRole('button', { name }));
+  }
+  fireEvent.click(screen.getByRole('button', { name: '← All work' }));
+  expect(within(card('cairn')).getByRole('link', { name: /details/i })).toHaveFocus();
+  expect(screen.getByText('Page 2 of 2')).toBeInTheDocument();
+});
+
+test('focusing a card on a covered page brings that page back', () => {
+  render(<Harness />);
+  fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+  expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+  scrollTo.mockClear();
+  act(() => {
+    within(card('lucky-line')).getByRole('link', { name: /details/i }).focus();
+  });
+  expect(scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: 'auto' });
+  expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
+
+  // focus within the page already on screen does not scroll
+  scrollTo.mockClear();
+  act(() => {
+    within(card('tumbler')).getByRole('link', { name: /details/i }).focus();
+  });
+  expect(scrollTo).not.toHaveBeenCalled();
+});
+
+test('a jump target is forgotten once used', () => {
+  render(<Harness />);
+  fireEvent.click(screen.getByRole('button', { name: 'Games 2' }));
+  fireEvent.click(within(card('lucky-line')).getByRole('link', { name: 'Clutch' }));
+  expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+
+  // Back to Games, then forward to All: the old jump must not replay.
+  act(() => {
+    window.history.replaceState(null, '', '/#games');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+  act(() => {
+    window.history.replaceState(null, '', '/');
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
   expect(screen.getByRole('button', { name: 'All 7' })).toHaveAttribute('aria-pressed', 'true');
-  expect(card('tumbler')).toBeTruthy();
+  expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
 });

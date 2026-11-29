@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, expect, test, vi } from 'vitest';
 import { ThemeProvider } from '@/theme/ThemeProvider';
+import { works } from '@/content';
+import { useHashRoute } from '@/lib/route';
 import MobileLayout from './MobileLayout';
 
 // NumberFlow is a custom element with a shadow root; jsdom can't read its digits.
@@ -8,15 +10,23 @@ vi.mock('@number-flow/react', () => ({
   default: ({ value }) => <span data-testid="number-flow">{value}</span>,
 }));
 
+const slugs = works.map((w) => w.slug);
+
+function Harness() {
+  const [route, setRoute] = useHashRoute(slugs);
+  return <MobileLayout route={route} setRoute={setRoute} />;
+}
+
 function renderLayout() {
   return render(
     <ThemeProvider>
-      <MobileLayout />
+      <Harness />
     </ThemeProvider>,
   );
 }
 
 beforeEach(() => {
+  window.history.replaceState(null, '', '/');
   window.localStorage.clear();
   document.documentElement.removeAttribute('data-theme');
 });

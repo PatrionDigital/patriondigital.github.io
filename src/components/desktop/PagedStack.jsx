@@ -5,8 +5,10 @@ import { SCROLL_PAD_BOTTOM, STACK_DEFAULTS, SHEET_GAP, stackStyle } from '@/lib/
 const MotionSection = motion.section;
 
 // One page: a sticky sheet that peeks out above the pages rolled up over it,
-// shrinking towards 0.94 as the next page covers it.
-function Sheet({ index, pageCount, layout, scrollY, reducedMotion, children }) {
+// shrinking towards 0.94 as the next page covers it. Focus moving into a page
+// that isn't on screen (Tab from a later page, say) brings that page back,
+// since a covered page counts as in view and the browser won't scroll to it.
+function Sheet({ index, pageCount, layout, scrollY, reducedMotion, onFocusPage, children }) {
   const { top, zIndex } = stackStyle(index, 0);
   const isLast = index === pageCount - 1;
   const start = layout.stickAt[index];
@@ -20,6 +22,7 @@ function Sheet({ index, pageCount, layout, scrollY, reducedMotion, children }) {
   return (
     <MotionSection
       aria-label={`Page ${index + 1} of ${pageCount}`}
+      onFocusCapture={() => onFocusPage(index)}
       className="box-border flex flex-none flex-col gap-3 rounded-[4px] bg-sheet"
       style={{
         position: 'sticky',
@@ -41,7 +44,10 @@ function Sheet({ index, pageCount, layout, scrollY, reducedMotion, children }) {
 
 // The scrolling column of pages. `stack` comes from usePagedStack.
 export default function PagedStack({ pages, stack, reducedMotion, renderCard }) {
-  const { layout, attach, onScroll } = stack;
+  const { layout, page, attach, onScroll, goPage } = stack;
+  const onFocusPage = (index) => {
+    if (index !== page) goPage(index, 'auto');
+  };
   const containerRef = useRef(null);
   const { scrollY } = useScroll({ container: containerRef });
 
@@ -73,6 +79,7 @@ export default function PagedStack({ pages, stack, reducedMotion, renderCard }) 
           layout={layout}
           scrollY={scrollY}
           reducedMotion={reducedMotion}
+          onFocusPage={onFocusPage}
         >
           {items.map(renderCard)}
         </Sheet>

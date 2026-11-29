@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { Gamepad2, Wrench } from 'lucide-react';
 import { works } from '@/content';
 import { filterWorks } from '@/lib/works';
@@ -86,41 +86,48 @@ export default function WorksPanel({ route, setRoute }) {
   const reducedMotion = useReducedMotion();
   const shown = useMemo(() => filterWorks(works, route.filter), [route.filter]);
 
-  // A Built with / Used in link to a card the filter hides switches to All and
-  // starts the rebuilt list at that card.
-  const [pendingJump, setPendingJump] = useState(null);
-  const jumpIndex = pendingJump ? shown.findIndex((w) => w.slug === pendingJump) : -1;
-
-  const stack = usePagedStack({
-    count: shown.length,
-    resetKey: route.filter,
-    initialAnchor: Math.max(0, jumpIndex),
-    reducedMotion,
-  });
-  const { layout, page, goPage, goToIndex } = stack;
+  const stack = usePagedStack({ count: shown.length, resetKey: route.filter, reducedMotion });
+  const { layout, page, goPage, goToIndex, startAt } = stack;
   const pages = useMemo(() => paginate(shown, layout.perPage), [shown, layout.perPage]);
 
-  const pickFilter = (filter) => {
-    setPendingJump(null);
-    setRoute({ filter, workSlug: null });
-  };
+  // When an item page closes, focus goes back to its card's Details link
+  // (the page holding the card comes back with it; see PagedStack).
+  const lastOpened = useRef(null);
+  useEffect(() => {
+    if (route.workSlug) {
+      lastOpened.current = route.workSlug;
+      return;
+    }
+    const slug = lastOpened.current;
+    lastOpened.current = null;
+    if (!slug) return;
+    document
+      .getElementById(`card-${slug}`)
+      ?.querySelector('[data-part="details"]')
+      ?.focus({ preventScroll: true });
+  }, [route.workSlug]);
+
+  const pickFilter = (filter) => setRoute({ filter, workSlug: null });
 
   const openDetails = useCallback(
     (workSlug) => setRoute({ ...route, workSlug }),
     [route, setRoute],
   );
 
+  // A Built with / Used in link to a card the filter hides switches to All and
+  // starts the rebuilt list at that card (once: a later return to All via
+  // Back/Forward starts from page 1).
   const jumpTo = useCallback(
     (slug) => {
       const index = shown.findIndex((w) => w.slug === slug);
       if (index >= 0) {
         goToIndex(index);
       } else {
-        setPendingJump(slug);
+        startAt(Math.max(0, works.findIndex((w) => w.slug === slug)));
         setRoute({ filter: 'all', workSlug: null });
       }
     },
-    [shown, goToIndex, setRoute],
+    [shown, goToIndex, startAt, setRoute],
   );
 
   const current = route.workSlug ? works.find((w) => w.slug === route.workSlug) : null;

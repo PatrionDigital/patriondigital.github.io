@@ -7,12 +7,14 @@ import MobileLayout from '@/components/mobile/MobileLayout';
 
 const knownSlugs = works.map((w) => w.slug);
 
-function Desktop() {
-  const [route, setRoute] = useHashRoute(knownSlugs);
-  return <DesktopLayout panel={<WorksPanel route={route} setRoute={setRoute} />} />;
-}
-
+// One hash route for both layouts, so a link (or a resize across the
+// breakpoint) shows the same filter and item on desktop and phone.
 export default function App() {
   const isDesktop = useMediaQuery('(min-width: 1024px)');
-  return isDesktop ? <Desktop /> : <MobileLayout />;
+  const [route, setRoute] = useHashRoute(knownSlugs);
+  return isDesktop ? (
+    <DesktopLayout panel={<WorksPanel route={route} setRoute={setRoute} />} />
+  ) : (
+    <MobileLayout route={route} setRoute={setRoute} />
+  );
 }
