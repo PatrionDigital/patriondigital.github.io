@@ -11,7 +11,7 @@ vi.mock('@number-flow/react', () => ({
 
 const ITEMS = ['Alpha', 'Beta', 'Gamma'];
 
-function Harness({ items = ITEMS, start = 0, onChange }) {
+function Harness({ items = ITEMS, start = 0, onChange, renderItem = (item) => <h3>{item}</h3> }) {
   const [index, setIndex] = useState(start);
   return (
     <Carousel
@@ -23,7 +23,7 @@ function Harness({ items = ITEMS, start = 0, onChange }) {
         setIndex(i);
       }}
       getKey={(item) => item}
-      renderItem={(item) => <h3>{item}</h3>}
+      renderItem={renderItem}
     />
   );
 }
@@ -57,6 +57,24 @@ test('ArrowLeft and ArrowRight move when the carousel has focus', () => {
   fireEvent.keyDown(region, { key: 'ArrowLeft' });
   fireEvent.keyDown(region, { key: 'ArrowLeft' });
   expect(screen.getByLabelText('3 of 3')).toBeInTheDocument();
+});
+
+test('arrow keys pressed inside a tile keep focus on the carousel', () => {
+  render(
+    <Harness
+      renderItem={(item) => (
+        <div>
+          <h3>{item}</h3>
+          <button type="button">{`Open ${item}`}</button>
+        </div>
+      )}
+    />,
+  );
+  const open = screen.getByRole('button', { name: 'Open Alpha' });
+  open.focus();
+  fireEvent.keyDown(open, { key: 'ArrowRight' });
+  expect(screen.getByLabelText('2 of 3')).toBeInTheDocument();
+  expect(screen.getByRole('region', { name: 'Things' })).toHaveFocus();
 });
 
 test('a left swipe advances, a right swipe goes back', () => {

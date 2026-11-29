@@ -86,13 +86,13 @@ export default function Carousel({
   };
 
   const onKeyDown = (event) => {
-    if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      go(1);
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      go(-1);
-    }
+    const delta = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+    if (!delta) return;
+    event.preventDefault();
+    // Pressed from inside a tile: that tile is about to unmount, so keep
+    // focus on the carousel rather than letting it fall to <body>.
+    if (event.target !== event.currentTarget) event.currentTarget.focus({ preventScroll: true });
+    go(delta);
   };
 
   if (total === 0) return null;
