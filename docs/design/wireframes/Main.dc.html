@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>patrion.xyz · desktop wireframe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; color: {{ t.ink }}; background: {{ t.ground }}; box-sizing: border-box; font-size: 15px; line-height: 1.5; {{ shell.root }}">
+  <div style="width: 100%; max-width: 1280px; margin: 0 auto; box-sizing: border-box; display: flex; {{ shell.row }}">
+
+    <aside style="min-width: 0; display: flex; flex-direction: column; box-sizing: border-box; background: {{ sb.bg }}; color: {{ sb.ink }}; {{ shell.aside }}">
+      <div style="flex: none; display: flex; flex-direction: column; gap: 12px; padding-bottom: 16px">
+        <div style="display: flex; align-items: center; gap: 10px">
+          <svg aria-hidden="true" width="40" height="40" viewBox="0 0 100 100" fill="none" stroke-linejoin="round" stroke-linecap="round" style="flex: none">
+            <g stroke="{{ sb.accent }}" stroke-width="0.8">
+              <path vector-effect="non-scaling-stroke" d="M47 27.5L31 19M47 27.5L12 17M47 27.5L5 21M47 27.5L11 28M47 27.5L31 30M31 19L31 30M12 17L11 28M47 34L32 34M47 34L13 39M47 34L8 44M47 34L14 47M47 34L32 43M32 34L32 43M13 39L14 47"></path>
+              <path vector-effect="non-scaling-stroke" transform="translate(100 0) scale(-1 1)" d="M47 27.5L31 19M47 27.5L12 17M47 27.5L5 21M47 27.5L11 28M47 27.5L31 30M31 19L31 30M12 17L11 28M47 34L32 34M47 34L13 39M47 34L8 44M47 34L14 47M47 34L32 43M32 34L32 43M13 39L14 47"></path>
+            </g>
+            <g stroke="{{ sb.ink }}" stroke-width="1.5">
+              <polygon vector-effect="non-scaling-stroke" points="47,25 31,19 12,17 5,21 11,28 31,30 47,30"></polygon>
+              <polygon vector-effect="non-scaling-stroke" points="47,32 32,34 13,39 8,44 14,47 32,43 47,36"></polygon>
+              <polygon vector-effect="non-scaling-stroke" transform="translate(100 0) scale(-1 1)" points="47,25 31,19 12,17 5,21 11,28 31,30 47,30"></polygon>
+              <polygon vector-effect="non-scaling-stroke" transform="translate(100 0) scale(-1 1)" points="47,32 32,34 13,39 8,44 14,47 32,43 47,36"></polygon>
+              <polygon vector-effect="non-scaling-stroke" points="50,11 53.5,13 53.5,17.5 50,19.5 46.5,17.5 46.5,13"></polygon>
+              <polygon vector-effect="non-scaling-stroke" points="50,21 54,27 50,35 46,27"></polygon>
+              <polygon vector-effect="non-scaling-stroke" points="48.2,36 51.8,36 50.9,92 49.1,92"></polygon>
+            </g>
+          </svg>
+          <h1 style="margin: 0; font-size: 26px; line-height: 1.1; white-space: nowrap">Patrick Davis</h1>
+          <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1a62d6; color: #ffffff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">1</span>
+          <button type="button" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="margin-left: auto; width: 40px; height: 40px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 2px; border: 1.5px solid {{ sb.lineStrong }}; background: {{ sb.surface }}; color: {{ sb.accent }}; cursor: pointer; padding: 0">
+            <sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"></path></svg></sc-if>
+            <sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.9 4.9l1.4 1.4"></path><path d="M17.7 17.7l1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M6.3 17.7l-1.4 1.4"></path><path d="M19.1 4.9l-1.4 1.4"></path></svg></sc-if>
+          </button>
+        </div>
+      </div>
+
+      <div ref="{{ setBodyEl }}" style="position: relative; display: flex; flex-direction: column; gap: 16px; {{ shell.sideBody }}">
+        <div style="flex: none; display: flex; flex-direction: column; gap: 6px">
+          <p style="margin: 0; font-size: 16px">Technical game designer in Tokyo.<br>Twelve years at Square Enix.</p>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: {{ sb.accent }}">
+            <span>Open to consulting and part-time remote work.</span>
+            <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1a62d6; color: #ffffff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">2</span>
+          </div>
+        </div>
+
+        <sc-for list="{{ cos }}" as="co" hint-placeholder-count="2">
+          <section ref="{{ co.setRef }}" aria-label="{{ co.name }}" style="flex: none; background: {{ sb.surface }}; border: 1.5px solid {{ sb.line }}; border-radius: 3px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+              <h2 style="margin: 0; font-size: 15px">{{ co.name }}</h2>
+              <span style="color: {{ sb.muted }}; font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">{{ co.years }}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span style="font-size: 14px; font-weight: 600">{{ co.title }}</span>
+              <sc-if value="{{ co.first }}" hint-placeholder-val="{{ false }}">
+                <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1a62d6; color: #ffffff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">3</span>
+              </sc-if>
+            </div>
+            <sc-if value="{{ co.showRecent }}" hint-placeholder-val="{{ true }}">
+              <div style="border-left: 3px solid {{ sb.accent }}; padding-left: 10px; display: flex; flex-direction: column">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px">
+                  <span style="font-weight: 600">{{ co.recent.title }}</span>
+                  <span style="color: {{ sb.muted }}; font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">{{ co.recent.years }}</span>
+                </div>
+                <span style="font-size: 12px; color: {{ sb.muted }}">{{ co.recent.org }}</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ co.showInline }}" hint-placeholder-val="{{ false }}">
+              <sc-for list="{{ co.entries }}" as="e" hint-placeholder-count="3">
+                <div style="border-left: 2px solid {{ sb.line }}; padding-left: 10px; display: flex; flex-direction: column; gap: 2px">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px">
+                    <span style="font-weight: 600">{{ e.title }}</span>
+                    <span style="color: {{ sb.muted }}; font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">{{ e.years }}</span>
+                  </div>
+                  <span style="font-size: 12px; color: {{ sb.muted }}">{{ e.org }}</span>
+                  <p style="margin: 0; font-size: 13px; color: {{ sb.body2 }}">{{ e.blurb }}</p>
+                </div>
+              </sc-for>
+            </sc-if>
+            <button type="button" onClick="{{ co.toggle }}" aria-expanded="{{ co.expanded }}" style="align-self: flex-start; min-height: 32px; padding: 0 10px; border-radius: 2px; border: 1.5px solid {{ sb.accent }}; background: transparent; color: {{ sb.ink }}; font: inherit; font-size: 13px; cursor: pointer">{{ co.moreLabel }}</button>
+          </section>
+        </sc-for>
+
+        <sc-if value="{{ ov.show }}" hint-placeholder-val="{{ false }}">
+          <div role="region" aria-label="{{ ov.name }} experience" style="position: absolute; left: 0; right: 0; z-index: 5; background: {{ sb.surface }}; border: 1.5px solid {{ sb.lineStrong }}; border-radius: 3px; box-shadow: 0 12px 32px rgba(0, 8, 40, 0.35); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; transition: top 480ms cubic-bezier(0.22, 1, 0.36, 1), height 480ms cubic-bezier(0.22, 1, 0.36, 1); {{ ov.style }}">
+            <div style="flex: none; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-bottom: 1px solid {{ sb.line }}">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                <h2 style="margin: 0; font-size: 15px">{{ ov.name }} <span style="font-weight: 400; color: {{ sb.muted }}; font-size: 12px">· {{ ov.years }}</span></h2>
+                <button type="button" onClick="{{ ov.close }}" aria-expanded="true" style="min-height: 32px; padding: 0 10px; border-radius: 2px; border: 1.5px solid {{ sb.accent }}; background: transparent; color: {{ sb.ink }}; font: inherit; font-size: 13px; cursor: pointer">Show less</button>
+              </div>
+              <span style="font-size: 14px; font-weight: 600">{{ ov.title }}</span>
+            </div>
+            <div style="flex: 1 1 auto; min-height: 0; padding: 4px 14px 12px; {{ ov.listStyle }}">
+              <sc-for list="{{ ov.entries }}" as="e" hint-placeholder-count="5">
+                <div style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid {{ sb.line }}">
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px">
+                    <span style="font-weight: 700; font-size: 14px">{{ e.title }}</span>
+                    <span style="color: {{ sb.muted }}; font-family: 'IBM Plex Mono', monospace; font-size: 12px; white-space: nowrap">{{ e.years }}</span>
+                  </div>
+                  <span style="font-size: 12px; color: {{ sb.muted }}">{{ e.org }}</span>
+                  <p style="margin: 2px 0 0; font-size: 13px; color: {{ sb.body2 }}">{{ e.blurb }}</p>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+      <section style="flex: none; display: flex; flex-direction: column; gap: 6px; {{ shell.contact }}">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <h2 style="margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: {{ sb.muted }}">Contact</h2>
+          <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1a62d6; color: #ffffff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">4</span>
+        </div>
+        <a href="mailto:psd@patrion.xyz" style="display: flex; align-items: center; gap: 8px; min-height: 32px; color: {{ sb.ink }}; text-decoration: none; font-size: 14px">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+          <span style="text-decoration: underline; text-underline-offset: 2px">psd@patrion.xyz</span>
+        </a>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 12px; padding-top: 2px">          <a href="https://github.com/PatrionDigital" style="grid-area: 3 / 1; display: flex; align-items: center; gap: 7px; min-height: 32px; color: {{ sb.ink }}; text-decoration: none; font-size: 14px">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/patricksiondavis/" style="grid-area: 1 / 3; display: flex; align-items: center; gap: 7px; min-height: 32px; color: {{ sb.ink }}; text-decoration: none; font-size: 14px">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://x.com/patriondigital" style="grid-area: 1 / 1; display: flex; align-items: center; gap: 7px; min-height: 32px; color: {{ sb.ink }}; text-decoration: none; font-size: 14px">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.7 16H20L8.3 4z"></path><path d="M4 20l6.8-6.8"></path><path d="M20 4l-6.8 6.8"></path></svg>
+            <span>X</span>
+          </a>
+          <a href="https://bsky.app/profile/patrion.bsky.social" style="grid-area: 1 / 2; display: flex; align-items: center; gap: 7px; min-height: 32px; color: {{ sb.ink }}; text-decoration: none; font-size: 14px">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11C10.5 8 6.5 4 4 4c-1.5 0-1.5 2-1 5 .5 2.5 2 3.5 4.5 3.5-2.5.5-3.5 2-2 3.5 2 2 4.5-.5 6.5-5z"></path><path d="M12 11c1.5-3 5.5-7 8-7 1.5 0 1.5 2 1 5-.5 2.5-2 3.5-4.5 3.5 2.5.5 3.5 2 2 3.5-2 2-4.5-.5-6.5-5z"></path></svg>
+            <span>Bluesky</span>
+          </a>
+          <a href="https://www.youtube.com/@Patriondigital" style="grid-area: 2 / 1; display: flex; align-items: center; gap: 7px; min-height: 32px; color: {{ sb.ink }}; text-decoration: none; font-size: 14px">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="M10 15l5-3-5-3z"></path></svg>
+            <span>YouTube</span>
+          </a>
+          <a href="https://patriondigital.itch.io" style="grid-area: 2 / 2; display: flex; align-items: center; gap: 7px; min-height: 32px; color: {{ sb.ink }}; text-decoration: none; font-size: 14px">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4"></path><path d="M8 9v4"></path><path d="M15 12h.01"></path><path d="M18 10h.01"></path><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6C2.6 9.4 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.4A2 2 0 0 1 9.8 16h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.6-.7-7.3A4 4 0 0 0 17.3 5z"></path></svg>
+            <span>itch.io</span>
+          </a>
+          <a href="https://openupm.com/packages/?q=com.patriondigital" style="grid-area: 3 / 2; display: flex; align-items: center; gap: 7px; min-height: 32px; color: {{ sb.ink }}; text-decoration: none; font-size: 14px">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.7a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7z"></path><path d="M12 22V12"></path><path d="M3.3 7l7.7 4.7a2 2 0 0 0 2 0L20.7 7"></path><path d="M7.5 4.3l9 5.1"></path></svg>
+            <span>OpenUPM</span>
+          </a>
+        </div>
+      </section>
+      </div>
+    </aside>
+
+    <main style="min-width: 0; display: flex; flex-direction: column; gap: 16px; {{ shell.main }}">
+
+      <sc-if value="{{ inList }}" hint-placeholder-val="{{ true }}">
+        <div style="flex: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+          <div role="group" aria-label="Filter the work" style="display: inline-flex; border: 1.5px solid {{ t.lineStrong }}; border-radius: 2px; overflow: hidden">
+            <sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+              <button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="min-height: 40px; padding: 0 16px; border: none; font: inherit; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: {{ f.bg }}; color: {{ f.fg }}">
+                <sc-if value="{{ f.isGame }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ f.iconColor }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4"></path><path d="M8 9v4"></path><path d="M15 12h.01"></path><path d="M18 10h.01"></path><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6C2.6 9.4 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.4A2 2 0 0 1 9.8 16h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.6-.7-7.3A4 4 0 0 0 17.3 5z"></path></svg></sc-if>
+                <sc-if value="{{ f.isTool }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{ f.iconColor }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"></path></svg></sc-if>
+                <span>{{ f.label }}</span> <span style="opacity: 0.75; font-family: 'IBM Plex Mono', monospace; font-size: 12px">{{ f.count }}</span></button>
+            </sc-for>
+          </div>
+          <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1a62d6; color: #ffffff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">5</span>
+          <sc-if value="{{ pager.show }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; color: {{ t.muted }}">
+              <button type="button" onClick="{{ pager.prev }}" disabled="{{ pager.atStart }}" aria-label="Previous page" style="width: 40px; height: 40px; border-radius: 2px; border: 1.5px solid {{ t.lineStrong }}; background: {{ t.surface }}; color: {{ t.ink }}; font: inherit; font-size: 18px; cursor: pointer">‹</button>
+              <span aria-live="polite">{{ pager.label }}</span>
+              <button type="button" onClick="{{ pager.next }}" disabled="{{ pager.atEnd }}" aria-label="Next page" style="width: 40px; height: 40px; border-radius: 2px; border: 1.5px solid {{ t.lineStrong }}; background: {{ t.surface }}; color: {{ t.ink }}; font: inherit; font-size: 18px; cursor: pointer">›</button>
+            </div>
+          </sc-if>
+        </div>
+
+        <div ref="{{ setScrollEl }}" onScroll="{{ onScroll }}" style="display: flex; flex-direction: column; box-sizing: border-box; {{ shell.scroll }}">
+          <sc-for list="{{ pages }}" as="pg" hint-placeholder-count="1">
+            <section aria-label="{{ pg.label }}" style="display: flex; flex-direction: column; gap: 12px; box-sizing: border-box; {{ pg.style }}">
+              <sc-for list="{{ pg.cards }}" as="it" hint-placeholder-count="3">
+            <article id="{{ it.anchor }}" style="display: flex; gap: 18px; background: {{ t.surface }}; border: 1.5px solid {{ t.line }}; border-left: 5px solid {{ it.kindColor }}; border-radius: 3px; padding: 14px; box-sizing: border-box; {{ it.cardStyle }}">
+              <div style="background: {{ t.fill }}; border-radius: 2px; display: flex; align-items: center; justify-content: center; text-align: center; color: {{ t.muted }}; font-size: 12px; padding: 8px; box-sizing: border-box; white-space: pre-line; {{ it.mediaStyle }}">{{ it.media }}</div>
+              <div style="min-width: 0; display: flex; flex-direction: column; gap: 6px; {{ it.bodyStyle }}">
+                <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px">
+                  <span style="display: inline-flex; align-items: center; gap: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: {{ it.kindText }}; background: {{ it.kindColor }}; border-radius: 2px; padding: 1px 6px 1px 4px; align-self: center">
+                    <sc-if value="{{ it.isGame }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4"></path><path d="M8 9v4"></path><path d="M15 12h.01"></path><path d="M18 10h.01"></path><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6C2.6 9.4 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.4A2 2 0 0 1 9.8 16h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.6-.7-7.3A4 4 0 0 0 17.3 5z"></path></svg></sc-if>
+                    <sc-if value="{{ it.isTool }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"></path></svg></sc-if>
+                    {{ it.kind }}</span>
+                  <h3 style="margin: 0; font-size: 19px">{{ it.title }}</h3>
+                  <span style="font-size: 13px; color: {{ t.muted }}">{{ it.meta }}</span>
+                </div>
+                <p style="margin: 0; font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ it.blurb }}</p>
+                <sc-if value="{{ it.hasLinks }}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px">
+                    <span style="color: {{ t.muted }}">{{ it.linkLabel }}</span>
+                    <sc-for list="{{ it.linkList }}" as="l" hint-placeholder-count="2">
+                      <a href="{{ l.href }}" style="color: {{ t.ink }}">{{ l.name }}</a>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px">
+                  <sc-if value="{{ it.isGame }}" hint-placeholder-val="{{ true }}">
+                    <a href="{{ it.href }}" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 2px; background: {{ t.game }}; color: {{ t.onGame }}; text-decoration: none; font-size: 14px; font-weight: 600">Play free on itch.io</a>
+                  </sc-if>
+                  <sc-if value="{{ it.isPublicTool }}" hint-placeholder-val="{{ false }}">
+                    <a href="{{ it.href }}" style="min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 2px; background: {{ t.tool }}; color: {{ t.onTool }}; text-decoration: none; font-size: 14px; font-weight: 600">GitHub</a>
+                  </sc-if>
+                  <sc-if value="{{ it.isSoon }}" hint-placeholder-val="{{ false }}">
+                    <button type="button" disabled style="min-height: 40px; padding: 0 14px; border-radius: 2px; border: 1.5px dashed {{ t.lineStrong }}; background: {{ t.surface }}; color: {{ t.muted }}; font: inherit; font-size: 14px">Coming soon</button>
+                  </sc-if>
+                  <button type="button" onClick="{{ it.open }}" style="min-height: 40px; padding: 0 14px; border-radius: 2px; border: 1.5px solid {{ t.ink }}; background: {{ t.surface }}; color: {{ t.ink }}; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Details →</button>
+                  <sc-if value="{{ it.first }}" hint-placeholder-val="{{ false }}">
+                    <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1a62d6; color: #ffffff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">6</span>
+                  </sc-if>
+                </div>
+              </div>
+            </article>
+              </sc-for>
+            </section>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ inDetail }}" hint-placeholder-val="{{ false }}">
+        <div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap">
+          <button type="button" onClick="{{ backToList }}" style="min-height: 40px; padding: 0 14px; border-radius: 2px; border: 1.5px solid {{ t.lineStrong }}; background: {{ t.surface }}; color: {{ t.ink }}; font: inherit; font-size: 14px; cursor: pointer">← All work</button>
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: {{ t.muted }}">
+            <span>{{ det.position }}</span>
+            <span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; background: #1a62d6; color: #ffffff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center">7</span>
+          </span>
+        </div>
+
+        <div ref="{{ setDetailEl }}" style="box-sizing: border-box; transition: opacity 360ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1); {{ shell.scroll }}; {{ det.anim }}">
+          <article style="background: {{ t.surface }}; border: 1.5px solid {{ t.line }}; border-top: 5px solid {{ det.kindColor }}; border-radius: 3px; padding: 24px; display: flex; flex-direction: column; gap: 20px">
+            <div style="height: 280px; background: {{ t.fill }}; border-radius: 2px; display: flex; align-items: center; justify-content: center; text-align: center; color: {{ t.muted }}; font-size: 14px; white-space: pre-line">{{ det.hero }}</div>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+              <div style="display: flex; flex-direction: column; gap: 4px">
+                <div style="display: flex; align-items: baseline; gap: 8px">
+                  <span style="display: inline-flex; align-items: center; gap: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: {{ det.kindText }}; background: {{ det.kindColor }}; border-radius: 2px; padding: 2px 7px 2px 5px; align-self: center">
+                    <sc-if value="{{ det.isGame }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4"></path><path d="M8 9v4"></path><path d="M15 12h.01"></path><path d="M18 10h.01"></path><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6C2.6 9.4 2 14.5 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.4-1.4A2 2 0 0 1 9.8 16h4.4a2 2 0 0 1 1.4.6L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.5-.6-6.6-.7-7.3A4 4 0 0 0 17.3 5z"></path></svg></sc-if>
+                    <sc-if value="{{ det.isTool }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"></path></svg></sc-if>
+                    {{ det.kind }}</span>
+                  <h2 style="margin: 0; font-size: 30px; line-height: 1.1">{{ det.title }}</h2>
+                </div>
+                <span style="font-size: 14px; color: {{ t.muted }}">{{ det.meta }}</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                <sc-if value="{{ det.isGame }}" hint-placeholder-val="{{ true }}">
+                  <a href="{{ det.href }}" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 2px; background: {{ t.game }}; color: {{ t.onGame }}; text-decoration: none; font-size: 15px; font-weight: 600">Play free on itch.io</a>
+                </sc-if>
+                <sc-if value="{{ det.isPublicTool }}" hint-placeholder-val="{{ false }}">
+                  <a href="{{ det.href }}" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 2px; background: {{ t.tool }}; color: {{ t.onTool }}; text-decoration: none; font-size: 15px; font-weight: 600">GitHub</a>
+                  <button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 2px; border: 1.5px solid {{ t.ink }}; background: {{ t.surface }}; color: {{ t.ink }}; font: inherit; font-size: 14px; cursor: pointer">Copy install URL</button>
+                </sc-if>
+                <sc-if value="{{ det.isSoon }}" hint-placeholder-val="{{ false }}">
+                  <button type="button" disabled style="min-height: 44px; padding: 0 16px; border-radius: 2px; border: 1.5px dashed {{ t.lineStrong }}; background: {{ t.surface }}; color: {{ t.muted }}; font: inherit; font-size: 14px">Coming soon</button>
+                </sc-if>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+              <div style="flex: 999 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+                <sc-for list="{{ det.paras }}" as="p" hint-placeholder-count="2">
+                  <p style="margin: 0; font-size: 16px; line-height: 1.6">{{ p.t }}</p>
+                </sc-for>
+                <sc-if value="{{ det.hasFeatures }}" hint-placeholder-val="{{ false }}">
+                  <h3 style="margin: 8px 0 0; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: {{ t.muted }}">What it does</h3>
+                  <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
+                    <sc-for list="{{ det.features }}" as="ft" hint-placeholder-count="3">
+                      <li>{{ ft.t }}</li>
+                    </sc-for>
+                  </ul>
+                </sc-if>
+              </div>
+              <dl style="flex: 1 1 220px; margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; font-size: 14px; background: {{ t.ground }}; border-radius: 2px; padding: 14px">
+                <sc-for list="{{ det.facts }}" as="fa" hint-placeholder-count="4">
+                  <dt style="color: {{ t.muted }}">{{ fa.k }}</dt>
+                  <dd style="margin: 0">{{ fa.v }}</dd>
+                </sc-for>
+              </dl>
+            </div>
+
+            <sc-if value="{{ det.hasShots }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <h3 style="margin: 0; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: {{ t.muted }}">Screenshots</h3>
+                <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+                  <sc-for list="{{ det.shots }}" as="sh" hint-placeholder-count="4">
+                    <div style="height: 120px; background: {{ t.fill }}; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: {{ t.muted }}">{{ sh.t }}</div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ det.hasLinks }}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px">
+                <span style="color: {{ t.muted }}">{{ det.linkLabel }}</span>
+                <sc-for list="{{ det.linkList }}" as="l" hint-placeholder-count="2">
+                  <button type="button" onClick="{{ l.open }}" style="min-height: 36px; padding: 0 12px; border-radius: 2px; border: 1px solid {{ t.lineStrong }}; background: {{ t.surface }}; color: {{ t.ink }}; font: inherit; font-size: 13px; cursor: pointer">{{ l.name }} →</button>
+                </sc-for>
+              </div>
+            </sc-if>
+
+            <nav aria-label="Other work" style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid {{ t.fill }}; padding-top: 16px">
+              <sc-if value="{{ det.hasPrev }}" hint-placeholder-val="{{ true }}">
+                <button type="button" onClick="{{ det.goPrev }}" style="min-height: 44px; padding: 0 14px; border-radius: 2px; border: 1.5px solid {{ t.lineStrong }}; background: {{ t.surface }}; color: {{ t.ink }}; font: inherit; font-size: 14px; cursor: pointer">← {{ det.prevTitle }}</button>
+              </sc-if>
+              <span></span>
+              <sc-if value="{{ det.hasNext }}" hint-placeholder-val="{{ true }}">
+                <button type="button" onClick="{{ det.goNext }}" style="min-height: 44px; padding: 0 14px; border-radius: 2px; border: 1.5px solid {{ t.lineStrong }}; background: {{ t.surface }}; color: {{ t.ink }}; font: inherit; font-size: 14px; cursor: pointer">{{ det.nextTitle }} →</button>
+              </sc-if>
+            </nav>
+          </article>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+
+  <footer style="border-top: 1px solid {{ t.line }}; background: {{ t.footer }}; font-size: 13px; color: {{ t.muted }}; box-sizing: border-box; {{ shell.footer }}">
+    <div style="width: 100%; max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+      <span>© 2026 Patrion Digital</span>
+      <span style="display: flex; flex-wrap: wrap; gap: 14px">
+        <a href="mailto:psd@patrion.xyz" style="color: {{ t.muted }}">Email</a>
+        <a href="https://github.com/PatrionDigital" style="color: {{ t.muted }}">GitHub</a>
+        <a href="https://www.linkedin.com/in/patricksiondavis/" style="color: {{ t.muted }}">LinkedIn</a>
+        <a href="https://x.com/patriondigital" style="color: {{ t.muted }}">X</a>
+        <a href="https://bsky.app/profile/patrion.bsky.social" style="color: {{ t.muted }}">Bluesky</a>
+        <a href="https://www.youtube.com/@Patriondigital" style="color: {{ t.muted }}">YouTube</a>
+        <a href="https://patriondigital.itch.io" style="color: {{ t.muted }}">itch.io</a>
+      </span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"toolsReleased":{"editor":"boolean","default":false},"compact":{"editor":"boolean","default":false},"startDetail":{"editor":null},"startExpOpen":{"editor":null},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      theme: null,
+      filter: 'all',
+      detail: props.startDetail || null,
+      detailPhase: 'shown',
+      expCo: null,
+      expPhase: 'closed',
+      fromTop: 0,
+      fromH: 0,
+      bodyH: 0,
+      panelH: 0,
+      scrollTop: 0
+    };
+    this.scrollEl = null;
+    this.bodyEl = null;
+    this.coEls = {};
+    this.detailEl = null;
+    this.measure = () => {
+      if (this.scrollEl && this.scrollEl.clientHeight && this.scrollEl.clientHeight !== this.state.panelH) {
+        this.setState({ panelH: this.scrollEl.clientHeight });
+      }
+      if (this.state.expPhase === 'open' && this.bodyEl && Math.abs(this.bodyEl.clientHeight - this.state.bodyH) > 1) {
+        this.setState({ bodyH: this.bodyEl.clientHeight });
+      }
+    };
+    this.nextFrame = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn));
+    // Grow a company card from where it sits to fill the sidebar below the name.
+    this.expand = (id) => {
+      clearTimeout(this.closeTimer);
+      if (this.props.compact) { this.setState({ expCo: id, expPhase: 'open' }); return; }
+      const el = this.coEls[id];
+      const fromTop = el ? el.offsetTop : 0;
+      const fromH = el ? el.offsetHeight : 120;
+      const bodyH = this.bodyEl ? this.bodyEl.clientHeight : 560;
+      this.setState({ expCo: id, expPhase: 'from', fromTop: fromTop, fromH: fromH, bodyH: bodyH }, () => {
+        this.nextFrame(() => this.setState({ expPhase: 'open' }));
+      });
+    };
+    this.collapse = () => {
+      if (this.props.compact) { this.setState({ expCo: null, expPhase: 'closed' }); return; }
+      this.setState({ expPhase: 'from' });
+      clearTimeout(this.closeTimer);
+      this.closeTimer = setTimeout(() => this.setState({ expCo: null, expPhase: 'closed' }), 500);
+    };
+    this.openDetail = (id) => {
+      this.setState({ detail: id, detailPhase: 'enter' }, () => {
+        if (this.detailEl) this.detailEl.scrollTop = 0;
+        this.nextFrame(() => this.setState({ detailPhase: 'shown' }));
+      });
+    };
+  }
+  componentDidMount() {
+    this.measure();
+    window.addEventListener('resize', this.measure);
+    if (this.props.startExpOpen) setTimeout(() => this.expand('se'), 400);
+  }
+  componentDidUpdate() {
+    this.measure();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.measure);
+    clearTimeout(this.closeTimer);
+  }
+  renderVals() {
+    const s = this.state;
+    const compact = this.props.compact ?? false;
+    // Theme. Primaries: PANTONE Reflex Blue (#001489) and PANTONE 2985 (#59CBE8).
+    // Game = 2985, Tool = Reflex Blue (lifted to a lighter tint on dark so it stays visible).
+    const THEMES = {
+      light: { ground: '#f4f6fa', surface: '#ffffff', ink: '#0b1233', body2: '#2b3355', muted: '#4a5373', fill: '#e6eaf2', line: '#d5dae6', lineStrong: '#a9b1c6', sheet: '#e9edf5', footer: '#eaeef6', game: '#59cbe8', onGame: '#0b1233', tool: '#001489', onTool: '#ffffff', primary: '#001489', onPrimary: '#ffffff' },
+      dark: { ground: '#070b1f', surface: '#10173a', ink: '#e8ecf7', body2: '#c5cce0', muted: '#a3acc7', fill: '#1c2550', line: '#27315c', lineStrong: '#46518a', sheet: '#0c1230', footer: '#0a0f28', game: '#59cbe8', onGame: '#0b1233', tool: '#4b63d8', onTool: '#ffffff', primary: '#59cbe8', onPrimary: '#0b1233' }
+    };
+    // The sidebar is a Reflex Blue panel in both themes, with 2985 as its accent.
+    const SIDEBAR = {
+      light: { bg: '#001489', ink: '#ffffff', muted: '#b9c3f0', body2: '#dfe4fa', surface: '#0b22a3', fill: '#0b22a3', line: '#2e44b8', lineStrong: '#5a6dcc', accent: '#59cbe8' },
+      dark: { bg: '#00106b', ink: '#ffffff', muted: '#b9c3f0', body2: '#dfe4fa', surface: '#071a8a', fill: '#071a8a', line: '#24389f', lineStrong: '#4d60c2', accent: '#59cbe8' }
+    };
+    const theme = s.theme || this.props.theme || 'light';
+    const T = THEMES[theme] || THEMES.light;
+    const SB = SIDEBAR[theme] || SIDEBAR.light;
+    const GAME_COLOR = T.game;
+    const TOOL_COLOR = T.tool;
+    const released = this.props.toolsReleased ?? false;
+
+    const items = [
+      { kind: 'GAME', id: 'lucky-line', title: 'Lucky Line', meta: 'Game · browser · free on itch.io', media: 'itch cover\n315 × 250', blurb: 'A cyberpunk dice score-attack: chase lucky numbers before the board fills.', linkLabel: 'Built with', links: ['Clutch', 'Tumbler'], href: 'https://patriondigital.itch.io/lucky-line',
+        paras: ['[Two or three paragraphs: what Lucky Line is, what makes it different, and what you learned making it.]'],
+        features: [], shots: 4,
+        facts: [['Play', 'In the browser, on itch.io'], ['Price', 'Free · pay what you want ($2 suggested)'], ['Engine', 'Unity'], ['Tags', 'puzzle, score-attack, synthwave, dice'], ['Released', '[date]']] },
+      { kind: 'TOOL', id: 'tumbler', title: 'Tumbler', meta: 'Unity package · v0.1.0', media: 'looping demo\nGIF / video', blurb: 'Juice for Unity. First feature: NumberFlow, numbers that roll their digits to the new value in TextMeshPro.', linkLabel: 'Used in', links: ['Lucky Line'], href: 'https://github.com/PatrionDigital/Tumbler',
+        paras: ['[A paragraph on why you made it and who it is for.]'],
+        features: ['Odometer-style digit roll, with direction and edge fade', 'Number formatting: decimals, sign, prefix, suffix, culture', 'Works in world space and on a Canvas', 'Numbers at rest cost nothing; no garbage while rolling'], shots: 0,
+        facts: [['Version', 'v0.1.0'], ['Unity', 'Unity 6'], ['Install', 'Package Manager → git URL'], ['Status', 'Private for now']] },
+      { kind: 'GAME', id: 'chameleons', title: 'Chameleons', meta: 'Game · browser · free on itch.io', media: 'itch cover\n315 × 250', blurb: '[One-line pitch from the itch.io page]', linkLabel: 'Built with', links: [], href: 'https://patriondigital.itch.io/chameleons',
+        paras: ['[Two or three paragraphs about Chameleons.]'],
+        features: [], shots: 5,
+        facts: [['Play', 'In the browser, on itch.io'], ['Price', 'Free · pay what you want ($2 suggested)'], ['Engine', '[ask]'], ['Tags', 'puzzle, arcade, colorful, touch-friendly'], ['Released', '[date]']] },
+      { kind: 'TOOL', id: 'clutch', title: 'Clutch', meta: 'Unity package', media: 'demo GIF\n(Rumble Gym)', blurb: 'Gamepad support beyond the Input System: the Stadia controller as a real gamepad with rumble, button prompts per pad family, and a Rumble Gym.', linkLabel: 'Used in', links: ['Lucky Line'], href: 'https://github.com/PatrionDigital/Clutch',
+        paras: ['[A paragraph on why you made it and who it is for.]'],
+        features: ['The Google Stadia controller as a real Gamepad, with HID rumble', 'Pad families for showing the right button prompts', 'Rumble Gym under Tools › Clutch for testing pads'], shots: 0,
+        facts: [['Version', '[next tag]'], ['Unity', 'Unity 6'], ['Install', 'Package Manager → git URL'], ['Status', 'Private for now']] },
+      { kind: 'TOOL', id: 'gantry', title: 'Gantry', meta: 'Unity package · v0.31.0', media: 'Editor\nscreenshot', blurb: 'An agentic coding control panel inside the Unity Editor: Claude Code sessions, GitHub issues and pull requests, MCP scoping.', linkLabel: 'Used in', links: [], href: 'https://github.com/PatrionDigital/Gantry',
+        paras: ['[A paragraph on why you made it and who it is for.]'],
+        features: ['Detached, headless Claude Code sessions from an Editor window', 'GitHub issue and pull-request workflow inside Unity', 'MCP scoping per project'], shots: 0,
+        facts: [['Version', 'v0.31.0'], ['Unity', 'Unity 6'], ['Install', 'Package Manager → git URL'], ['Status', 'Private for now']] },
+      { kind: 'TOOL', id: 'mortise', title: 'Mortise', meta: 'Unity package · v0.4.0', media: 'Editor\nscreenshot', blurb: 'Neovim inside the Unity Editor, as a real GUI client wired to the script-editor link.', linkLabel: 'Used in', links: [], href: 'https://github.com/PatrionDigital/Mortise',
+        paras: ['[A paragraph on why you made it and who it is for.]'],
+        features: ['Hosts a headless Neovim as a real GUI client over its UI protocol', 'Registered as the External Script Editor, so double-clicking a script opens it in place'], shots: 0,
+        facts: [['Version', 'v0.4.0'], ['Unity', 'Unity 6'], ['Install', 'Package Manager → git URL'], ['Status', 'Private for now']] },
+      { kind: 'TOOL', id: 'cairn', title: 'Cairn', meta: 'Unity package', media: 'diagram or\nscreenshot', blurb: 'Typed, reviewable world records: places kept as diffable JSON and imported into real assets.', linkLabel: 'Used in', links: [], href: 'https://github.com/PatrionDigital/Cairn',
+        paras: ['[A paragraph on why you made it and who it is for.]'],
+        features: ['Places and world records kept as diffable JSON', 'Imported into real Unity assets with a ScriptedImporter', 'Reviewable in pull requests like code'], shots: 0,
+        facts: [['Version', '[next tag]'], ['Unity', 'Unity 6'], ['Install', 'Package Manager → git URL'], ['Status', 'Private for now']] }
+    ];
+    const byTitle = {};
+    items.forEach((x) => { byTitle[x.title] = x.id; });
+
+    const counts = { all: items.length, games: items.filter((x) => x.kind === 'GAME').length, tools: items.filter((x) => x.kind === 'TOOL').length };
+    const filters = [
+      { key: 'all', label: 'All' },
+      { key: 'games', label: 'Games' },
+      { key: 'tools', label: 'Tools' }
+    ].map((f) => ({
+      label: f.label,
+      count: counts[f.key],
+      pressed: s.filter === f.key ? 'true' : 'false',
+      bg: s.filter === f.key ? T.primary : T.surface,
+      fg: s.filter === f.key ? T.onPrimary : T.ink,
+      isGame: f.key === 'games',
+      isTool: f.key === 'tools',
+      iconColor: s.filter === f.key ? T.onPrimary : T.ink,
+      pick: () => {
+        if (this.scrollEl) this.scrollEl.scrollTop = 0;
+        this.setState({ filter: f.key, scrollTop: 0 });
+      }
+    }));
+
+    const shown = items.filter((x) => s.filter === 'all' || (s.filter === 'games' ? x.kind === 'GAME' : x.kind === 'TOOL'));
+
+    // Pages of list cards. Each page is a sheet that fills the panel; scrolling rolls
+    // the next sheet up over the last, which shrinks slightly (framer-motion on the live site).
+    const panelH = s.panelH || 560;
+    const peek = 14;
+    const gapBetween = 32;
+    const cardH = 176;
+    const cardGap = 12;
+    const sheetPad = 12;
+    const perPage = compact ? Math.max(1, shown.length) : Math.max(1, Math.floor((panelH - 3 * peek - 8 - 2 * sheetPad + cardGap) / (cardH + cardGap)));
+    const chunks = [];
+    for (let k = 0; k < shown.length; k += perPage) chunks.push(shown.slice(k, k + perPage));
+    const tops = chunks.map((c, i) => Math.min(i, 3) * peek);
+    const heights = tops.map((t) => Math.max(cardH + 2 * sheetPad, panelH - t - 8));
+    const offsets = [];
+    let run = 0;
+    heights.forEach((h) => { offsets.push(run); run += h + gapBetween; });
+    const stickAt = offsets.map((o, i) => o - tops[i]);
+    let current = 0;
+    stickAt.forEach((v, i) => { if (s.scrollTop >= v - 2) current = i; });
+    const goPage = (n) => { if (this.scrollEl) this.scrollEl.scrollTo({ top: stickAt[n], behavior: 'smooth' }); };
+
+    const card = (x, i) => {
+      const isTool = x.kind === 'TOOL';
+      let cardStyle;
+      let mediaStyle;
+      let bodyStyle;
+      if (compact) {
+        cardStyle = 'flex-wrap: wrap; margin-bottom: 4px';
+        mediaStyle = 'flex: 1 1 200px; max-width: 100%; min-height: 150px';
+        bodyStyle = 'flex: 999 1 300px';
+      } else {
+        cardStyle = 'height: ' + cardH + 'px; flex: none';
+        mediaStyle = 'width: 200px; flex: none; align-self: stretch';
+        bodyStyle = 'flex: 1 1 auto; justify-content: center';
+      }
+      return {
+        cardStyle: cardStyle,
+        mediaStyle: mediaStyle,
+        bodyStyle: bodyStyle,
+        anchor: 'card-' + x.id,
+        kind: x.kind,
+        title: x.title,
+        meta: x.meta,
+        media: x.media,
+        blurb: x.blurb,
+        href: x.href,
+        first: i === 0,
+        isGame: x.kind === 'GAME',
+        isTool: isTool,
+        kindColor: isTool ? TOOL_COLOR : GAME_COLOR,
+        kindText: isTool ? T.onTool : T.onGame,
+        isPublicTool: isTool && released,
+        isSoon: isTool && !released,
+        hasLinks: x.links.length > 0,
+        linkLabel: x.linkLabel,
+        linkList: x.links.map((n) => ({ name: n, href: '#card-' + byTitle[n] })),
+        open: () => this.openDetail(x.id)
+      };
+    };
+
+    const pages = chunks.map((c, i) => {
+      let style = '';
+      if (!compact) {
+        let progress = 0;
+        if (i < chunks.length - 1) {
+          const span = stickAt[i + 1] - stickAt[i];
+          progress = Math.max(0, Math.min(1, (s.scrollTop - stickAt[i]) / span));
+        }
+        const scale = (1 - 0.06 * progress).toFixed(4);
+        const isLast = i === chunks.length - 1;
+        style = 'position: sticky; top: ' + tops[i] + 'px; height: ' + heights[i] + 'px; flex: none; z-index: ' + (i + 1) + '; transform: scale(' + scale + '); transform-origin: top center; background: ' + T.sheet + '; border: 1.5px solid ' + T.line + '; border-radius: 4px; padding: ' + sheetPad + 'px; box-shadow: 0 -8px 20px rgba(20, 24, 31, 0.10); margin-bottom: ' + (isLast ? 0 : gapBetween) + 'px';
+      }
+      return {
+        label: 'Page ' + (i + 1) + ' of ' + chunks.length,
+        style: style,
+        cards: c.map((x, j) => card(x, i * perPage + j))
+      };
+    });
+
+    const pager = {
+      show: !compact && chunks.length > 1,
+      label: 'Page ' + (current + 1) + ' of ' + chunks.length,
+      atStart: current === 0,
+      atEnd: current === chunks.length - 1,
+      prev: () => goPage(Math.max(0, current - 1)),
+      next: () => goPage(Math.min(chunks.length - 1, current + 1))
+    };
+
+    // Item page
+    const detailItem = items.find((x) => x.id === s.detail) || null;
+    let det = { anim: '', paras: [], features: [], facts: [], shots: [], linkList: [] };
+    if (detailItem) {
+      const pool = shown.some((x) => x.id === detailItem.id) ? shown : items;
+      const idx = pool.findIndex((x) => x.id === detailItem.id);
+      const prev = idx > 0 ? pool[idx - 1] : null;
+      const next = idx < pool.length - 1 ? pool[idx + 1] : null;
+      const isTool = detailItem.kind === 'TOOL';
+      const shots = [];
+      for (let k = 0; k < detailItem.shots; k++) shots.push({ t: 'screenshot ' + (k + 1) });
+      const facts = detailItem.facts.slice();
+      if (isTool) facts.splice(3, 0, ['Git URL', detailItem.href + '.git']);
+      det = {
+        anim: s.detailPhase === 'enter' ? 'opacity: 0; transform: translateX(28px)' : 'opacity: 1; transform: translateX(0)',
+        position: (idx + 1) + ' of ' + pool.length,
+        kind: detailItem.kind,
+        title: detailItem.title,
+        meta: detailItem.meta,
+        hero: isTool ? 'demo video / GIF' : 'cover art or gameplay video',
+        href: detailItem.href,
+        isGame: detailItem.kind === 'GAME',
+        isTool: isTool,
+        kindColor: isTool ? TOOL_COLOR : GAME_COLOR,
+        kindText: isTool ? T.onTool : T.onGame,
+        isPublicTool: isTool && released,
+        isSoon: isTool && !released,
+        paras: detailItem.paras.map((t) => ({ t: t })),
+        hasFeatures: detailItem.features.length > 0,
+        features: detailItem.features.map((t) => ({ t: t })),
+        facts: facts.map((f) => ({ k: f[0], v: f[1] })),
+        hasShots: shots.length > 0,
+        shots: shots,
+        hasLinks: detailItem.links.length > 0,
+        linkLabel: detailItem.linkLabel,
+        linkList: detailItem.links.map((n) => ({ name: n, open: () => this.openDetail(byTitle[n]) })),
+        hasPrev: !!prev,
+        hasNext: !!next,
+        prevTitle: prev ? prev.title : '',
+        nextTitle: next ? next.title : '',
+        goPrev: () => { if (prev) this.openDetail(prev.id); },
+        goNext: () => { if (next) this.openDetail(next.id); }
+      };
+    }
+
+    // Experience: one card per employer. Title + most recent work item; Show more
+    // grows the card to fill the sidebar below the name, as a scrollable list.
+    const companies = [
+      { id: 'se', name: 'Square Enix', years: '2014 – now', title: 'Technical Game Designer, R&D',
+        recent: { title: 'FF7: Revelation', org: 'Dev QA', years: '2025–27' },
+        entries: [
+          { title: 'Technical Game Designer, R&D', org: 'Research & development', years: 'now', blurb: 'Cloud-native projects, interactive streaming, game-design tooling and narrative systems.' },
+          { title: 'FF7: Revelation', org: 'Dev QA', years: '2025–27', blurb: '[One-line blurb]' },
+          { title: 'The Adventures of Elliot: The Millennium Tales', org: 'Dev QA', years: '2025', blurb: '[One-line blurb]' },
+          { title: 'Triangle Strategy VR', org: 'Dev QA & cutscene scripting', years: '2024', blurb: 'Kept cutscenes true to the original on new VR hardware, and re-scripted them for new systems.' },
+          { title: 'Technical Game Designer', org: 'Foundation engine, unannounced project', years: '2017–21', blurb: 'Bridged designers and engine developers; designed a new quest system and a multiplayer quest type.' },
+          { title: "Marvel's Avengers", org: 'Production support', years: '2016–17', blurb: 'Coordination between Crystal Dynamics and Square Enix Japan on the Foundation engine.' },
+          { title: 'FINAL FANTASY XV', org: 'Production support', years: '2014–16', blurb: 'Production support on the main team.' }
+        ] },
+      { id: 'pd', name: 'Patrion Digital', years: '2010 – now', title: 'Crafter of Ludic Artifices',
+        recent: { title: 'Lucky Line', org: 'Game · itch.io', years: '2026' },
+        entries: [
+          { title: 'Crafter of Ludic Artifices', org: 'Independent studio', years: '2010–now', blurb: 'Technology-led game design consulting, Unity tools, and games.' },
+          { title: 'Lucky Line', org: 'Game · itch.io', years: '2026', blurb: 'A cyberpunk dice score-attack, built with Clutch and Tumbler.' },
+          { title: 'Chameleons', org: 'Game · itch.io', years: '2026', blurb: '[One-line blurb]' },
+          { title: 'Unity tools', org: 'Gantry · Cairn · Clutch · Tumbler · Mortise', years: '2026', blurb: 'Editor tools and runtime packages, built while making the games.' },
+          { title: 'Web3 game consulting', org: 'MetaBoy / MetaFriends · Vermin on Sol', years: '2021–25', blurb: 'Design direction, tokenomics and integration support; ran two game jams for new developers.' }
+        ] }
+    ];
+    const cos = companies.map((c, i) => {
+      const open = s.expCo === c.id;
+      return {
+        name: c.name,
+        years: c.years,
+        title: c.title,
+        recent: c.recent,
+        first: i === 0,
+        entries: c.entries,
+        showRecent: !(compact && open),
+        showInline: compact && open,
+        expanded: open ? 'true' : 'false',
+        moreLabel: compact && open ? 'Show less' : 'Show more (' + (c.entries.length - 2) + ')',
+        setRef: (el) => { this.coEls[c.id] = el; },
+        toggle: () => (open ? this.collapse() : this.expand(c.id))
+      };
+    });
+    const openCo = companies.find((c) => c.id === s.expCo) || null;
+    let ov = { show: false, entries: [], style: '', listStyle: '' };
+    if (openCo && !compact) {
+      const atFull = s.expPhase === 'open';
+      ov = {
+        show: true,
+        name: openCo.name,
+        years: openCo.years,
+        title: openCo.title,
+        entries: openCo.entries,
+        style: atFull ? 'top: 0px; height: ' + s.bodyH + 'px' : 'top: ' + s.fromTop + 'px; height: ' + s.fromH + 'px',
+        listStyle: atFull ? 'overflow-y: auto' : 'overflow-y: hidden',
+        close: () => this.collapse()
+      };
+    }
+
+    const shell = compact ? {
+      root: 'min-height: 100%; display: flex; flex-direction: column',
+      row: 'flex-direction: column; gap: 36px; padding: 32px 20px 0',
+      aside: 'width: 100%; padding: 24px 20px; border-radius: 4px',
+      sideBody: '',
+      contact: 'margin-top: 8px',
+      main: 'width: 100%',
+      scroll: '',
+      footer: 'flex: none; margin-top: 32px; padding: 16px 0'
+    } : {
+      root: 'height: 100vh; display: flex; flex-direction: column; overflow: hidden',
+      row: 'flex: 1 1 auto; min-height: 0; gap: 40px; padding: 32px 32px 0',
+      aside: 'width: 360px; flex: none; overflow: hidden; padding: 24px 22px; border-radius: 4px; margin-bottom: 16px',
+      sideBody: 'flex: 1 1 auto; min-height: 0',
+      contact: 'margin-top: auto',
+      main: 'flex: 1 1 auto; min-height: 0',
+      scroll: 'flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 8px 24px 0; overscroll-behavior: contain',
+      footer: 'flex: none; padding: 14px 0'
+    };
+
+    return {
+      filters: filters,
+      pages: pages,
+      pager: pager,
+      t: T,
+      sb: SB,
+      isDark: theme === 'dark',
+      isLight: theme !== 'dark',
+      themeLabel: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      cos: cos,
+      ov: ov,
+      det: det,
+      shell: shell,
+      inList: !detailItem,
+      inDetail: !!detailItem,
+      backToList: () => this.setState({ detail: null }),
+      setScrollEl: (el) => { this.scrollEl = el; },
+      setBodyEl: (el) => { this.bodyEl = el; },
+      setDetailEl: (el) => { this.detailEl = el; },
+      onScroll: (e) => this.setState({ scrollTop: e.currentTarget.scrollTop })
+    };
+  }
+}
+</script>
+</body>
+</html>

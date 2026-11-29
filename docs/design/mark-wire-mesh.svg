@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Patrion dragonfly">
+  <!-- Patrion mark A, "Wire mesh". Veins use --mark-vein (2985 #59CBE8 on Reflex Blue, Reflex Blue on light);
+       outline uses --mark-ink (#FFFFFF on Reflex Blue, #001489 on light). Strokes don't scale: about 1.5px outline, 0.8px veins.
+       At 20px and below, drop the vein group. -->
+  <g stroke="var(--mark-vein, #59CBE8)" stroke-width="0.8">
+    <path vector-effect="non-scaling-stroke" d="M47 27.5L31 19M47 27.5L12 17M47 27.5L5 21M47 27.5L11 28M47 27.5L31 30M31 19L31 30M12 17L11 28M47 34L32 34M47 34L13 39M47 34L8 44M47 34L14 47M47 34L32 43M32 34L32 43M13 39L14 47"/>
+    <path vector-effect="non-scaling-stroke" transform="translate(100 0) scale(-1 1)" d="M47 27.5L31 19M47 27.5L12 17M47 27.5L5 21M47 27.5L11 28M47 27.5L31 30M31 19L31 30M12 17L11 28M47 34L32 34M47 34L13 39M47 34L8 44M47 34L14 47M47 34L32 43M32 34L32 43M13 39L14 47"/>
+    <path vector-effect="non-scaling-stroke" d="M46 27L54 27M50 21L50 35M48.3 44L51.7 44M48.5 52L51.5 52M48.6 60L51.4 60M48.8 68L51.2 68M48.9 76L51.1 76M49 84L51 84"/>
+  </g>
+  <g stroke="var(--mark-ink, #001489)" stroke-width="1.5">
+    <polygon vector-effect="non-scaling-stroke" points="47,25 31,19 12,17 5,21 11,28 31,30 47,30"/>
+    <polygon vector-effect="non-scaling-stroke" points="47,32 32,34 13,39 8,44 14,47 32,43 47,36"/>
+    <polygon vector-effect="non-scaling-stroke" transform="translate(100 0) scale(-1 1)" points="47,25 31,19 12,17 5,21 11,28 31,30 47,30"/>
+    <polygon vector-effect="non-scaling-stroke" transform="translate(100 0) scale(-1 1)" points="47,32 32,34 13,39 8,44 14,47 32,43 47,36"/>
+    <polygon vector-effect="non-scaling-stroke" points="50,11 53.5,13 53.5,17.5 50,19.5 46.5,17.5 46.5,13"/>
+    <polygon vector-effect="non-scaling-stroke" points="50,21 54,27 50,35 46,27"/>
+    <polygon vector-effect="non-scaling-stroke" points="48.2,36 51.8,36 50.9,92 49.1,92"/>
+  </g>
+</svg>
