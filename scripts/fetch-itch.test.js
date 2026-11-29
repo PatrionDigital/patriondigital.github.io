@@ -1,9 +1,17 @@
 // @vitest-environment node
 import { test, expect } from 'vitest';
-import { normalizeItch, fetchAll } from './fetch-itch.mjs';
+import { pathToFileURL } from 'node:url';
+import { normalizeItch, fetchAll, isCli } from './fetch-itch.mjs';
 
 const raw = { title: 'Lucky Line', cover_image: 'c', screenshots: ['a'], tags: ['t'], price: '$0.00', extra: 1 };
 const prevEntry = { title: 'Old', cover: 'o', screenshots: [], tags: [], price: '$0.00' };
+
+test('isCli matches the script path, even with spaces in it', () => {
+  const path = '/Users/someone/My Projects/site/scripts/fetch-itch.mjs';
+  expect(isCli(pathToFileURL(path).href, path)).toBe(true);
+  expect(isCli(pathToFileURL(path).href, '/elsewhere/vite.js')).toBe(false);
+  expect(isCli(pathToFileURL(path).href, undefined)).toBe(false);
+});
 
 test('normalizeItch maps cover_image', () => {
   expect(normalizeItch(raw)).toEqual({ title: 'Lucky Line', cover: 'c', screenshots: ['a'], tags: ['t'], price: '$0.00' });

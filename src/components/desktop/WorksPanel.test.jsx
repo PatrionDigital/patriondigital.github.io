@@ -85,6 +85,11 @@ afterEach(() => {
   window.matchMedia = setupMatchMedia;
 });
 
+test('the list has a Work heading for screen readers', () => {
+  render(<Harness />);
+  expect(screen.getByRole('heading', { level: 2, name: 'Work' })).toHaveClass('sr-only');
+});
+
 test('filter buttons show counts and set the hash', () => {
   render(<Harness />);
   const all = screen.getByRole('button', { name: 'All 7' });

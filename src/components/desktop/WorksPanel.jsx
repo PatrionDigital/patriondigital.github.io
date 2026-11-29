@@ -146,6 +146,7 @@ export default function WorksPanel({ route, setRoute }) {
 
   return (
     <div className="flex min-h-0 flex-auto flex-col gap-4">
+      <h2 className="sr-only">Work</h2>
       <div className="flex flex-none flex-wrap items-center gap-2.5">
         <FilterBar filter={route.filter} onPick={pickFilter} />
         <Pager page={page} pageCount={layout.pageCount} goPage={goPage} />

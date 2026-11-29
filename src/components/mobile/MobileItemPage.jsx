@@ -27,7 +27,8 @@ function Hero({ work }) {
       />
     );
   }
-  return <img src={work.hero.src} alt="" className="block h-full w-full object-cover" />;
+  // contain, as on desktop: keep an itch cover's own title in view.
+  return <img src={work.hero.src} alt="" className="block h-full w-full object-contain" />;
 }
 
 function WorkBody({ work, headingId, headingRef }) {

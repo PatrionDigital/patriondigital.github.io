@@ -27,7 +27,9 @@ function Hero({ work }) {
       />
     );
   }
-  return <img src={work.hero.src} alt="" className="block h-full w-full object-cover" />;
+  // contain, not cover: an itch cover (315×250) carries the game's own title,
+  // and cropping it to the wide hero cut that off. It letterboxes on fill.
+  return <img src={work.hero.src} alt="" className="block h-full w-full object-contain" />;
 }
 
 export default function ItemPage({ work, siblings, onBack, onOpen }) {

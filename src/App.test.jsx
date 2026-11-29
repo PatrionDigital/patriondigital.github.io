@@ -60,7 +60,7 @@ test('unknown #/work/nope shows the list', () => {
   window.history.replaceState(null, '', '/#/work/nope');
   renderApp();
   expect(screen.getByRole('main')).toBeInTheDocument();
-  expect(screen.queryByRole('heading', { level: 1, name: 'Tumbler' })).toBeNull();
+  expect(screen.queryByRole('button', { name: '← All work' })).toBeNull();
   expect(screen.getAllByText('Tumbler').length).toBeGreaterThan(0);
 });
 

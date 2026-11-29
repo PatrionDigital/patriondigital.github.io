@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { games } from '../src/content/site.js';
 
 const ITCH_BASE = 'https://patriondigital.itch.io';
@@ -54,6 +54,12 @@ async function main() {
   if (failed.length) console.warn(`[fetch-itch] failed, kept previous data for: ${failed.join(', ')}`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// True when this module is the script node was started with. pathToFileURL
+// escapes spaces and handles Windows paths, which a hand-built file:// URL doesn't.
+export function isCli(metaUrl, argv1) {
+  return Boolean(argv1) && metaUrl === pathToFileURL(argv1).href;
+}
+
+if (isCli(import.meta.url, process.argv[1])) {
   main().catch((e) => console.warn('[fetch-itch] unexpected error', e));
 }
