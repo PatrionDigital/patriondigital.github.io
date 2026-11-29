@@ -108,7 +108,7 @@ export const tools = [
       'Each project declares its own vocabulary of place types',
     ],
     long: [
-      'Cairn keeps the places in a game world as typed records instead of burying them in scenes. It is for teams who want moving a location to read clearly in code review, not vanish inside a scene diff. One record can describe a spot on the map and a beat in the narrative.',
+      'Cairn keeps the places in a game world as typed records instead of burying them in scenes. It is for teams who want moving a location to read clearly in code review, not vanish inside a scene diff. One record can serve both as a spot on the map and as a setting within the story.',
     ],
   },
 ];
