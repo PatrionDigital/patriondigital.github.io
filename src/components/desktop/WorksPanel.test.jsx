@@ -5,9 +5,16 @@ import { useHashRoute } from '@/lib/route';
 import WorksPanel from './WorksPanel';
 
 // jsdom has no layout: drive the panel height through a stubbed ResizeObserver,
-// and make Element.scrollTo move scrollTop and fire a scroll event.
+// and make Element.scrollTo move scrollTop (clamped to the real scroll range,
+// as a browser would) and fire a scroll event.
 let panelHeight = 640;
 const observers = new Set();
+
+// The panel's padding box is panelHeight tall; its content box is 24px shorter
+// (the scroller's bottom padding). The panel must be measured by the former.
+function entry(target, height) {
+  return { target, borderBoxSize: [{ blockSize: height }], contentRect: { height: height - 24 } };
+}
 
 class StubResizeObserver {
   constructor(callback) {
@@ -17,7 +24,7 @@ class StubResizeObserver {
   observe(target) {
     this.targets.push(target);
     observers.add(this);
-    this.callback([{ target, contentRect: { height: panelHeight } }], this);
+    this.callback([entry(target, panelHeight)], this);
   }
   unobserve() {}
   disconnect() {
@@ -29,13 +36,24 @@ function resizePanel(height) {
   panelHeight = height;
   act(() => {
     observers.forEach((o) =>
-      o.targets.forEach((target) => o.callback([{ target, contentRect: { height } }], o)),
+      o.targets.forEach((target) => o.callback([entry(target, height)], o)),
     );
   });
 }
 
+// What a browser would allow: rendered sheets + their gaps + the scroller's
+// bottom padding, minus the visible panel height.
+function maxScrollTop(el) {
+  const px = (v) => parseFloat(v) || 0;
+  const sheets = [...el.children];
+  const content =
+    sheets.reduce((sum, s) => sum + px(s.style.height) + px(s.style.marginBottom), 0) +
+    px(el.style.paddingBottom);
+  return Math.max(0, content - panelHeight);
+}
+
 const scrollTo = vi.fn(function scrollTo({ top }) {
-  this.scrollTop = top;
+  this.scrollTop = Math.min(Math.max(0, top), maxScrollTop(this));
   this.dispatchEvent(new Event('scroll'));
 });
 

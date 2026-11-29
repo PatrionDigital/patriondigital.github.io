@@ -5,6 +5,9 @@
 export const STACK_DEFAULTS = { cardH: 176, gap: 12, pad: 12, peek: 14, maxDepth: 3 };
 // Vertical gap between consecutive sheets in the scroll flow.
 export const SHEET_GAP = 32;
+// Bottom padding inside the scroll container. Without it the scroll range ends
+// 8px short of the last sheet's stick point and the last page is unreachable.
+export const SCROLL_PAD_BOTTOM = 24;
 // Panel height to lay out with before the panel has been measured.
 export const FALLBACK_PANEL_H = 560;
 
@@ -31,7 +34,9 @@ export function stackStyle(index, progress) {
 
 // Geometry of every sheet for `count` items in a panel `panelH` tall:
 // tops (sticky offset), heights, offsets (position in the scroll flow) and
-// stickAt (the scrollTop at which each sheet sticks; page n starts there).
+// stickAt (the scrollTop at which each sheet sticks; page n starts there) and
+// contentHeight (the scroll height, bottom padding included). `panelH` is the
+// scroller's padding-box height (clientHeight).
 export function stackLayout(count, panelH, opts = {}) {
   const { cardH, pad } = { ...STACK_DEFAULTS, ...opts };
   const perPage = cardsPerPage(panelH, opts);
@@ -46,7 +51,8 @@ export function stackLayout(count, panelH, opts = {}) {
     run += h + SHEET_GAP;
   });
   const stickAt = offsets.map((o, i) => o - tops[i]);
-  return { perPage, pageCount, tops, heights, offsets, stickAt };
+  const contentHeight = (pageCount ? run - SHEET_GAP : 0) + SCROLL_PAD_BOTTOM;
+  return { perPage, pageCount, tops, heights, offsets, stickAt, contentHeight };
 }
 
 // The page on screen at `scrollTop`: the last one whose stick point has been reached.

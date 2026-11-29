@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { STACK_DEFAULTS, SHEET_GAP, stackStyle } from '@/lib/paging';
+import { SCROLL_PAD_BOTTOM, STACK_DEFAULTS, SHEET_GAP, stackStyle } from '@/lib/paging';
 
 const MotionSection = motion.section;
 
@@ -62,7 +62,8 @@ export default function PagedStack({ pages, stack, reducedMotion, renderCard }) 
       ref={setContainer}
       onScroll={onScroll}
       data-part="works-scroll"
-      className="box-border flex min-h-0 flex-auto flex-col overflow-y-auto"
+      className="box-border flex min-h-0 flex-auto flex-col overflow-y-auto overscroll-contain pr-2"
+      style={{ paddingBottom: SCROLL_PAD_BOTTOM }}
     >
       {pages.map((items, i) => (
         <Sheet

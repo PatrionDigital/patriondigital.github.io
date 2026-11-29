@@ -64,7 +64,10 @@ export function usePagedStack({ count, resetKey, initialAnchor = 0, reducedMotio
     let ro = null;
     if (typeof ResizeObserver !== 'undefined') {
       ro = new ResizeObserver((entries) => {
-        const height = entries[entries.length - 1].contentRect.height;
+        // The padding box (clientHeight), not contentRect: the stack maths
+        // counts the scroller's bottom padding as part of the scroll range.
+        const entry = entries[entries.length - 1];
+        const height = entry.target.clientHeight || entry.borderBoxSize?.[0]?.blockSize || 0;
         setState((s) => resized(s, height, countRef.current));
       });
       ro.observe(el);

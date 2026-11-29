@@ -1,5 +1,14 @@
 import { describe, expect, test } from 'vitest';
-import { cardsPerPage, clampPage, pageAt, paginate, stackLayout, stackStyle } from './paging';
+import {
+  SCROLL_PAD_BOTTOM,
+  SHEET_GAP,
+  cardsPerPage,
+  clampPage,
+  pageAt,
+  paginate,
+  stackLayout,
+  stackStyle,
+} from './paging';
 
 describe('cardsPerPage', () => {
   test('fits 3 cards in the 800px-window panel height', () => {
@@ -58,6 +67,7 @@ describe('stackLayout', () => {
     expect(l.heights).toEqual([632, 618, 604]);
     expect(l.offsets).toEqual([0, 664, 1314]);
     expect(l.stickAt).toEqual([0, 650, 1286]);
+    expect(l.contentHeight).toBe(632 + 32 + 618 + 32 + 604 + 24);
   });
 
   test('a sheet is never shorter than one card plus padding', () => {
@@ -76,5 +86,23 @@ describe('pageAt', () => {
     expect(pageAt(647, stickAt)).toBe(0);
     expect(pageAt(648, stickAt)).toBe(1);
     expect(pageAt(1300, stickAt)).toBe(2);
+  });
+});
+
+describe('every page is reachable', () => {
+  test('the scroll range reaches the last stick point at any panel height', () => {
+    for (let panelH = 300; panelH <= 1400; panelH += 7) {
+      for (let count = 1; count <= 12; count++) {
+        const l = stackLayout(count, panelH);
+        const maxScroll = l.contentHeight - panelH;
+        expect(l.contentHeight).toBe(
+          l.heights.reduce((a, b) => a + b, 0) + SHEET_GAP * (l.pageCount - 1) + SCROLL_PAD_BOTTOM,
+        );
+        expect(maxScroll, `panelH ${panelH}, ${count} items`).toBeGreaterThanOrEqual(
+          l.stickAt[l.pageCount - 1],
+        );
+        expect(pageAt(Math.max(0, maxScroll), l.stickAt)).toBe(l.pageCount - 1);
+      }
+    }
   });
 });
