@@ -118,3 +118,10 @@ test('real content: every feedOrder slug exists', () => {
   expect(site.feedOrder.every((s) => slugs.includes(s))).toBe(true);
   expect(site.tools.every((t) => t.public === false)).toBe(true);
 });
+
+describe('game meta price wording', () => {
+  const meta = (price) => buildWorks({ games: [{ slug: 'g', title: 'G' }], tools: [], feedOrder: ['g'] }, { g: { price } })[0].meta;
+  test('free only when $0.00', () => expect(meta('$0.00')).toBe('Game · browser · free on itch.io'));
+  test('missing price omits price', () => expect(meta(undefined)).toBe('Game · browser · on itch.io'));
+  test('other price shown', () => expect(meta('$3.00')).toBe('Game · browser · $3.00 on itch.io'));
+});

@@ -19,7 +19,7 @@ function buildGame(game, itch) {
     slug: game.slug,
     kind: 'GAME',
     title: game.title ?? data.title ?? game.slug,
-    meta: `Game · browser · ${price && price !== '$0.00' ? price : 'free'} on itch.io`,
+    meta: `Game · browser · ${price === '$0.00' ? 'free ' : price ? `${price} ` : ''}on itch.io`,
     blurb: hasText(game.pitch) ? game.pitch : tags.slice(0, 3).join(' · '),
     href: `${ITCH_BASE}/${game.slug}`,
     links: { label: 'Built with', slugs: game.builtWith ?? [] },

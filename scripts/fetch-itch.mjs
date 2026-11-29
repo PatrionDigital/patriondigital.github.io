@@ -1,0 +1,56 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { games } from '../src/content/site.js';
+
+const ITCH_BASE = 'https://patriondigital.itch.io';
+export const OUT_PATH = fileURLToPath(new URL('../src/content/itch.generated.json', import.meta.url));
+
+export function normalizeItch(raw) {
+  return {
+    title: raw.title,
+    cover: raw.cover_image,
+    screenshots: raw.screenshots ?? [],
+    tags: raw.tags ?? [],
+    price: raw.price,
+  };
+}
+
+export async function fetchAll(slugs, { fetchImpl = fetch, previous = {} } = {}) {
+  const data = {};
+  const failed = [];
+  await Promise.all(
+    slugs.map(async (slug) => {
+      try {
+        const res = await fetchImpl(`${ITCH_BASE}/${slug}/data.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        data[slug] = normalizeItch(await res.json());
+      } catch {
+        failed.push(slug);
+        if (previous[slug]) data[slug] = previous[slug];
+      }
+    }),
+  );
+  // keep deterministic ordering
+  const ordered = {};
+  for (const slug of slugs) if (data[slug]) ordered[slug] = data[slug];
+  return { data: ordered, failed: slugs.filter((s) => failed.includes(s)) };
+}
+
+async function main() {
+  let previous = {};
+  try {
+    previous = JSON.parse(readFileSync(OUT_PATH, 'utf8'));
+  } catch {
+    /* no previous file */
+  }
+  const { data, failed } = await fetchAll(
+    games.map((g) => g.slug),
+    { previous },
+  );
+  writeFileSync(OUT_PATH, JSON.stringify({ ...previous, ...data }, null, 2) + '\n');
+  if (failed.length) console.warn(`[fetch-itch] failed, kept previous data for: ${failed.join(', ')}`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((e) => console.warn('[fetch-itch] unexpected error', e));
+}

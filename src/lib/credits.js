@@ -1,3 +1,5 @@
+import { hasText } from './works.js';
+
 export function companiesWithEntries(companies) {
   return companies.filter((c) => c.entries && c.entries.length > 0);
 }
@@ -10,7 +12,7 @@ export function flattenCredits(companies) {
       title: e.title,
       org: e.org,
       years: e.years,
-      ...(e.blurb ? { blurb: e.blurb } : {}),
+      ...(hasText(e.blurb) ? { blurb: e.blurb } : {}),
     })),
   );
 }

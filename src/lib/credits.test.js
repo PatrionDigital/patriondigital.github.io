@@ -24,3 +24,8 @@ test('latestItem is entries[1]', () => {
   expect(latestItem(companies[0]).title).toBe('FF7: Revelation');
   expect(latestItem(companies[1]).title).toBe('Lucky Line');
 });
+
+test('flattenCredits treats whitespace-only blurb as absent', () => {
+  const out = flattenCredits([{ key: 'k', name: 'K', entries: [{ title: 'T', org: 'O', years: '1', blurb: '   ' }] }]);
+  expect('blurb' in out[0]).toBe(false);
+});
