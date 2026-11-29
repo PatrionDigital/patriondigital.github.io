@@ -71,7 +71,7 @@ export const tools = [
       'Runs Claude Code sessions inside the Unity Editor',
       'Keeps several sessions in a list, each with its own history',
       "Shows the project's GitHub issues next to the work",
-      'Lets an agent work in its own git worktree, then review it',
+      'Agents can work in their own git worktrees, then get reviewed',
     ],
     long: [
       'Gantry is a control panel for agentic coding that lives inside the Unity Editor. It is for developers who want an agent to read the code, drive the Editor and work through GitHub issues without leaving Unity. It began as a read-only GitHub panel and grew into the place where agent sessions are run and reviewed.',
@@ -86,7 +86,7 @@ export const tools = [
     public: false,
     features: [
       'Draws a real Neovim inside a Unity Editor window',
-      'Opens scripts at the right line from a double-click or console error',
+      'Double-clicking a script or console error opens the right line',
       "Saving in Neovim refreshes Unity's assets",
       'Shows file tabs, a split terminal and a Markdown preview',
     ],
@@ -102,13 +102,13 @@ export const tools = [
     repo: repo('Cairn'),
     public: false,
     features: [
-      'Places are authored as small, readable JSON files',
+      'Each place is a short JSON file you write by hand',
       'Imports them into real Unity assets with checks at import',
       'Reports every malformed field by name instead of failing quietly',
       'Each project declares its own vocabulary of place types',
     ],
     long: [
-      'Cairn keeps the places in a game world as typed records instead of burying them in scenes. It is for teams who want a change to a location to show up in a pull request as two readable lines, not an unreviewable scene diff. The same record can be a place in the world and a place in a story.',
+      'Cairn keeps the places in a game world as typed records instead of burying them in scenes. It is for teams who want moving a location to read clearly in code review, not vanish inside a scene diff. One record can describe a spot on the map and a beat in the narrative.',
     ],
   },
 ];
