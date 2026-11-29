@@ -151,8 +151,8 @@ export const companies = [
           'Kept cutscenes true to the original on new VR hardware, and re-scripted them for new systems.',
       },
       {
-        title: 'Foundation engine, unannounced project',
-        org: 'Technical Game Designer',
+        title: 'Technical Game Designer',
+        org: 'Foundation engine, unannounced project',
         years: '2017–21',
         blurb:
           'Bridged designers and engine developers; designed a new quest system and a multiplayer quest type.',
