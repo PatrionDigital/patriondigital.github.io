@@ -152,7 +152,7 @@ test('tapping the media opens the item page too', () => {
   expect(screen.getByRole('region', { name: 'Lucky Line' })).toBeInTheDocument();
 });
 
-test('tool item page lists features or nothing, never empty sections', () => {
+test('tool item page lists features and copy when present', () => {
   renderLayout();
   next();
   fireEvent.click(screen.getByRole('button', { name: 'Open →' }));
@@ -160,9 +160,9 @@ test('tool item page lists features or nothing, never empty sections', () => {
   expect(within(page).getByText('TOOL')).toBeInTheDocument();
   expect(within(page).getByRole('button', { name: 'Coming soon' })).toBeDisabled();
   expect(within(page).getByText('Private for now')).toBeInTheDocument();
-  // Tumbler has no long copy, features or shots in content
-  expect(page.querySelector('p')).toBeNull();
-  expect(page.querySelector('ul')).toBeNull();
+  // Tumbler has drafted copy (features and a paragraph) but no shots in content
+  expect(page.querySelector('p')).not.toBeNull();
+  expect(page.querySelector('ul')).not.toBeNull();
   expect(page.textContent).not.toMatch(/undefined|\[/);
 });
 

@@ -29,9 +29,16 @@ export const tools = [
     version: 'v0.1.0',
     repo: repo('Tumbler'),
     public: false,
-    features: [],
+    features: [
+      'Rolls each digit to its new value, like an odometer',
+      'Works on world-space text and on Canvas',
+      'Formats decimals, grouping, signs, prefixes and suffixes',
+      'One switch turns every roll off for reduced motion',
+    ],
     usedIn: ['lucky-line'],
-    long: [],
+    long: [
+      'Tumbler is a small set of juice features for Unity, starting with NumberFlow: a TextMeshPro number that rolls its digits to a new value instead of jumping. It is for developers who want scores, timers and prices to feel alive without hand-animating text. It is a C# port of an idea from the web, built to stay cheap enough to use on dozens of numbers at once.',
+    ],
   },
   {
     slug: 'clutch',
@@ -41,9 +48,16 @@ export const tools = [
     version: 'v0.2.2',
     repo: repo('Clutch'),
     public: false,
-    features: [],
+    features: [
+      'Makes the Stadia controller a real Gamepad, with rumble',
+      'Adds rumble for the Switch Pro Controller over USB',
+      'Tells you which button prompts to show: Xbox, PlayStation, Switch',
+      'Includes Rumble Gym, a test bench under Tools > Clutch',
+    ],
     usedIn: ['lucky-line'],
-    long: [],
+    long: [
+      "Clutch fills the gaps in Unity's Input System for gamepads: pads that show up as generic joysticks, or that cannot rumble. It is for developers who want every controller to behave the same way in their game. It was pulled out of a game project so every project can share the same fixes.",
+    ],
   },
   {
     slug: 'gantry',
@@ -53,8 +67,15 @@ export const tools = [
     version: 'v0.31.0',
     repo: repo('Gantry'),
     public: false,
-    features: [],
-    long: [],
+    features: [
+      'Runs Claude Code sessions inside the Unity Editor',
+      'Keeps several sessions in a list, each with its own history',
+      "Shows the project's GitHub issues next to the work",
+      'Lets an agent work in its own git worktree, then review it',
+    ],
+    long: [
+      'Gantry is a control panel for agentic coding that lives inside the Unity Editor. It is for developers who want an agent to read the code, drive the Editor and work through GitHub issues without leaving Unity. It began as a read-only GitHub panel and grew into the place where agent sessions are run and reviewed.',
+    ],
   },
   {
     slug: 'mortise',
@@ -63,8 +84,15 @@ export const tools = [
     version: 'v0.4.0',
     repo: repo('Mortise'),
     public: false,
-    features: [],
-    long: [],
+    features: [
+      'Draws a real Neovim inside a Unity Editor window',
+      'Opens scripts at the right line from a double-click or console error',
+      "Saving in Neovim refreshes Unity's assets",
+      'Shows file tabs, a split terminal and a Markdown preview',
+    ],
+    long: [
+      "Mortise puts Neovim inside the Unity Editor as a proper graphical client, not a terminal emulator. It is for developers who prefer Neovim and are tired of switching to a separate application to edit a script. It registers as Unity's external script editor, so opening a file just works.",
+    ],
   },
   {
     slug: 'cairn',
@@ -73,8 +101,15 @@ export const tools = [
     version: 'v0.2.0',
     repo: repo('Cairn'),
     public: false,
-    features: [],
-    long: [],
+    features: [
+      'Places are authored as small, readable JSON files',
+      'Imports them into real Unity assets with checks at import',
+      'Reports every malformed field by name instead of failing quietly',
+      'Each project declares its own vocabulary of place types',
+    ],
+    long: [
+      'Cairn keeps the places in a game world as typed records instead of burying them in scenes. It is for teams who want a change to a location to show up in a pull request as two readable lines, not an unreviewable scene diff. The same record can be a place in the world and a place in a story.',
+    ],
   },
 ];
 
@@ -103,7 +138,11 @@ export const companies = [
           'Cloud-native projects, interactive streaming, game-design tooling, narrative systems.',
       },
       { title: 'FF7: Revelation', org: 'Dev QA', years: '2025–27' },
-      { title: 'The Adventures of Elliot: The Millennium Tales', org: 'Dev QA', years: '2025' },
+      {
+        title: 'The Adventures of Elliot: The Millennium Tales',
+        org: 'Dev QA',
+        years: '2025',
+      },
       {
         title: 'Triangle Strategy VR',
         org: 'Dev QA & cutscene scripting',
@@ -125,7 +164,11 @@ export const companies = [
         blurb:
           'Coordination between Crystal Dynamics and Square Enix Japan on the Foundation engine.',
       },
-      { title: 'FINAL FANTASY XV', org: 'Production support', years: '2014–16' },
+      {
+        title: 'FINAL FANTASY XV',
+        org: 'Production support',
+        years: '2014–16',
+      },
     ],
   },
   {
@@ -165,25 +208,68 @@ export const contact = {
       key: 'social',
       title: 'Social',
       items: [
-        { key: 'x', label: 'X', site: 'X.com', handle: '@PatrionDigital', href: 'https://x.com/patriondigital' },
-        { key: 'bluesky', label: 'Bluesky', site: 'Bluesky', handle: '@patrion.bsky.social', href: 'https://bsky.app/profile/patrion.bsky.social' },
-        { key: 'linkedin', label: 'LinkedIn', site: 'LinkedIn', handle: 'linkedin.com/in/patricksiondavis', href: 'https://www.linkedin.com/in/patricksiondavis/' },
+        {
+          key: 'x',
+          label: 'X',
+          site: 'X.com',
+          handle: '@PatrionDigital',
+          href: 'https://x.com/patriondigital',
+        },
+        {
+          key: 'bluesky',
+          label: 'Bluesky',
+          site: 'Bluesky',
+          handle: '@patrion.bsky.social',
+          href: 'https://bsky.app/profile/patrion.bsky.social',
+        },
+        {
+          key: 'linkedin',
+          label: 'LinkedIn',
+          site: 'LinkedIn',
+          handle: 'linkedin.com/in/patricksiondavis',
+          href: 'https://www.linkedin.com/in/patricksiondavis/',
+        },
       ],
     },
     {
       key: 'gamesVideo',
       title: 'Games & video',
       items: [
-        { key: 'youtube', label: 'YouTube', site: 'YouTube', handle: '@Patriondigital', href: 'https://www.youtube.com/@Patriondigital' },
-        { key: 'itch', label: 'itch.io', site: 'itch.io', handle: 'patriondigital.itch.io', href: 'https://patriondigital.itch.io' },
+        {
+          key: 'youtube',
+          label: 'YouTube',
+          site: 'YouTube',
+          handle: '@Patriondigital',
+          href: 'https://www.youtube.com/@Patriondigital',
+        },
+        {
+          key: 'itch',
+          label: 'itch.io',
+          site: 'itch.io',
+          handle: 'patriondigital.itch.io',
+          href: 'https://patriondigital.itch.io',
+        },
       ],
     },
     {
       key: 'code',
       title: 'Code',
       items: [
-        { key: 'github', label: 'GitHub', site: 'GitHub', handle: 'github.com/PatrionDigital', href: 'https://github.com/PatrionDigital' },
-        { key: 'openupm', label: 'OpenUPM', site: 'OpenUPM', handle: 'com.patriondigital.*', href: 'https://openupm.com', hidden: true },
+        {
+          key: 'github',
+          label: 'GitHub',
+          site: 'GitHub',
+          handle: 'github.com/PatrionDigital',
+          href: 'https://github.com/PatrionDigital',
+        },
+        {
+          key: 'openupm',
+          label: 'OpenUPM',
+          site: 'OpenUPM',
+          handle: 'com.patriondigital.*',
+          href: 'https://openupm.com',
+          hidden: true,
+        },
       ],
     },
   ],
