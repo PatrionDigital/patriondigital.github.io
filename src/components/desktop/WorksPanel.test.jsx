@@ -255,3 +255,16 @@ test('reduced motion: pager jumps without smooth scrolling and pages never shrin
   const sheets = screen.getAllByRole('region', { name: /^Page \d of 3$/ });
   expect(sheets[0].style.transform).toBe('none');
 });
+
+test('Details opens the item page (the hash route resets the filter); back returns to the list', () => {
+  window.history.replaceState(null, '', '/#tools');
+  render(<Harness />);
+  fireEvent.click(within(card('tumbler')).getByRole('link', { name: /details/i }));
+  expect(screen.getByRole('heading', { level: 2, name: 'Tumbler' })).toBeInTheDocument();
+  expect(screen.getByText('2 of 7')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'All 7' })).toBeNull();
+
+  fireEvent.click(screen.getByRole('button', { name: '← All work' }));
+  expect(screen.getByRole('button', { name: 'All 7' })).toHaveAttribute('aria-pressed', 'true');
+  expect(card('tumbler')).toBeTruthy();
+});

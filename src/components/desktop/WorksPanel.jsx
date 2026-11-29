@@ -8,6 +8,7 @@ import { useReducedMotion } from '@/hooks/useMediaQuery';
 import { usePagedStack } from '@/hooks/usePagedStack';
 import PagedStack from './PagedStack';
 import WorkCard from './WorkCard';
+import ItemPage from './ItemPage';
 
 const FILTERS = [
   { key: 'all', label: 'All', Icon: null },
@@ -80,8 +81,8 @@ function Pager({ page, pageCount, goPage }) {
 }
 
 // The desktop work panel: filter + pager header over the paged stacking list.
-// While route.workSlug is set, the list gives way to the item page slot.
-export default function WorksPanel({ route, setRoute, itemPage = null }) {
+// While route.workSlug is set, the list gives way to the item page.
+export default function WorksPanel({ route, setRoute }) {
   const reducedMotion = useReducedMotion();
   const shown = useMemo(() => filterWorks(works, route.filter), [route.filter]);
 
@@ -122,11 +123,16 @@ export default function WorksPanel({ route, setRoute, itemPage = null }) {
     [shown, goToIndex, setRoute],
   );
 
-  if (route.workSlug) {
-    // Item page slot: Task 8 passes <ItemPage> here.
+  const current = route.workSlug ? works.find((w) => w.slug === route.workSlug) : null;
+  if (current) {
     return (
       <div data-part="item-page" className="flex min-h-0 flex-auto flex-col">
-        {itemPage}
+        <ItemPage
+          work={current}
+          siblings={shown.some((w) => w.slug === current.slug) ? shown : works}
+          onBack={() => setRoute({ ...route, workSlug: null })}
+          onOpen={openDetails}
+        />
       </div>
     );
   }
