@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { GitHubIcon } from './icons/brand';
 
+const ITCH_API_SELECTOR = 'script[src="https://static.itch.io/api.js"]';
+
 const BTN = 'inline-flex items-center justify-center gap-2 rounded-[3px] px-4 py-2 font-mono text-sm font-semibold';
 
 export default function PlayButton({ work, className = '' }) {
@@ -9,16 +11,28 @@ export default function PlayButton({ work, className = '' }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef(null);
 
+  // itch.io's api.js loads async (index.html) so it can never hold up the
+  // page. Attach now if it is already here, otherwise when it loads; until
+  // then (or if it never loads) the plain link to the game page works.
   useEffect(() => {
-    if (work.kind !== 'GAME') return;
-    const itch = window.Itch;
-    if (itch?.attachBuyButton && linkRef.current) {
+    if (work.kind !== 'GAME') return undefined;
+    const attach = () => {
+      const itch = window.Itch;
+      if (!itch?.attachBuyButton || !linkRef.current) return;
       try {
         itch.attachBuyButton(linkRef.current, { user: 'patriondigital', game: work.slug });
       } catch {
         /* the plain link still works */
       }
+    };
+    if (window.Itch) {
+      attach();
+      return undefined;
     }
+    const script = document.querySelector(ITCH_API_SELECTOR);
+    if (!script) return undefined;
+    script.addEventListener('load', attach, { once: true });
+    return () => script.removeEventListener('load', attach);
   }, [work.kind, work.slug]);
 
   useEffect(() => () => clearTimeout(timer.current), []);

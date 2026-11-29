@@ -50,6 +50,38 @@ test('PlayButton: attaches the itch buy button when api.js is loaded', () => {
   expect(attachBuyButton).toHaveBeenCalledWith(expect.any(HTMLElement), { user: 'patriondigital', game: 'luckyline' });
 });
 
+test('PlayButton: attaches once api.js finishes loading after the button mounts', () => {
+  const script = document.createElement('script');
+  script.setAttribute('src', 'https://static.itch.io/api.js');
+  document.head.appendChild(script);
+  try {
+    render(<PlayButton work={game} />);
+    const attachBuyButton = vi.fn();
+    window.Itch = { attachBuyButton };
+    script.dispatchEvent(new Event('load'));
+    expect(attachBuyButton).toHaveBeenCalledTimes(1);
+    expect(attachBuyButton).toHaveBeenCalledWith(expect.any(HTMLElement), { user: 'patriondigital', game: 'luckyline' });
+  } finally {
+    script.remove();
+  }
+});
+
+test('PlayButton: stops waiting for api.js once unmounted', () => {
+  const script = document.createElement('script');
+  script.setAttribute('src', 'https://static.itch.io/api.js');
+  document.head.appendChild(script);
+  try {
+    const { unmount } = render(<PlayButton work={game} />);
+    unmount();
+    const attachBuyButton = vi.fn();
+    window.Itch = { attachBuyButton };
+    script.dispatchEvent(new Event('load'));
+    expect(attachBuyButton).not.toHaveBeenCalled();
+  } finally {
+    script.remove();
+  }
+});
+
 test('PlayButton: private tool is a disabled Coming soon', () => {
   render(<PlayButton work={privateTool} />);
   expect(screen.getByRole('button', { name: /coming soon/i })).toBeDisabled();
