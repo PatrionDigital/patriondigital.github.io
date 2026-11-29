@@ -12,13 +12,17 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script>
       (function () {
+        var t = null;
         try {
-          var t = localStorage.getItem('patrion-theme');
+          t = localStorage.getItem('patrion-theme');
+        } catch (e) {}
+        try {
           if (t !== 'light' && t !== 'dark') {
             t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           }
           var r = document.documentElement;
           r.setAttribute('data-theme', t);
+          r.style.setProperty('color-scheme', t);
           r.style.setProperty('--c-ground', t === 'dark' ? '#070b1f' : '#f4f6fa');
           r.style.setProperty('--c-ink', t === 'dark' ? '#e8ecf7' : '#0b1233');
         } catch (e) {}

@@ -48,6 +48,15 @@ test("toggle flips theme, writes storage and CSS vars", () => {
   expect(root.style.getPropertyValue("--sb-bg")).toBe("#00106b");
 });
 
+test("color-scheme follows the theme so native scrollbars and controls match", () => {
+  mockSystem(false);
+  render(<ThemeProvider><Probe /></ThemeProvider>);
+  const root = document.documentElement;
+  expect(root.style.getPropertyValue("color-scheme")).toBe("light");
+  act(() => screen.getByRole("button").click());
+  expect(root.style.getPropertyValue("color-scheme")).toBe("dark");
+});
+
 test("readStoredTheme returns null when storage throws", () => {
   const broken = { getItem() { throw new Error("denied"); } };
   expect(readStoredTheme(broken)).toBeNull();

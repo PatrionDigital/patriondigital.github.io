@@ -27,6 +27,8 @@ function systemTheme() {
 function applyTheme(theme) {
   const root = document.documentElement;
   root.setAttribute("data-theme", theme);
+  // Native scrollbars and form controls follow the theme too.
+  root.style.setProperty("color-scheme", theme);
   for (const [key, value] of Object.entries(THEMES[theme])) {
     root.style.setProperty(`--c-${key}`, value);
   }
