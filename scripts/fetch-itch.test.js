@@ -24,3 +24,21 @@ test('network error never throws', async () => {
   expect(data).toEqual({ chameleons: prevEntry });
   expect(failed).toEqual(['chameleons']);
 });
+
+test('200 response without a title keeps previous entry and reports it', async () => {
+  for (const body of [async () => ({}), async () => { throw new SyntaxError('bad json'); }, async () => ({ title: '  ' })]) {
+    const fetchImpl = async () => ({ ok: true, json: body });
+    const { data, failed } = await fetchAll(['chameleons'], { fetchImpl, previous: { chameleons: prevEntry } });
+    expect(data).toEqual({ chameleons: prevEntry });
+    expect(failed).toEqual(['chameleons']);
+  }
+});
+
+test('passes an abort signal to fetch; a timeout/abort keeps previous', async () => {
+  let signal;
+  const fetchImpl = async (_url, opts) => { signal = opts?.signal; throw new DOMException('timeout', 'TimeoutError'); };
+  const { data, failed } = await fetchAll(['chameleons'], { fetchImpl, previous: { chameleons: prevEntry } });
+  expect(signal).toBeInstanceOf(AbortSignal);
+  expect(data).toEqual({ chameleons: prevEntry });
+  expect(failed).toEqual(['chameleons']);
+});

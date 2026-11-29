@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { games } from '../src/content/site.js';
 
 const ITCH_BASE = 'https://patriondigital.itch.io';
+const TIMEOUT_MS = 10000;
 export const OUT_PATH = fileURLToPath(new URL('../src/content/itch.generated.json', import.meta.url));
 
 export function normalizeItch(raw) {
@@ -21,9 +22,11 @@ export async function fetchAll(slugs, { fetchImpl = fetch, previous = {} } = {})
   await Promise.all(
     slugs.map(async (slug) => {
       try {
-        const res = await fetchImpl(`${ITCH_BASE}/${slug}/data.json`);
+        const res = await fetchImpl(`${ITCH_BASE}/${slug}/data.json`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        data[slug] = normalizeItch(await res.json());
+        const raw = await res.json();
+        if (typeof raw?.title !== 'string' || raw.title.trim() === '') throw new Error('not itch data');
+        data[slug] = normalizeItch(raw);
       } catch {
         failed.push(slug);
         if (previous[slug]) data[slug] = previous[slug];
