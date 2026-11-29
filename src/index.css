@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Short desktop windows (e.g. 1366×657, 1024×768): the sidebar tightens so its
+   intro, cards and contact links still fit without scrolling. */
+@custom-variant short (@media (max-height: 780px));
+
 @theme inline {
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;

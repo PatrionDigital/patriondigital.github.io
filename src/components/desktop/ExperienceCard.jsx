@@ -23,7 +23,7 @@ export default function ExperienceCard({ company, expanded, inert, onShowMore, r
       ref={ref}
       inert={inert}
       aria-label={company.name}
-      className="flex flex-none flex-col gap-1.5 rounded-[3px] border-[1.5px] border-sb-line bg-sb-surface px-3.5 py-3"
+      className="flex flex-none flex-col gap-1.5 rounded-[3px] border-[1.5px] border-sb-line bg-sb-surface px-3.5 py-3 short:gap-1 short:py-2"
     >
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="m-0 text-[15px] font-bold">{company.name}</h2>
@@ -45,7 +45,7 @@ export default function ExperienceCard({ company, expanded, inert, onShowMore, r
           onClick={onShowMore}
           aria-expanded={expanded ? 'true' : 'false'}
           aria-controls={overlayId(company)}
-          className={`${pill} self-start`}
+          className={`${pill} self-start short:min-h-7`}
         >
           {`Show more (${more})`}
         </button>
@@ -55,8 +55,8 @@ export default function ExperienceCard({ company, expanded, inert, onShowMore, r
 }
 
 // The expanded card: grows from the card's own box (from.top/from.height) to
-// fill the sidebar body (toHeight), and shrinks back to it on exit.
-export function ExperienceOverlay({ company, from, toHeight, reducedMotion, onClose }) {
+// fill the visible sidebar body (to.top/to.height), and shrinks back on exit.
+export function ExperienceOverlay({ company, from, to, reducedMotion, onClose }) {
   const closeRef = useRef(null);
 
   useEffect(() => {
@@ -71,7 +71,7 @@ export function ExperienceOverlay({ company, from, toHeight, reducedMotion, onCl
       role="region"
       aria-label={`${company.name} experience`}
       initial={{ top: from.top, height: from.height }}
-      animate={{ top: 0, height: toHeight }}
+      animate={{ top: to.top, height: to.height }}
       exit={{ top: from.top, height: from.height }}
       transition={transition}
       onKeyDown={(e) => {

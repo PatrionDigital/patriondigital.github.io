@@ -35,13 +35,18 @@ export default function Sidebar({ className = '' }) {
   const bodyRef = useRef(null);
   const cardRefs = useRef({});
   const lastOpenKey = useRef(null);
-  // { key, from: { top, height }, toHeight } while a card is expanded
+  // { key, from: { top, height }, to: { top, height } } while a card is expanded
   const [open, setOpen] = useState(null);
 
   const list = companiesWithEntries(companies);
   const openCompany = open ? list.find((c) => c.key === open.key) : null;
 
-  const measureBody = () => bodyRef.current?.clientHeight || FALLBACK_BODY_HEIGHT;
+  // The visible part of the body: it scrolls on windows too short for it, so
+  // the expanded card starts at the current scroll offset.
+  const measureBody = () => ({
+    top: bodyRef.current?.scrollTop || 0,
+    height: bodyRef.current?.clientHeight || FALLBACK_BODY_HEIGHT,
+  });
 
   const expand = (company) => {
     const card = cardRefs.current[company.key];
@@ -52,7 +57,7 @@ export default function Sidebar({ className = '' }) {
         top: card?.offsetTop || 0,
         height: card?.offsetHeight || FALLBACK_CARD_HEIGHT,
       },
-      toHeight: measureBody(),
+      to: measureBody(),
     });
   };
 
@@ -63,7 +68,7 @@ export default function Sidebar({ className = '' }) {
   useEffect(() => {
     if (!isOpen) return undefined;
     const onResize = () =>
-      setOpen((current) => (current ? { ...current, toHeight: measureBody() } : current));
+      setOpen((current) => (current ? { ...current, to: measureBody() } : current));
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, [isOpen]);
@@ -79,9 +84,9 @@ export default function Sidebar({ className = '' }) {
 
   return (
     <aside
-      className={`box-border flex min-w-0 flex-col overflow-hidden rounded-[4px] bg-sb-bg px-[22px] py-6 text-sb-ink ${className}`}
+      className={`box-border flex min-w-0 flex-col overflow-hidden rounded-[4px] bg-sb-bg px-[22px] py-6 text-sb-ink short:py-4 ${className}`}
     >
-      <div data-part="header" className="flex flex-none items-center gap-2.5 pb-4">
+      <div data-part="header" className="flex flex-none items-center gap-2.5 pb-4 short:pb-3">
         <Mark size={40} veins accent="var(--sb-accent)" className="flex-none text-sb-ink" />
         <h1 className="m-0 text-[26px] leading-[1.1] font-bold whitespace-nowrap">
           Patrick Davis
@@ -89,7 +94,13 @@ export default function Sidebar({ className = '' }) {
         <ThemeToggle />
       </div>
 
-      <div ref={bodyRef} className="relative flex min-h-0 flex-auto flex-col gap-4">
+      <div
+        ref={bodyRef}
+        data-part="body"
+        className={`relative flex min-h-0 flex-auto flex-col gap-4 overscroll-contain short:gap-2.5 ${
+          isOpen ? 'overflow-hidden' : 'overflow-y-auto'
+        }`}
+      >
         <div inert={isOpen} className="flex flex-none flex-col gap-1.5">
           <p data-part="intro" className="m-0 text-base">
             {intro.lines.map((line, i) => (
@@ -121,7 +132,7 @@ export default function Sidebar({ className = '' }) {
               key={openCompany.key}
               company={openCompany}
               from={open.from}
-              toHeight={open.toHeight}
+              to={open.to}
               reducedMotion={reducedMotion}
               onClose={collapse}
             />

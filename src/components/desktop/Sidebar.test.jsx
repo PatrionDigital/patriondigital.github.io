@@ -166,3 +166,20 @@ test('a company with only its title role renders no latest item and no Show more
   expect(screen.queryByRole('button')).not.toBeInTheDocument();
   expect(container.querySelector('[data-part="latest"]')).toBeNull();
 });
+
+test('the body scrolls when closed; an expanded card covers the visible part of it', async () => {
+  const { container } = renderSidebar();
+  const body = container.querySelector('[data-part="body"]');
+  expect(body).toHaveClass('overflow-y-auto');
+  // jsdom has no layout: pretend the body is 300px tall and scrolled 90px down.
+  Object.defineProperty(body, 'clientHeight', { configurable: true, value: 300 });
+  Object.defineProperty(body, 'scrollTop', { configurable: true, value: 90 });
+
+  fireEvent.click(screen.getByRole('button', { name: 'Show more (5)' }));
+  expect(body).toHaveClass('overflow-hidden');
+  const region = screen.getByRole('region', { name: /square enix experience/i });
+  await waitFor(() => {
+    expect(region.style.top).toBe('90px');
+    expect(region.style.height).toBe('300px');
+  });
+});
