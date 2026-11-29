@@ -1,0 +1,239 @@
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { works } from '@/content';
+import { useHashRoute } from '@/lib/route';
+import WorksPanel from './WorksPanel';
+
+// jsdom has no layout: drive the panel height through a stubbed ResizeObserver,
+// and make Element.scrollTo move scrollTop and fire a scroll event.
+let panelHeight = 640;
+const observers = new Set();
+
+class StubResizeObserver {
+  constructor(callback) {
+    this.callback = callback;
+    this.targets = [];
+  }
+  observe(target) {
+    this.targets.push(target);
+    observers.add(this);
+    this.callback([{ target, contentRect: { height: panelHeight } }], this);
+  }
+  unobserve() {}
+  disconnect() {
+    observers.delete(this);
+  }
+}
+
+function resizePanel(height) {
+  panelHeight = height;
+  act(() => {
+    observers.forEach((o) =>
+      o.targets.forEach((target) => o.callback([{ target, contentRect: { height } }], o)),
+    );
+  });
+}
+
+const scrollTo = vi.fn(function scrollTo({ top }) {
+  this.scrollTop = top;
+  this.dispatchEvent(new Event('scroll'));
+});
+
+const slugs = works.map((w) => w.slug);
+
+function Harness() {
+  const [route, setRoute] = useHashRoute(slugs);
+  return <WorksPanel route={route} setRoute={setRoute} />;
+}
+
+function card(slug) {
+  return document.getElementById(`card-${slug}`);
+}
+
+const setupMatchMedia = window.matchMedia;
+
+beforeEach(() => {
+  panelHeight = 640;
+  observers.clear();
+  window.history.replaceState(null, '', '/');
+  window.ResizeObserver = StubResizeObserver;
+  scrollTo.mockClear();
+  Element.prototype.scrollTo = scrollTo;
+});
+
+afterEach(() => {
+  delete window.ResizeObserver;
+  delete Element.prototype.scrollTo;
+  window.matchMedia = setupMatchMedia;
+});
+
+test('filter buttons show counts and set the hash', () => {
+  render(<Harness />);
+  const all = screen.getByRole('button', { name: 'All 7' });
+  const games = screen.getByRole('button', { name: 'Games 2' });
+  const tools = screen.getByRole('button', { name: 'Tools 5' });
+  expect(all).toHaveAttribute('aria-pressed', 'true');
+  expect(tools).toHaveAttribute('aria-pressed', 'false');
+  expect(games.querySelector('svg')).toBeTruthy();
+  expect(tools.querySelector('svg')).toBeTruthy();
+
+  fireEvent.click(tools);
+  expect(window.location.hash).toBe('#tools');
+  expect(screen.getByRole('button', { name: 'Tools 5' })).toHaveAttribute('aria-pressed', 'true');
+  expect(card('lucky-line')).toBeNull();
+  expect(card('tumbler')).toBeTruthy();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Games 2' }));
+  expect(window.location.hash).toBe('#games');
+  expect(card('tumbler')).toBeNull();
+});
+
+test('changing filter resets to page 1', () => {
+  render(<Harness />);
+  fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+  expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Tools 5' }));
+  expect(screen.getByText('Page 1 of 2')).toBeInTheDocument();
+  expect(scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: 'auto' });
+});
+
+test('pager shows Page x of y and arrows disable at the ends', () => {
+  render(<Harness />);
+  const prev = screen.getByRole('button', { name: 'Previous page' });
+  const next = screen.getByRole('button', { name: 'Next page' });
+  expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
+  expect(prev).toBeDisabled();
+  expect(next).toBeEnabled();
+
+  fireEvent.click(next);
+  expect(scrollTo).toHaveBeenLastCalledWith({ top: 650, behavior: 'smooth' });
+  expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+  expect(prev).toBeEnabled();
+
+  fireEvent.click(next);
+  expect(screen.getByText('Page 3 of 3')).toBeInTheDocument();
+  expect(next).toBeDisabled();
+
+  fireEvent.click(prev);
+  expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+});
+
+test('pager is hidden when there is only one page', () => {
+  render(<Harness />);
+  fireEvent.click(screen.getByRole('button', { name: 'Games 2' }));
+  expect(screen.queryByText(/^Page \d+ of \d+$/)).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
+});
+
+test('pages are sticky sheets that peek 14px per depth', () => {
+  render(<Harness />);
+  const sheets = screen.getAllByRole('region', { name: /^Page \d of 3$/ });
+  expect(sheets).toHaveLength(3);
+  expect(sheets.map((s) => s.style.top)).toEqual(['0px', '14px', '28px']);
+  expect(sheets.map((s) => s.style.height)).toEqual(['632px', '618px', '604px']);
+  expect(sheets[0].style.position).toBe('sticky');
+  expect(within(sheets[0]).getAllByRole('article')).toHaveLength(3);
+  expect(within(sheets[2]).getAllByRole('article')).toHaveLength(1);
+});
+
+test('card: type tag, title, meta, two-line blurb, links, buttons', () => {
+  render(<Harness />);
+  const lucky = card('lucky-line');
+  const ll = works.find((w) => w.slug === 'lucky-line');
+  const c = within(lucky);
+  expect(c.getByText('GAME')).toBeInTheDocument();
+  expect(c.getByRole('heading', { level: 3, name: 'Lucky Line' })).toBeInTheDocument();
+  expect(c.getByText('Game · browser · free on itch.io')).toBeInTheDocument();
+  expect(c.getByText(ll.blurb)).toHaveClass('line-clamp-2');
+  expect(lucky.querySelector('img').getAttribute('src')).toBe(ll.thumb);
+  expect(c.getByText('Built with')).toBeInTheDocument();
+  expect(c.getByRole('link', { name: 'Clutch' })).toHaveAttribute('href', '#card-clutch');
+  expect(c.getByRole('link', { name: 'Tumbler' })).toHaveAttribute('href', '#card-tumbler');
+  expect(c.getByRole('link', { name: 'Play free on itch.io' })).toHaveAttribute('href', ll.href);
+  expect(lucky.style.borderLeft).toContain('var(--c-game)');
+
+  const tumbler = within(card('tumbler'));
+  expect(tumbler.getByText('TOOL')).toBeInTheDocument();
+  expect(tumbler.getByRole('img', { name: 'Tumbler' })).toBeInTheDocument(); // NoMedia, no thumb
+  expect(tumbler.getByText('Used in')).toBeInTheDocument();
+  expect(tumbler.getByRole('button', { name: 'Coming soon' })).toBeDisabled();
+  expect(card('tumbler').style.borderLeft).toContain('var(--c-tool)');
+
+  fireEvent.click(c.getByRole('link', { name: 'Details →' }));
+  expect(window.location.hash).toBe('#/work/lucky-line');
+  // the item page slot replaces the list (Task 8 fills it)
+  expect(card('lucky-line')).toBeNull();
+  expect(screen.queryByRole('group', { name: 'Filter the work' })).toBeNull();
+});
+
+test('Built with link scrolls to that card', () => {
+  render(<Harness />);
+  // Clutch (feed index 3) sits on page 2; its "Used in" link goes back to Lucky Line on page 1.
+  fireEvent.click(within(card('lucky-line')).getByRole('link', { name: 'Clutch' }));
+  expect(scrollTo).toHaveBeenLastCalledWith({ top: 650, behavior: 'smooth' });
+  expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+  expect(window.location.hash).toBe('');
+
+  fireEvent.click(within(card('clutch')).getByRole('link', { name: 'Lucky Line' }));
+  expect(scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: 'smooth' });
+  expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
+});
+
+test('a link to a card outside the filter switches to All and jumps there', () => {
+  render(<Harness />);
+  fireEvent.click(screen.getByRole('button', { name: 'Games 2' }));
+  fireEvent.click(within(card('lucky-line')).getByRole('link', { name: 'Clutch' }));
+  expect(window.location.hash).toBe('');
+  expect(screen.getByRole('button', { name: 'All 7' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+});
+
+test('resize that drops cards per page clamps the page', () => {
+  render(<Harness />);
+  const next = screen.getByRole('button', { name: 'Next page' });
+  fireEvent.click(next);
+  fireEvent.click(next);
+  expect(screen.getByText('Page 3 of 3')).toBeInTheDocument();
+
+  // 1 card per page: the card that was on screen (Cairn, the 7th) stays on screen.
+  resizePanel(200);
+  expect(screen.getByText('Page 7 of 7')).toBeInTheDocument();
+
+  // back to 3 per page: page 7 of 7 must not survive as an out-of-range page.
+  resizePanel(640);
+  expect(screen.getByText('Page 3 of 3')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled();
+});
+
+test('falls back to a 560px panel when unmeasured', () => {
+  delete window.ResizeObserver;
+  render(<Harness />);
+  // (560 - 42 - 8 - 24 + 12) / 188 = 2.6 → 2 per page
+  expect(screen.getByText('Page 1 of 4')).toBeInTheDocument();
+});
+
+test('a covered page shrinks to 0.94 from the top', async () => {
+  render(<Harness />);
+  const sheets = screen.getAllByRole('region', { name: /^Page \d of 3$/ });
+  expect(sheets[0].style.transformOrigin).toBe('top center');
+  fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+  await waitFor(() => expect(sheets[0].style.transform).toBe('scale(0.94)'));
+  expect(sheets[1].style.transform).toBe('none');
+});
+
+test('reduced motion: pager jumps without smooth scrolling and pages never shrink', async () => {
+  window.matchMedia = (query) => ({
+    matches: query === '(prefers-reduced-motion: reduce)',
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  });
+  render(<Harness />);
+  fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+  expect(scrollTo).toHaveBeenLastCalledWith({ top: 650, behavior: 'auto' });
+  expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
+  await new Promise((r) => setTimeout(r, 50));
+  const sheets = screen.getAllByRole('region', { name: /^Page \d of 3$/ });
+  expect(sheets[0].style.transform).toBe('none');
+});
