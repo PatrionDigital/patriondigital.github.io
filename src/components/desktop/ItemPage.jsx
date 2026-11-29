@@ -3,12 +3,10 @@ import { motion } from 'framer-motion';
 import TypeTag from '@/components/TypeTag';
 import PlayButton from '@/components/PlayButton';
 import NoMedia from '@/components/NoMedia';
-import { works as allWorks } from '@/content';
 import { hasText } from '@/lib/works';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
 
 const MotionDiv = motion.div;
-const TITLES = Object.fromEntries(allWorks.map((w) => [w.slug, w.title]));
 
 const OUTLINE =
   'inline-flex min-h-10 cursor-pointer items-center rounded-[2px] bg-surface px-3.5 text-sm text-ink';
@@ -32,16 +30,6 @@ function Hero({ work }) {
   return <img src={work.hero.src} alt="" className="block h-full w-full object-cover" />;
 }
 
-// Facts for display: tools also show their git URL, derived from the repo link.
-function factsOf(work) {
-  const facts = [...work.facts];
-  if (work.kind === 'TOOL' && work.href && !facts.some(([label]) => label === 'Git URL')) {
-    facts.push(['Git URL', `${work.href}.git`]);
-  }
-  if (hasText(work.tags)) facts.push(['Tags', work.tags.filter(hasText).join(', ')]);
-  return facts;
-}
-
 export default function ItemPage({ work, siblings, onBack, onOpen }) {
   const reducedMotion = useReducedMotion();
   const headingRef = useRef(null);
@@ -51,7 +39,7 @@ export default function ItemPage({ work, siblings, onBack, onOpen }) {
     headingRef.current?.focus({ preventScroll: true });
   }, [work.slug]);
 
-  const list = siblings.some((w) => w.slug === work.slug) ? siblings : allWorks;
+  const list = siblings;
   const index = list.findIndex((w) => w.slug === work.slug);
   const prev = index > 0 ? list[index - 1] : null;
   const next = index >= 0 && index < list.length - 1 ? list[index + 1] : null;
@@ -59,8 +47,8 @@ export default function ItemPage({ work, siblings, onBack, onOpen }) {
   const paragraphs = work.long.filter(hasText);
   const features = work.features.filter(hasText);
   const shots = work.shots.filter(hasText);
-  const facts = factsOf(work);
-  const { label, slugs } = work.links;
+  const facts = work.facts.filter(([, v]) => hasText(v));
+  const { label, items } = work.links;
 
   return (
     <div className="flex min-h-0 flex-auto flex-col gap-3">
@@ -73,7 +61,7 @@ export default function ItemPage({ work, siblings, onBack, onOpen }) {
         >
           ← All work
         </button>
-        <span className="text-[13px] text-muted">{`${index + 1} of ${list.length}`}</span>
+        {index >= 0 && <span className="text-[13px] text-muted">{`${index + 1} of ${list.length}`}</span>}
       </div>
 
       <MotionDiv
@@ -161,10 +149,10 @@ export default function ItemPage({ work, siblings, onBack, onOpen }) {
             </div>
           )}
 
-          {slugs.length > 0 && (
+          {items.length > 0 && (
             <div className="flex flex-wrap items-center gap-2.5 text-sm">
               <span className="text-muted">{label}</span>
-              {slugs.map((slug) => (
+              {items.map(({ slug, title }) => (
                 <button
                   key={slug}
                   type="button"
@@ -172,7 +160,7 @@ export default function ItemPage({ work, siblings, onBack, onOpen }) {
                   className="min-h-9 cursor-pointer rounded-[2px] bg-surface px-3 text-[13px] text-ink"
                   style={{ border: '1px solid var(--c-lineStrong)' }}
                 >
-                  {TITLES[slug] ?? slug}
+                  {title}
                 </button>
               ))}
             </div>

@@ -65,8 +65,48 @@ describe('buildWorks', () => {
 
   test('tool links are "Used in", game links "Built with"', () => {
     const w = buildWorks(fixtureContent, itch);
-    expect(w[0].links).toEqual({ label: 'Built with', slugs: ['tumbler'] });
-    expect(w[1].links).toEqual({ label: 'Used in', slugs: ['lucky-line'] });
+    expect(w[0].links).toEqual({
+      label: 'Built with',
+      slugs: ['tumbler'],
+      items: [{ slug: 'tumbler', title: 'Tumbler' }],
+    });
+    expect(w[1].links).toEqual({
+      label: 'Used in',
+      slugs: ['lucky-line'],
+      items: [{ slug: 'lucky-line', title: 'Lucky Line' }],
+    });
+  });
+
+  test('game facts: price, engine, tags, released, built with (only with text)', () => {
+    const content = {
+      ...fixtureContent,
+      games: [{ slug: 'lucky-line', title: 'Lucky Line', engine: 'Unity 6', year: 2026, builtWith: ['tumbler'] }, { slug: 'chameleons', title: 'Chameleons' }],
+    };
+    const w = buildWorks(content, itch);
+    expect(w[0].facts).toEqual([
+      ['Price', 'Free'],
+      ['Engine', 'Unity 6'],
+      ['Tags', 'puzzle, score-attack'],
+      ['Released', '2026'],
+      ['Built with', 'Tumbler'],
+    ]);
+    expect(w[2].facts).toEqual([]);
+  });
+
+  test('tool facts: version, unity, git url, status', () => {
+    const content = { ...fixtureContent, feedOrder: ['tumbler', 'gantry'] };
+    const [pub, priv] = buildWorks(content, itch);
+    expect(pub.facts).toEqual([
+      ['Version', 'v0.1.0'],
+      ['Unity', 'Unity 6'],
+      ['Git URL', 'https://github.com/PatrionDigital/Tumbler.git'],
+      ['Status', 'Public'],
+    ]);
+    expect(priv.facts).toEqual([
+      ['Unity', 'Unity 6'],
+      ['Git URL', 'https://github.com/PatrionDigital/Gantry.git'],
+      ['Status', 'Private for now'],
+    ]);
   });
 
   test('private tool has no installUrl; public tool gets repo.git#version', () => {
