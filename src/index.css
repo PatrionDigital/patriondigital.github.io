@@ -1,10 +1,55 @@
 @import "tailwindcss";
 
+/* Short desktop windows (e.g. 1366×657, 1024×768): the sidebar tightens so its
+   intro, cards and contact links still fit without scrolling. */
+@custom-variant short (@media (max-height: 780px));
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ground: var(--c-ground);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-ink);
+  --color-body2: var(--c-body2);
+  --color-muted: var(--c-muted);
+  --color-fill: var(--c-fill);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-lineStrong);
+  --color-sheet: var(--c-sheet);
+  --color-footer: var(--c-footer);
+  --color-primary: var(--c-primary);
+  --color-on-primary: var(--c-onPrimary);
+  --color-game: var(--c-game);
+  --color-on-game: var(--c-onGame);
+  --color-tool: var(--c-tool);
+  --color-on-tool: var(--c-onTool);
+
+  --color-sb-bg: var(--sb-bg);
+  --color-sb-ink: var(--sb-ink);
+  --color-sb-muted: var(--sb-muted);
+  --color-sb-body2: var(--sb-body2);
+  --color-sb-surface: var(--sb-surface);
+  --color-sb-line: var(--sb-line);
+  --color-sb-line-strong: var(--sb-lineStrong);
+  --color-sb-accent: var(--sb-accent);
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
+  background: var(--c-ground);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }

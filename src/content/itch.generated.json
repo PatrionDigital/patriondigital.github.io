@@ -1,0 +1,50 @@
+{
+  "lucky-line": {
+    "title": "Lucky Line",
+    "cover": "https://img.itch.zone/aW1nLzMyMTgxNjkxLnBuZw==/315x250%23c/ek2UlM.png",
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvNTM0NTk1NC8zMjE4MTg3Mi5qcGc=/347x500/9b8Vyi.jpg",
+      "https://img.itch.zone/aW1hZ2UvNTM0NTk1NC8zMjE4MTg3MC5qcGc=/347x500/k8JHwm.jpg",
+      "https://img.itch.zone/aW1hZ2UvNTM0NTk1NC8zMjE4MTg3MS5qcGc=/347x500/8%2F0hAg.jpg",
+      "https://img.itch.zone/aW1hZ2UvNTM0NTk1NC8zMjE4MTg4Mi5qcGc=/347x500/sKlhjU.jpg"
+    ],
+    "tags": [
+      "2d",
+      "arcade",
+      "cyberpunk",
+      "dice",
+      "high-score",
+      "math",
+      "puzzle",
+      "score-attack",
+      "synthwave",
+      "unity"
+    ],
+    "price": "$0.00"
+  },
+  "chameleons": {
+    "title": "Chameleons",
+    "cover": "https://img.itch.zone/aW1nLzMyNjQ3NzE1LnBuZw==/315x250%23c/KaxW6P.png",
+    "screenshots": [
+      "https://img.itch.zone/aW1hZ2UvNTM3ODcyMS8zMjY0Nzc0NS5wbmc=/347x500/JOii3U.png",
+      "https://img.itch.zone/aW1hZ2UvNTM3ODcyMS8zMjY0Nzc0Ny5wbmc=/347x500/mDvRPf.png",
+      "https://img.itch.zone/aW1hZ2UvNTM3ODcyMS8zMjY0Nzc0OC5wbmc=/347x500/NLH0da.png",
+      "https://img.itch.zone/aW1hZ2UvNTM3ODcyMS8zMjY0Nzc0Ni5wbmc=/347x500/lluADp.png",
+      "https://img.itch.zone/aW1hZ2UvNTM3ODcyMS8zMjY0Nzc0OS5wbmc=/347x500/O4lPgr.png"
+    ],
+    "tags": [
+      "2d",
+      "arcade",
+      "casual",
+      "colorful",
+      "fast-paced",
+      "high-score",
+      "minimalist",
+      "mouse-only",
+      "puzzle",
+      "singleplayer",
+      "touch-friendly"
+    ],
+    "price": "$0.00"
+  }
+}

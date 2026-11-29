@@ -1,0 +1,276 @@
+// Hand-edited content. Empty copy fields are hidden by the UI; never put bracketed placeholders here.
+
+export const intro = {
+  lines: ['Technical game designer in Tokyo.', 'Twelve years at Square Enix.'],
+  availability: 'Open to consulting and part-time remote work.',
+};
+
+export const games = [
+  {
+    slug: 'lucky-line',
+    title: 'Lucky Line',
+    year: 2026,
+    builtWith: ['clutch', 'tumbler'],
+  },
+  {
+    slug: 'chameleons',
+    title: 'Chameleons',
+    year: 2026,
+  },
+];
+
+const repo = (name) => `https://github.com/PatrionDigital/${name}`;
+
+export const tools = [
+  {
+    slug: 'tumbler',
+    title: 'Tumbler',
+    oneLiner: 'Juice for Unity; first feature NumberFlow, rolling digits for TextMeshPro',
+    version: 'v0.1.0',
+    repo: repo('Tumbler'),
+    public: false,
+    features: [
+      'Rolls each digit to its new value, like an odometer',
+      'Works on world-space text and on Canvas',
+      'Formats decimals, grouping, signs, prefixes and suffixes',
+      'One switch turns every roll off for reduced motion',
+    ],
+    usedIn: ['lucky-line'],
+    long: [
+      'Tumbler is a small set of juice features for Unity, starting with NumberFlow: a TextMeshPro number that rolls its digits to a new value instead of jumping. It is for developers who want scores, timers and prices to feel alive without hand-animating text. It is a C# port of an idea from the web, built to stay cheap enough to use on dozens of numbers at once.',
+    ],
+  },
+  {
+    slug: 'clutch',
+    title: 'Clutch',
+    oneLiner:
+      'Gamepad support beyond the Input System: Stadia as a real Gamepad with rumble, pad families for prompts, Rumble Gym',
+    version: 'v0.2.2',
+    repo: repo('Clutch'),
+    public: false,
+    features: [
+      'Makes the Stadia controller a real Gamepad, with rumble',
+      'Adds rumble for the Switch Pro Controller over USB',
+      'Tells you which button prompts to show: Xbox, PlayStation, Switch',
+      'Includes Rumble Gym, a test bench under Tools > Clutch',
+    ],
+    usedIn: ['lucky-line'],
+    long: [
+      "Clutch fills the gaps in Unity's Input System for gamepads: pads that show up as generic joysticks, or that cannot rumble. It is for developers who want every controller to behave the same way in their game. It was pulled out of a game project so every project can share the same fixes.",
+    ],
+  },
+  {
+    slug: 'gantry',
+    title: 'Gantry',
+    oneLiner:
+      'Agentic coding control panel in the Unity Editor: Claude Code sessions, GitHub issues/PRs, MCP scoping',
+    version: 'v0.31.0',
+    repo: repo('Gantry'),
+    public: false,
+    features: [
+      'Runs Claude Code sessions inside the Unity Editor',
+      'Keeps several sessions in a list, each with its own history',
+      "Shows the project's GitHub issues next to the work",
+      'Agents can work in their own git worktrees, then get reviewed',
+    ],
+    long: [
+      'Gantry is a control panel for agentic coding that lives inside the Unity Editor. It is for developers who want an agent to read the code, drive the Editor and work through GitHub issues without leaving Unity. It began as a read-only GitHub panel and grew into the place where agent sessions are run and reviewed.',
+    ],
+  },
+  {
+    slug: 'mortise',
+    title: 'Mortise',
+    oneLiner: 'Neovim inside the Unity Editor as a real GUI client',
+    version: 'v0.4.0',
+    repo: repo('Mortise'),
+    public: false,
+    features: [
+      'Draws a real Neovim inside a Unity Editor window',
+      'Double-clicking a script or console error opens the right line',
+      "Saving in Neovim refreshes Unity's assets",
+      'Shows file tabs, a split terminal and a Markdown preview',
+    ],
+    long: [
+      "Mortise puts Neovim inside the Unity Editor as a proper graphical client, not a terminal emulator. It is for developers who prefer Neovim and are tired of switching to a separate application to edit a script. It registers as Unity's external script editor, so opening a file just works.",
+    ],
+  },
+  {
+    slug: 'cairn',
+    title: 'Cairn',
+    oneLiner: 'Typed, reviewable world records: places as diffable JSON imported into assets',
+    version: 'v0.2.0',
+    repo: repo('Cairn'),
+    public: false,
+    features: [
+      'Each place is a short JSON file you write by hand',
+      'Imports them into real Unity assets with checks at import',
+      'Reports every malformed field by name instead of failing quietly',
+      'Each project declares its own vocabulary of place types',
+    ],
+    long: [
+      'Cairn keeps the places in a game world as typed records instead of burying them in scenes. It is for teams who want moving a location to read clearly in code review, not vanish inside a scene diff. One record can serve both as a spot on the map and as a setting within the story.',
+    ],
+  },
+];
+
+export const feedOrder = [
+  'lucky-line',
+  'tumbler',
+  'chameleons',
+  'clutch',
+  'gantry',
+  'mortise',
+  'cairn',
+];
+
+export const companies = [
+  {
+    key: 'se',
+    name: 'Square Enix',
+    years: '2014 – now',
+    title: 'Technical Game Designer, R&D',
+    entries: [
+      {
+        title: 'Technical Game Designer, R&D',
+        org: 'Square Enix',
+        years: 'now',
+        blurb:
+          'Cloud-native projects, interactive streaming, game-design tooling, narrative systems.',
+      },
+      { title: 'FF7: Revelation', org: 'Dev QA', years: '2025–27' },
+      {
+        title: 'The Adventures of Elliot: The Millennium Tales',
+        org: 'Dev QA',
+        years: '2025',
+      },
+      {
+        title: 'Triangle Strategy VR',
+        org: 'Dev QA & cutscene scripting',
+        years: '2024',
+        blurb:
+          'Kept cutscenes true to the original on new VR hardware, and re-scripted them for new systems.',
+      },
+      {
+        title: 'Technical Game Designer',
+        org: 'Foundation engine, unannounced project',
+        years: '2017–21',
+        blurb:
+          'Bridged designers and engine developers; designed a new quest system and a multiplayer quest type.',
+      },
+      {
+        title: "Marvel's Avengers",
+        org: 'Production support',
+        years: '2016–17',
+        blurb:
+          'Coordination between Crystal Dynamics and Square Enix Japan on the Foundation engine.',
+      },
+      {
+        title: 'FINAL FANTASY XV',
+        org: 'Production support',
+        years: '2014–16',
+      },
+    ],
+  },
+  {
+    key: 'pd',
+    name: 'Patrion Digital',
+    years: '2010 – now',
+    title: 'Crafter of Ludic Artifices',
+    entries: [
+      {
+        title: 'Crafter of Ludic Artifices',
+        org: 'Independent studio',
+        years: '2010–now',
+        blurb: 'Technology-led game design consulting, Unity tools, and games.',
+      },
+      { title: 'Lucky Line', org: 'Game', years: '2026' },
+      { title: 'Chameleons', org: 'Game', years: '2026' },
+      {
+        title: 'Unity tools (Gantry · Cairn · Clutch · Tumbler · Mortise)',
+        org: 'Tools',
+        years: '2026',
+      },
+      {
+        title: 'Web3 game consulting (MetaBoy / MetaFriends · Vermin on Sol)',
+        org: 'Consulting',
+        years: '2021–25',
+        blurb:
+          'Design direction, tokenomics, integration support; two game jams for new developers.',
+      },
+    ],
+  },
+];
+
+export const contact = {
+  email: 'psd@patrion.xyz',
+  groups: [
+    {
+      key: 'social',
+      title: 'Social',
+      items: [
+        {
+          key: 'x',
+          label: 'X',
+          site: 'X.com',
+          handle: '@PatrionDigital',
+          href: 'https://x.com/patriondigital',
+        },
+        {
+          key: 'bluesky',
+          label: 'Bluesky',
+          site: 'Bluesky',
+          handle: '@patrion.bsky.social',
+          href: 'https://bsky.app/profile/patrion.bsky.social',
+        },
+        {
+          key: 'linkedin',
+          label: 'LinkedIn',
+          site: 'LinkedIn',
+          handle: 'linkedin.com/in/patricksiondavis',
+          href: 'https://www.linkedin.com/in/patricksiondavis/',
+        },
+      ],
+    },
+    {
+      key: 'gamesVideo',
+      title: 'Games & video',
+      items: [
+        {
+          key: 'youtube',
+          label: 'YouTube',
+          site: 'YouTube',
+          handle: '@Patriondigital',
+          href: 'https://www.youtube.com/@Patriondigital',
+        },
+        {
+          key: 'itch',
+          label: 'itch.io',
+          site: 'itch.io',
+          handle: 'patriondigital.itch.io',
+          href: 'https://patriondigital.itch.io',
+        },
+      ],
+    },
+    {
+      key: 'code',
+      title: 'Code',
+      items: [
+        {
+          key: 'github',
+          label: 'GitHub',
+          site: 'GitHub',
+          handle: 'github.com/PatrionDigital',
+          href: 'https://github.com/PatrionDigital',
+        },
+        {
+          key: 'openupm',
+          label: 'OpenUPM',
+          site: 'OpenUPM',
+          handle: 'com.patriondigital.*',
+          href: 'https://openupm.com',
+          hidden: true,
+        },
+      ],
+    },
+  ],
+};

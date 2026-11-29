@@ -1,16 +1,68 @@
-# React + Vite
+# patrion.xyz
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Patrick Davis's portfolio site: his games and Unity tools, his work history, and how to reach him. It is a React app built with Vite and Tailwind, published to GitHub Pages at https://patrion.xyz.
 
-Currently, two official plugins are available:
+On a desktop window (1024 px and wider) the whole site fits on one screen: a sidebar with the intro, work history and contact links, and a paged list of games and tools. On a phone it is a single screen with Works, Credits and Contact at the bottom. Item pages have their own links: `#/work/<slug>`, or `#games/work/<slug>` and `#tools/work/<slug>` when opened from a filter.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Commands
 
-## React Compiler
+```sh
+npm install       # once
+npm run dev       # local dev server with hot reload
+npm test          # Vitest, run once
+npm run lint      # ESLint; should report no errors
+npm run build     # fetches itch.io data, then builds into dist/
+npm run deploy    # builds, then publishes dist/ to the gh-pages branch
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Editing the content
 
-## Expanding the ESLint configuration
+All copy lives in `src/content/site.js`. Leave a field out (or empty) to hide its section; never put placeholder text in brackets.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Add a game
+
+1. Publish the game on itch.io under `patriondigital`.
+2. Add an entry to `games` with its itch.io slug (the last part of `patriondigital.itch.io/<slug>`):
+
+   ```js
+   { slug: 'my-game', title: 'My Game', year: 2027 }
+   ```
+
+   Optional extras: `pitch` (the one-line blurb; without it the card shows the first three itch.io tags), `long` (paragraphs for the item page), `engine`, `builtWith` (slugs of tools used), and `media` (`thumb`, `hero`, `heroType: 'video'`, `shots`) to override the itch.io images.
+3. Add the slug to `feedOrder` where it should appear in the list.
+
+`npm run build` runs `scripts/fetch-itch.mjs` first, which downloads each game's title, cover, screenshots, tags and price from itch.io into `src/content/itch.generated.json`. Commit that file. If itch.io can't be reached, the build keeps the previous data and still succeeds; a game with no data still gets a card from its slug and title. To refresh the data without building, run `node scripts/fetch-itch.mjs`.
+
+### Add a tool
+
+Add an entry to `tools` and its slug to `feedOrder`:
+
+```js
+{
+  slug: 'my-tool',
+  title: 'My Tool',
+  oneLiner: 'What it does, in one line',
+  version: 'v0.1.0',
+  repo: 'https://github.com/PatrionDigital/MyTool',
+  public: false,          // true shows "View on GitHub" and "Copy install URL"
+  features: ['...'],      // the "What it does" list
+  usedIn: ['lucky-line'], // slugs of games that use it
+  long: ['...'],          // paragraphs for the item page
+}
+```
+
+### Add a credit
+
+Add an entry to a company's `entries` in `companies`, newest first:
+
+```js
+{ title: 'Project name', org: 'Team or role', years: '2027', blurb: 'Optional one line.' }
+```
+
+The first entry is the company's own title role; the sidebar card shows the one after it as the latest item, and Show more lists them all.
+
+## Deploying
+
+`npm run deploy` publishes `dist/` to the `gh-pages` branch. `public/CNAME` holds the custom domain (`patrion.xyz`) and must stay as it is.
+
+One-time setup after the first deploy: in the GitHub repo, open Settings → Pages and tick "Enforce HTTPS" once the certificate for patrion.xyz is ready.
