@@ -10,11 +10,11 @@ import '../index.css';
 import { ThemeProvider } from '../theme/ThemeProvider.jsx';
 import InfoPage from './InfoPage.jsx';
 
-export function mount(page) {
+export function mount(pages) {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
       <ThemeProvider>
-        <InfoPage page={page} />
+        <InfoPage pages={pages} />
       </ThemeProvider>
     </StrictMode>,
   );

@@ -1,9 +1,8 @@
 // Copy for the standalone /support and /privacy pages (linked from app store
 // listings, not from the main site). Plain language on purpose.
 
-export const LAST_UPDATED = 'December 11, 2026';
 
-export const support = {
+const supportEn = {
   title: 'Support',
   lede: 'Help for games and apps made by Patrion Digital.',
   sections: [
@@ -33,12 +32,12 @@ export const support = {
     {
       heading: 'Privacy',
       paragraphs: ['We collect no personal information. Read the details in our privacy policy.'],
-      link: { href: '/privacy', label: 'Privacy policy' },
+      link: { href: '/privacy/', label: 'Privacy policy' },
     },
   ],
 };
 
-export const privacy = {
+const privacyEn = {
   title: 'Privacy policy',
   lede: 'The short version: we collect anonymous usage analytics to make our games and apps better. We do not collect personal information, and we do not share or sell anything with anyone.',
   sections: [
@@ -105,3 +104,120 @@ export const privacy = {
     },
   ],
 };
+
+const supportJa = {
+  title: 'サポート',
+  lede: 'Patrion Digital のゲームとアプリに関するお問い合わせ窓口です。',
+  sections: [
+    {
+      heading: 'お問い合わせ',
+      paragraphs: [
+        'お問い合わせはメールが一番早くお応えできます。不具合のご報告、ご質問、ご意見など、お気軽にお送りください。すべてのメールに担当者が目を通します。',
+      ],
+      email: true,
+    },
+    {
+      heading: 'お知らせいただきたい情報',
+      paragraphs: ['次の情報があると、問題の解決が早くなります。'],
+      list: [
+        'ゲームまたはアプリの名前',
+        'お使いの端末とOSのバージョン(例:iPhone 15、iOS 19)',
+        '何が起きたか、本来どうなるはずだったか',
+        '可能であれば、スクリーンショットや画面収録',
+      ],
+    },
+    {
+      heading: '返金・購入について',
+      paragraphs: [
+        'App Store または Google Play での購入は、Apple または Google が取り扱っています。返金をご希望の場合は、ご購入いただいたストアにお申し込みください。購入した内容が正しく使えないなどの問題については、こちらにもお気軽にメールでご相談ください。',
+      ],
+    },
+    {
+      heading: 'プライバシー',
+      paragraphs: ['個人情報は一切収集していません。詳しくはプライバシーポリシーをご覧ください。'],
+      link: { href: '/privacy/', label: 'プライバシーポリシー' },
+    },
+  ],
+};
+
+const privacyJa = {
+  title: 'プライバシーポリシー',
+  lede: '要点:ゲームとアプリの改善のため、匿名の利用状況データを収集しています。個人情報は収集しておらず、第三者への共有や販売も一切行いません。',
+  sections: [
+    {
+      heading: '運営者について',
+      paragraphs: [
+        '本ポリシーは、Patrion Digital(以下「当方」)が提供するゲーム・アプリ、および本ウェブサイトに適用されます。以下「当方のアプリ」とは、これらすべてを指します。',
+      ],
+    },
+    {
+      heading: '収集する情報',
+      paragraphs: [
+        '当方のアプリは、2種類の匿名データを収集します。利用データ:どの画面が開かれたか、セッションの長さ、どの機能が使われたか。診断データ:クラッシュレポートやパフォーマンスに関するデータ。これにより、うまく動いている点、分かりにくい点、不具合のある点を把握しています。',
+        'これらのデータがお客様個人と結び付けられることはありません。氏名、メールアドレス、連絡先、正確な位置情報、広告識別子、アカウント情報は含まれず、データから個人を特定しようとすることもありません。',
+      ],
+    },
+    {
+      heading: '収集しない情報',
+      paragraphs: [
+        '当方は個人情報を収集しません。当方のアプリでアカウントを作成していただく必要はなく、氏名、メールアドレス、電話番号、写真、連絡先、位置情報を集めることもありません。',
+        'サポートのためにメールをお送りいただいた場合は、メールアドレスとご記入内容を受け取ります。これらは返信のためだけに使用し、利用状況データと結び付けることはありません。',
+      ],
+    },
+    {
+      heading: '情報の利用目的',
+      paragraphs: [
+        '匿名の利用状況データは、アプリの使われ方の把握、不具合の修正、改善点の検討のためだけに使用します。',
+      ],
+      list: [
+        '他社のアプリやウェブサイトをまたいでお客様を追跡(トラッキング)するために使用することはありません。',
+        '当方または他社の広告・マーケティングに使用することはありません。',
+        '他の情報源のデータと組み合わせたり、個人のプロフィールを作成したりすることはありません。',
+      ],
+    },
+    {
+      heading: '第三者への提供',
+      paragraphs: [
+        '当方は個人情報を保有していないため、お客様について共有できる情報はありません。第三者、広告事業者、データブローカーにデータを販売、貸与、交換することはなく、今後もありません。',
+        '匿名データの受信に分析サービスやクラッシュレポートサービスを利用する場合、そのサービスは当方のためだけにデータを取り扱い、独自の目的に使用することはできません。',
+      ],
+    },
+    {
+      heading: 'アプリストアとプラットフォーム',
+      paragraphs: [
+        '当方のアプリをダウンロードまたは購入される際は、ご利用のストア(App Store や Google Play など)が、各社のプライバシーポリシーに基づいて取引を取り扱います。当方がストアからお支払い情報や個人情報を受け取ることはありません。',
+      ],
+    },
+    {
+      heading: 'お子様のプライバシー',
+      paragraphs: [
+        '当方のアプリは、13歳未満のお子様を含め、どなたからも個人情報を意図的に収集することはありません。',
+      ],
+    },
+    {
+      heading: '本ポリシーの変更',
+      paragraphs: [
+        '本ポリシーを変更する場合は、このページと下記の日付を更新します。新たな情報を収集することになった場合は、事前にこのページでお知らせします。',
+      ],
+    },
+    {
+      heading: 'お問い合わせ',
+      paragraphs: ['本ポリシーやプライバシーに関するご質問は、お気軽にお寄せください。'],
+      email: true,
+    },
+  ],
+};
+
+export const LANGS = [
+  { code: 'en', flag: '🇬🇧', label: 'English' },
+  { code: 'ja', flag: '🇯🇵', label: '日本語' },
+];
+
+// Page chrome that changes with the language.
+export const ui = {
+  en: { lastUpdated: 'Last updated December 11, 2026', language: 'Language', site: 'Patrion Digital' },
+  ja: { lastUpdated: '最終更新日:2026年12月11日', language: '言語', site: 'Patrion Digital' },
+};
+
+export const support = { en: supportEn, ja: supportJa };
+export const privacy = { en: privacyEn, ja: privacyJa };
