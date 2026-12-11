@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy policy · Patrion Digital</title>
+    <meta name="description" content="Privacy policy for games and apps by Patrion Digital: anonymous analytics only, no personal information." />
+    <link rel="canonical" href="https://patrion.xyz/privacy" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var t = null;
+        try {
+          t = localStorage.getItem('patrion-theme');
+        } catch (e) {}
+        try {
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          var r = document.documentElement;
+          r.setAttribute('data-theme', t);
+          r.style.setProperty('color-scheme', t);
+          r.style.setProperty('--c-ground', t === 'dark' ? '#070b1f' : '#f4f6fa');
+          r.style.setProperty('--c-ink', t === 'dark' ? '#e8ecf7' : '#0b1233');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/privacy-Di2r6PiF.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/Footer-BoQKTBgR.js">
+    <link rel="modulepreload" crossorigin href="/assets/mount-BmMxzN_1.js">
+    <link rel="stylesheet" crossorigin href="/assets/Footer-BY1akPO3.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
