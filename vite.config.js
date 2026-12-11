@@ -6,6 +6,19 @@ import path from "path";
 export default defineConfig({
   plugins: [react()],
   base: "/",
+  build: {
+    rollupOptions: {
+      // Standalone pages served at /support and /privacy (for app store
+      // listings; not linked from the main site).
+      /* eslint-disable no-undef */
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        support: path.resolve(__dirname, "support/index.html"),
+        privacy: path.resolve(__dirname, "privacy/index.html"),
+      },
+      /* eslint-enable no-undef */
+    },
+  },
   resolve: {
     alias: {
       // eslint-disable-next-line no-undef
