@@ -1,211 +1,283 @@
 // Copy for the standalone /support and /privacy pages (linked from app store
-// listings, not from the main site). Plain language on purpose.
-
-
-const supportEn = {
-  title: 'Support',
-  lede: 'Help for games and apps made by Patrion Digital.',
-  sections: [
-    {
-      heading: 'Get in touch',
-      paragraphs: [
-        'The fastest way to get help is email. Whether something is broken, you have a question, or you just want to share an idea, write to us and a real person will read it.',
-      ],
-      email: true,
-    },
-    {
-      heading: 'What to include',
-      paragraphs: ['A few details help us sort out a problem quickly:'],
-      list: [
-        'The name of the game or app',
-        'Your device and its system version (for example, iPhone 15, iOS 19)',
-        'What happened, and what you expected to happen',
-        'A screenshot or screen recording, if you can',
-      ],
-    },
-    {
-      heading: 'Refunds and purchases',
-      paragraphs: [
-        'Purchases made through the App Store or Google Play are handled by Apple or Google. To ask for a refund, use the store you bought from. We can still help with any problem using what you bought, so feel free to email us too.',
-      ],
-    },
-    {
-      heading: 'Privacy',
-      paragraphs: ['We collect no personal information. Read the details in our privacy policy.'],
-      link: { href: '/privacy/', label: 'Privacy policy' },
-    },
-  ],
-};
+// listings, not from the main site). Paragraphs and list items may hold
+// Markdown-style links: [text](url). Internal links keep the page language.
 
 const privacyEn = {
   title: 'Privacy policy',
-  lede: 'The short version: we collect anonymous usage analytics to make our games and apps better. We do not collect personal information, and we do not share or sell anything with anyone.',
+  intro: [
+    'Riverside Potion for iPhone, by Patrion Digital. Effective December 26, 2026.',
+    'We do not collect your name, email or game progress. The game shows ads from Google AdMob, and Google collects some data from your iPhone to show and measure them.',
+  ],
   sections: [
     {
-      heading: 'Who we are',
+      heading: 'What stays on your iPhone',
       paragraphs: [
-        'This policy covers the games and apps published by Patrion Digital ("we", "us"), and this website. When we say "our apps" below, we mean all of them.',
+        'The game saves your progress, your settings and your playing time in a file on your iPhone. We never receive it. If you back up your iPhone, Apple or your computer may keep a copy as part of that backup. Deleting the game deletes the file from your iPhone.',
       ],
     },
     {
-      heading: 'What we collect',
-      paragraphs: [
-        'Our apps collect anonymous analytics of two kinds. Usage data: which screens are opened, how long a session lasts, and which features get used. Diagnostics: crash reports and performance data. This tells us what works, what is confusing and what is broken.',
-        'This data is not linked to you. It does not include your name, email address, contacts, precise location, advertising identifier, or any account details, and we do not try to work out who you are from it.',
-      ],
-    },
-    {
-      heading: 'What we do not collect',
-      paragraphs: [
-        'We do not collect personal information. Our apps do not ask you to create an account with us, and we do not gather names, email addresses, phone numbers, photos, contacts or location.',
-        'If you choose to email us for support, we will have your email address and whatever you write. We use it only to reply to you, and it is never added to our analytics.',
-      ],
-    },
-    {
-      heading: 'How we use it',
-      paragraphs: [
-        'We use anonymous analytics only to understand how our apps are used, fix bugs, and decide what to improve.',
-      ],
+      heading: 'What Google collects for ads',
+      paragraphs: ['When the game loads or shows an ad, Google may collect:'],
       list: [
-        'We do not use it to track you across other companies\' apps or websites.',
-        'We do not use it for advertising or marketing, ours or anyone else\'s.',
-        'We do not combine it with data from other sources, and we do not build profiles of anyone.',
+        'your IP address, which gives a rough location such as your city',
+        'identifiers for your device or for the game on it',
+        'which ads you saw and tapped',
+        'how you use the game, such as when it is opened',
+        'crash logs and performance data, such as launch time',
+      ],
+      after: [
+        'Google uses this data to choose and show ads, limit how often you see the same one, measure results, prevent fraud and improve its service. Google may share it with other companies that take part in showing ads.',
+        'We ask Google only for ads that are not based on your past activity. We receive reports with totals, not information about you.',
+        'Google handles this data under its own [privacy policy](https://policies.google.com/privacy), which also says how long it keeps data and how to ask for its deletion. It explains here [how it uses data from apps that show its ads](https://policies.google.com/technologies/partner-sites).',
       ],
     },
     {
-      heading: 'Sharing',
-      paragraphs: [
-        'Since we hold no personal information, there is nothing about you for us to share. We do not sell, rent or trade data with third parties, advertisers or data brokers, and we never will.',
-        'If we use an analytics or crash-reporting service to receive this anonymous data, that service handles it on our behalf only and may not use it for its own purposes.',
+      heading: 'Your choices',
+      list: [
+        'In the European Economic Area, the United Kingdom and Switzerland, the game asks for your consent before it loads ads. To change your answer, open settings in the game and tap Ad choices.',
+        'You never have to watch the ads in the shop. They play only when you tap them.',
+        'The game also works without an internet connection, and no new ads load while you are offline.',
+        'Deleting the game stops all data collection by it.',
       ],
     },
     {
-      heading: 'App stores and platforms',
+      heading: 'Your rights',
       paragraphs: [
-        'When you download or buy one of our apps, the store you use (such as the App Store or Google Play) handles that transaction under its own privacy policy. We do not receive your payment details or personal information from them.',
+        'Depending on where you live, you may have the right to see, correct or delete your personal data, to object to its use, to withdraw consent, and to complain to your data protection authority. We hold no data about you from the game, but you can write to us and we will help you reach the right place. For the data Google holds, use the links above. Google may process data outside your country.',
+      ],
+    },
+    {
+      heading: 'What Apple may share with us',
+      paragraphs: [
+        'If you have chosen in your iPhone settings to share analytics with app developers, Apple may send us crash reports and usage figures. They do not tell us who you are. You can turn this off in Settings, under Privacy & Security, then Analytics & Improvements. Apple handles this data under its own privacy policy.',
+      ],
+    },
+    {
+      heading: 'Our website',
+      paragraphs: [
+        'The privacy policy link in the game opens this page in your browser. Our web host may record standard technical details of the visit, such as your IP address, to run and protect the site.',
+      ],
+    },
+    {
+      heading: 'If you write to us',
+      paragraphs: [
+        'If you email us, we receive your address and whatever you write. We use them only to answer you, and we delete them if you ask.',
       ],
     },
     {
       heading: 'Children',
       paragraphs: [
-        'Our apps do not knowingly collect personal information from anyone, including children under 13.',
+        "The game is made for a general audience and is not directed at children. We ask Google for ads rated suitable for all ages. If you are a parent and have a question about your child's data, please write to us.",
       ],
     },
     {
-      heading: 'Changes to this policy',
+      heading: 'Changes',
       paragraphs: [
-        'If this policy changes, we will update this page and the date below. If we ever start collecting something new, we will say so here first.',
+        'If a later version of the game handles data differently, we will update this page and its date before that version is released.',
       ],
     },
     {
       heading: 'Contact',
-      paragraphs: ['Questions about this policy or your privacy are welcome.'],
-      email: true,
+      paragraphs: [
+        'Patrion Digital, [support@patrion.xyz](mailto:support@patrion.xyz)',
+        '[Riverside Potion support](/support/)',
+      ],
+    },
+  ],
+};
+
+const supportEn = {
+  title: 'Riverside Potion',
+  intro: [
+    'A cozy potion game for iPhone. Read an order, mix the ingredients and serve the animals of the riverside.',
+    'Need help or found a bug? Email [support@patrion.xyz](mailto:support@patrion.xyz). Your iPhone model and iOS version help us find the problem.',
+  ],
+  sections: [
+    {
+      heading: 'How do I make a perfect potion?',
+      paragraphs: [
+        'Each order asks for traits such as Warm or Sweet, with dots for how much. Pick ingredients whose dots add up to exactly that, then press and hold to blend.',
+      ],
+    },
+    {
+      heading: 'Can I lose?',
+      paragraphs: [
+        'No. A blend that is not quite right still earns coins, and the next customer is on the way.',
+      ],
+    },
+    {
+      heading: 'When do ads appear?',
+      paragraphs: [
+        'A full-screen ad can appear only between two game days, never while you are serving a customer. The first comes after at least ten minutes of play, and later ones at least six minutes apart.',
+      ],
+    },
+    {
+      heading: 'What do the golden ladle and firefly jar do?',
+      paragraphs: [
+        'The golden ladle makes every order pay double the next day. The firefly jar holds three fireflies, and each one finds a perfect blend. Look for them in the shop from day 2. The first of each is free, and you can watch an ad to get another. You can finish everything without them.',
+      ],
+    },
+    {
+      heading: 'Why is there no ad to watch in the shop?',
+      paragraphs: [
+        'Ads need an internet connection, and sometimes none is available. Try again after the next day.',
+      ],
+    },
+    {
+      heading: 'How do I change my ad consent?',
+      paragraphs: ['Where the law asks for it, settings has an Ad choices button.'],
+    },
+    {
+      heading: 'Where is my progress saved?',
+      paragraphs: [
+        'On your iPhone. Deleting the game deletes your progress, and it does not sync between devices.',
+      ],
+    },
+    {
+      heading: 'How do I turn off sound or vibration?',
+      paragraphs: ['Tap the settings button at the top right of the counter.'],
+    },
+  ],
+  outro: ['[Privacy policy](/privacy/)'],
+};
+
+const privacyJa = {
+  title: 'プライバシーポリシー',
+  intro: [
+    'iPhone 版『Riverside Potion』(提供:Patrion Digital)。2026年12月26日施行。',
+    '当方は、お客様の氏名、メールアドレス、ゲームの進行状況を収集しません。本ゲームは Google AdMob の広告を表示し、Google は広告の表示と効果測定のために、お使いの iPhone から一部のデータを収集します。',
+  ],
+  sections: [
+    {
+      heading: 'iPhone に保存される情報',
+      paragraphs: [
+        '本ゲームは、進行状況、設定、プレイ時間を iPhone 内のファイルに保存します。当方がこのファイルを受け取ることはありません。iPhone をバックアップしている場合、そのバックアップの一部として Apple またはお使いのコンピュータにコピーが残ることがあります。ゲームを削除すると、iPhone からこのファイルも削除されます。',
+      ],
+    },
+    {
+      heading: 'Google が広告のために収集する情報',
+      paragraphs: ['本ゲームが広告を読み込む、または表示する際に、Google は次の情報を収集することがあります。'],
+      list: [
+        'IP アドレス(市区町村程度のおおよその位置がわかります)',
+        'お使いの端末、または端末上の本ゲームを識別する ID',
+        '表示された広告と、タップした広告',
+        'ゲームの利用状況(起動した時刻など)',
+        'クラッシュログやパフォーマンスデータ(起動にかかった時間など)',
+      ],
+      after: [
+        'Google はこれらのデータを、広告の選択と表示、同じ広告が表示される回数の制限、効果測定、不正防止、サービスの改善のために使用します。Google は、広告の表示に関わる他の企業とデータを共有することがあります。',
+        '当方は Google に対し、過去の行動に基づかない広告のみを依頼しています。当方が受け取るのは合計値のレポートのみで、お客様個人に関する情報は受け取りません。',
+        'Google はこれらのデータを自社の[プライバシーポリシー](https://policies.google.com/privacy?hl=ja)に基づいて取り扱います。データの保存期間や削除の依頼方法もそちらに記載されています。また、[Google の広告を表示するアプリから得たデータの使い方](https://policies.google.com/technologies/partner-sites?hl=ja)も説明しています。',
+      ],
+    },
+    {
+      heading: 'お客様が選べること',
+      list: [
+        '欧州経済領域(EEA)、英国、スイスでは、本ゲームは広告を読み込む前に同意を求めます。回答を変更するには、ゲーム内の設定を開き、「広告の選択」をタップしてください。',
+        'ショップの広告を見る必要はありません。広告はタップしたときにだけ再生されます。',
+        '本ゲームはインターネットに接続していなくても遊べます。オフラインの間は新しい広告は読み込まれません。',
+        'ゲームを削除すると、本ゲームによるデータ収集はすべて停止します。',
+      ],
+    },
+    {
+      heading: 'お客様の権利',
+      paragraphs: [
+        'お住まいの地域によっては、ご自身の個人データの開示、訂正、削除を求める権利、利用に異議を唱える権利、同意を撤回する権利、データ保護当局に苦情を申し立てる権利がある場合があります。当方は本ゲームを通じてお客様のデータを保有していませんが、ご連絡いただければ適切な窓口へのご案内をお手伝いします。Google が保有するデータについては、上記のリンクをご利用ください。Google はお住まいの国以外でデータを処理することがあります。',
+      ],
+    },
+    {
+      heading: 'Apple から当方に共有される情報',
+      paragraphs: [
+        'iPhone の設定で App デベロッパとの解析データの共有を選んでいる場合、Apple から当方にクラッシュレポートや利用状況の数値が送られることがあります。これらからお客様が誰であるかはわかりません。この共有は「設定」>「プライバシーとセキュリティ」>「解析および改善」でオフにできます。Apple はこれらのデータを自社のプライバシーポリシーに基づいて取り扱います。',
+      ],
+    },
+    {
+      heading: '当方のウェブサイト',
+      paragraphs: [
+        'ゲーム内のプライバシーポリシーのリンクを開くと、ブラウザでこのページが表示されます。当方のウェブホストは、サイトの運営と保護のために、IP アドレスなど、アクセスに関する一般的な技術情報を記録することがあります。',
+      ],
+    },
+    {
+      heading: 'お問い合わせいただいた場合',
+      paragraphs: [
+        'メールをお送りいただいた場合、当方はメールアドレスとご記入内容を受け取ります。これらはご返信のためだけに使用し、ご希望があれば削除します。',
+      ],
+    },
+    {
+      heading: 'お子様について',
+      paragraphs: [
+        '本ゲームは一般向けに作られており、お子様を対象としたものではありません。当方は Google に対し、全年齢向けに分類された広告を依頼しています。保護者の方で、お子様のデータについてご質問がある場合は、当方までご連絡ください。',
+      ],
+    },
+    {
+      heading: '変更について',
+      paragraphs: [
+        '今後のバージョンでデータの取り扱いが変わる場合は、そのバージョンの公開前に、このページと日付を更新します。',
+      ],
+    },
+    {
+      heading: 'お問い合わせ',
+      paragraphs: [
+        'Patrion Digital、[support@patrion.xyz](mailto:support@patrion.xyz)',
+        '[Riverside Potion サポート](/support/)',
+      ],
     },
   ],
 };
 
 const supportJa = {
-  title: 'サポート',
-  lede: 'Patrion Digital のゲームとアプリに関するお問い合わせ窓口です。',
+  title: 'Riverside Potion',
+  intro: [
+    'iPhone 向けの、のんびり遊べるポーション作りゲームです。注文を読んで材料を混ぜ、川辺の動物たちにお出ししましょう。',
+    'お困りのことや不具合がありましたら、[support@patrion.xyz](mailto:support@patrion.xyz) までメールでご連絡ください。お使いの iPhone の機種と iOS のバージョンをお知らせいただくと、原因の特定に役立ちます。',
+  ],
   sections: [
     {
-      heading: 'お問い合わせ',
+      heading: '完璧なポーションを作るには?',
       paragraphs: [
-        'お問い合わせはメールが一番早くお応えできます。不具合のご報告、ご質問、ご意見など、お気軽にお送りください。すべてのメールに担当者が目を通します。',
-      ],
-      email: true,
-    },
-    {
-      heading: 'お知らせいただきたい情報',
-      paragraphs: ['次の情報があると、問題の解決が早くなります。'],
-      list: [
-        'ゲームまたはアプリの名前',
-        'お使いの端末とOSのバージョン(例:iPhone 15、iOS 19)',
-        '何が起きたか、本来どうなるはずだったか',
-        '可能であれば、スクリーンショットや画面収録',
+        '注文ごとに「あたたかい」「あまい」などの特徴と、その量を表す点が示されます。点の合計がちょうどその数になるように材料を選び、長押しして混ぜましょう。',
       ],
     },
     {
-      heading: '返金・購入について',
+      heading: 'ゲームオーバーはありますか?',
       paragraphs: [
-        'App Store または Google Play での購入は、Apple または Google が取り扱っています。返金をご希望の場合は、ご購入いただいたストアにお申し込みください。購入した内容が正しく使えないなどの問題については、こちらにもお気軽にメールでご相談ください。',
+        'ありません。少し違う調合でもコインはもらえますし、次のお客さんもすぐにやってきます。',
       ],
     },
     {
-      heading: 'プライバシー',
-      paragraphs: ['個人情報は一切収集していません。詳しくはプライバシーポリシーをご覧ください。'],
-      link: { href: '/privacy/', label: 'プライバシーポリシー' },
+      heading: '広告はいつ表示されますか?',
+      paragraphs: [
+        '全画面広告が表示されるのは、ゲーム内の1日と次の1日の間だけで、お客さんの対応中には表示されません。最初の広告は少なくとも10分プレイした後、その後は少なくとも6分の間隔をあけて表示されます。',
+      ],
+    },
+    {
+      heading: '金のおたまとホタルのびんの効果は?',
+      paragraphs: [
+        '金のおたまを使うと、次の日はすべての注文の報酬が2倍になります。ホタルのびんには3匹のホタルが入っていて、1匹ごとに完璧な調合を見つけてくれます。どちらも2日目からショップに並びます。それぞれ最初の1つは無料で、広告を見るともう1つもらえます。どちらを使わなくても、最後まで遊べます。',
+      ],
+    },
+    {
+      heading: 'ショップに広告を見るボタンがないのはなぜ?',
+      paragraphs: [
+        '広告にはインターネット接続が必要で、つながらないことがあります。次の日になってからもう一度お試しください。',
+      ],
+    },
+    {
+      heading: '広告の同意を変更するには?',
+      paragraphs: ['法律で求められている地域では、設定に「広告の選択」ボタンがあります。'],
+    },
+    {
+      heading: '進行状況はどこに保存されますか?',
+      paragraphs: [
+        'お使いの iPhone に保存されます。ゲームを削除すると進行状況も削除されます。端末間での同期はできません。',
+      ],
+    },
+    {
+      heading: '音や振動をオフにするには?',
+      paragraphs: ['カウンターの右上にある設定ボタンをタップしてください。'],
     },
   ],
-};
-
-const privacyJa = {
-  title: 'プライバシーポリシー',
-  lede: '要点:ゲームとアプリの改善のため、匿名の利用状況データを収集しています。個人情報は収集しておらず、第三者への共有や販売も一切行いません。',
-  sections: [
-    {
-      heading: '運営者について',
-      paragraphs: [
-        '本ポリシーは、Patrion Digital(以下「当方」)が提供するゲーム・アプリ、および本ウェブサイトに適用されます。以下「当方のアプリ」とは、これらすべてを指します。',
-      ],
-    },
-    {
-      heading: '収集する情報',
-      paragraphs: [
-        '当方のアプリは、2種類の匿名データを収集します。利用データ:どの画面が開かれたか、セッションの長さ、どの機能が使われたか。診断データ:クラッシュレポートやパフォーマンスに関するデータ。これにより、うまく動いている点、分かりにくい点、不具合のある点を把握しています。',
-        'これらのデータがお客様個人と結び付けられることはありません。氏名、メールアドレス、連絡先、正確な位置情報、広告識別子、アカウント情報は含まれず、データから個人を特定しようとすることもありません。',
-      ],
-    },
-    {
-      heading: '収集しない情報',
-      paragraphs: [
-        '当方は個人情報を収集しません。当方のアプリでアカウントを作成していただく必要はなく、氏名、メールアドレス、電話番号、写真、連絡先、位置情報を集めることもありません。',
-        'サポートのためにメールをお送りいただいた場合は、メールアドレスとご記入内容を受け取ります。これらは返信のためだけに使用し、利用状況データと結び付けることはありません。',
-      ],
-    },
-    {
-      heading: '情報の利用目的',
-      paragraphs: [
-        '匿名の利用状況データは、アプリの使われ方の把握、不具合の修正、改善点の検討のためだけに使用します。',
-      ],
-      list: [
-        '他社のアプリやウェブサイトをまたいでお客様を追跡(トラッキング)するために使用することはありません。',
-        '当方または他社の広告・マーケティングに使用することはありません。',
-        '他の情報源のデータと組み合わせたり、個人のプロフィールを作成したりすることはありません。',
-      ],
-    },
-    {
-      heading: '第三者への提供',
-      paragraphs: [
-        '当方は個人情報を保有していないため、お客様について共有できる情報はありません。第三者、広告事業者、データブローカーにデータを販売、貸与、交換することはなく、今後もありません。',
-        '匿名データの受信に分析サービスやクラッシュレポートサービスを利用する場合、そのサービスは当方のためだけにデータを取り扱い、独自の目的に使用することはできません。',
-      ],
-    },
-    {
-      heading: 'アプリストアとプラットフォーム',
-      paragraphs: [
-        '当方のアプリをダウンロードまたは購入される際は、ご利用のストア(App Store や Google Play など)が、各社のプライバシーポリシーに基づいて取引を取り扱います。当方がストアからお支払い情報や個人情報を受け取ることはありません。',
-      ],
-    },
-    {
-      heading: 'お子様のプライバシー',
-      paragraphs: [
-        '当方のアプリは、13歳未満のお子様を含め、どなたからも個人情報を意図的に収集することはありません。',
-      ],
-    },
-    {
-      heading: '本ポリシーの変更',
-      paragraphs: [
-        '本ポリシーを変更する場合は、このページと下記の日付を更新します。新たな情報を収集することになった場合は、事前にこのページでお知らせします。',
-      ],
-    },
-    {
-      heading: 'お問い合わせ',
-      paragraphs: ['本ポリシーやプライバシーに関するご質問は、お気軽にお寄せください。'],
-      email: true,
-    },
-  ],
+  outro: ['[プライバシーポリシー](/privacy/)'],
 };
 
 export const LANGS = [
@@ -215,8 +287,8 @@ export const LANGS = [
 
 // Page chrome that changes with the language.
 export const ui = {
-  en: { lastUpdated: 'Last updated December 11, 2026', language: 'Language', site: 'Patrion Digital' },
-  ja: { lastUpdated: '最終更新日:2026年12月11日', language: '言語', site: 'Patrion Digital' },
+  en: { language: 'Language', site: 'Patrion Digital' },
+  ja: { language: '言語', site: 'Patrion Digital' },
 };
 
 export const support = { en: supportEn, ja: supportJa };
