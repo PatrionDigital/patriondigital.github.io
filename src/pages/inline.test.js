@@ -16,6 +16,15 @@ describe('parseInline', () => {
   });
 });
 
+describe('bold', () => {
+  it('splits out bold text', () => {
+    expect(parseInline('**Consent:** where the law requires it')).toEqual([
+      { text: 'Consent:', bold: true },
+      { text: ' where the law requires it' },
+    ]);
+  });
+});
+
 describe('link kinds', () => {
   it('tells internal, external and mail links apart', () => {
     expect(isInternal('/privacy/')).toBe(true);

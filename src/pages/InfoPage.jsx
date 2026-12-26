@@ -11,6 +11,13 @@ const textClass = 'm-0 mb-3 text-[15px] leading-relaxed text-body2';
 
 function Inline({ text, lang }) {
   return parseInline(text).map((part, i) => {
+    if (part.bold) {
+      return (
+        <strong key={i} className="font-semibold text-ink">
+          {part.text}
+        </strong>
+      );
+    }
     if (!part.href) return part.text;
     if (isInternal(part.href)) {
       return (
