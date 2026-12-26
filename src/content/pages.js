@@ -6,7 +6,7 @@
 const privacyEn = {
   title: 'Privacy policy',
   intro: [
-    'This policy covers the games published by Patrion Digital and this website. Effective December 26, 2026.',
+    'This policy covers the games published by Patrion Digital and this website. Effective December 27, 2026.',
     'Some of our games show ads and some do not. A game’s store page says whether it contains ads.',
   ],
   sections: [
@@ -157,7 +157,7 @@ const supportEn = {
 const privacyJa = {
   title: 'プライバシーポリシー',
   intro: [
-    '本ポリシーは、Patrion Digital が提供するゲームと本ウェブサイトに適用されます。2026年12月26日施行。',
+    '本ポリシーは、Patrion Digital が提供するゲームと本ウェブサイトに適用されます。2026年12月27日施行。',
     '当方のゲームには、広告を表示するものと表示しないものがあります。広告の有無は、各ゲームのストアページに記載されています。',
   ],
   sections: [
