@@ -3,6 +3,10 @@
 // so no single game is named. Paragraphs and list items may hold **bold** and
 // Markdown-style links: [text](url). Internal links keep the page language.
 
+import { privacyFr, supportFr } from './pages.fr.js';
+import { privacyEs, supportEs } from './pages.es.js';
+import { privacyPt, supportPt } from './pages.pt.js';
+
 const privacyEn = {
   title: 'Privacy policy',
   intro: [
@@ -308,15 +312,22 @@ const supportJa = {
 };
 
 export const LANGS = [
-  { code: 'en', flag: '🇬🇧', label: 'English' },
-  { code: 'ja', flag: '🇯🇵', label: '日本語' },
+  // tag is the page's <html lang>: the texts are written for Spain and Brazil.
+  { code: 'en', tag: 'en', flag: '🇬🇧', label: 'English' },
+  { code: 'ja', tag: 'ja', flag: '🇯🇵', label: '日本語' },
+  { code: 'fr', tag: 'fr', flag: '🇫🇷', label: 'Français' },
+  { code: 'es', tag: 'es-ES', flag: '🇪🇸', label: 'Español' },
+  { code: 'pt', tag: 'pt-BR', flag: '🇧🇷', label: 'Português' },
 ];
 
 // Page chrome that changes with the language.
 export const ui = {
   en: { language: 'Language', site: 'Patrion Digital' },
   ja: { language: '言語', site: 'Patrion Digital' },
+  fr: { language: 'Langue', site: 'Patrion Digital' },
+  es: { language: 'Idioma', site: 'Patrion Digital' },
+  pt: { language: 'Idioma', site: 'Patrion Digital' },
 };
 
-export const support = { en: supportEn, ja: supportJa };
-export const privacy = { en: privacyEn, ja: privacyJa };
+export const support = { en: supportEn, ja: supportJa, fr: supportFr, es: supportEs, pt: supportPt };
+export const privacy = { en: privacyEn, ja: privacyJa, fr: privacyFr, es: privacyEs, pt: privacyPt };

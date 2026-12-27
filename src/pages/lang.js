@@ -1,8 +1,10 @@
-// Language for the /support and /privacy pages: ?lang= in the URL wins (so a
-// store listing can link straight to a language), then the visitor's last
-// choice, then the browser's language. Anything unknown falls back to English.
+// Language for the /support and /privacy pages. Store listings link to the
+// plain address, so the browser's language normally decides; a choice made in
+// the menu is remembered and wins over it. ?lang= in the URL still works and
+// wins over both. Anything unknown falls back to English.
 export const STORAGE_KEY = 'patrion-lang';
-const SUPPORTED = ['en', 'ja'];
+// Regional tags fold into one version: es-MX gets es, pt-BR gets pt.
+const SUPPORTED = ['en', 'ja', 'fr', 'es', 'pt'];
 
 const normalise = (value) => {
   const code = String(value ?? '').toLowerCase().split('-')[0];
@@ -35,8 +37,4 @@ export function storeLang(lang) {
   } catch {
     // storage unavailable; the choice just won't persist
   }
-}
-
-export function withLang(href, lang) {
-  return `${href}?lang=${lang}`;
 }
