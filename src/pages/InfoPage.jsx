@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { LANGS, ui } from '@/content/pages';
-import { pickLang, readStoredLang, storeLang, withLang } from './lang';
+import { pickLang, readStoredLang, storeLang } from './lang';
 import { isExternal, isInternal, parseInline } from './inline';
 import Mark from '@/components/Mark';
 import Footer from '@/components/desktop/Footer';
@@ -9,7 +10,7 @@ const linkClass =
   'font-medium text-primary underline decoration-1 underline-offset-[3px] hover:decoration-2';
 const textClass = 'm-0 mb-3 text-[15px] leading-relaxed text-body2';
 
-function Inline({ text, lang }) {
+function Inline({ text }) {
   return parseInline(text).map((part, i) => {
     if (part.bold) {
       return (
@@ -21,7 +22,7 @@ function Inline({ text, lang }) {
     if (!part.href) return part.text;
     if (isInternal(part.href)) {
       return (
-        <a key={i} href={withLang(part.href, lang)} className={linkClass}>
+        <a key={i} href={part.href} className={linkClass}>
           {part.text}
         </a>
       );
@@ -40,62 +41,57 @@ function Inline({ text, lang }) {
   });
 }
 
-function Paragraphs({ items = [], lang, className = textClass }) {
+function Paragraphs({ items = [], className = textClass }) {
   return items.map((p) => (
     <p key={p} className={className}>
-      <Inline text={p} lang={lang} />
+      <Inline text={p} />
     </p>
   ));
 }
 
-function Section({ heading, paragraphs, list, after, lang }) {
+function Section({ heading, paragraphs, list, after }) {
   return (
     <section className="border-t border-line pt-6">
       <h2 className="m-0 mb-3 text-[19px] leading-snug font-semibold text-ink">{heading}</h2>
-      <Paragraphs items={paragraphs} lang={lang} />
+      <Paragraphs items={paragraphs} />
       {list && (
         <ul className="m-0 mb-3 flex list-disc flex-col gap-1 pl-5 text-[15px] leading-relaxed text-body2">
           {list.map((item) => (
             <li key={item}>
-              <Inline text={item} lang={lang} />
+              <Inline text={item} />
             </li>
           ))}
         </ul>
       )}
-      <Paragraphs items={after} lang={lang} />
+      <Paragraphs items={after} />
     </section>
   );
 }
 
-function LangToggle({ lang, setLang }) {
+// Top-right language menu. A native select, so it works with touch, keyboard
+// and screen readers on every platform.
+function LangMenu({ lang, setLang }) {
   return (
-    <div
-      role="group"
-      aria-label={ui[lang].language}
-      className="ml-auto flex flex-none gap-1.5"
-    >
-      {LANGS.map((l) => {
-        const active = l.code === lang;
-        return (
-          <button
-            key={l.code}
-            type="button"
-            lang={l.code}
-            onClick={() => setLang(l.code)}
-            aria-pressed={active}
-            aria-label={l.label}
-            title={l.label}
-            className={`inline-flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-[2px] border-[1.5px] p-0 px-2 text-[20px] leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-accent ${
-              active
-                ? 'border-sb-accent bg-sb-surface'
-                : 'border-sb-line bg-transparent opacity-60 hover:opacity-100'
-            }`}
-          >
-            <span aria-hidden="true">{l.flag}</span>
-          </button>
-        );
-      })}
-    </div>
+    <label className="relative ml-auto flex-none">
+      <span className="sr-only">{ui[lang].language}</span>
+      <select
+        value={lang}
+        onChange={(e) => setLang(e.target.value)}
+        className="h-10 cursor-pointer appearance-none rounded-[2px] border-[1.5px] border-sb-line-strong bg-sb-surface py-0 pr-8 pl-3 font-sans text-[14px] text-sb-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-accent"
+      >
+        {LANGS.map((l) => (
+          <option key={l.code} value={l.code} lang={l.tag}>
+            {`${l.flag} ${l.label}`}
+          </option>
+        ))}
+      </select>
+      <ChevronDown
+        size={16}
+        strokeWidth={2}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-sb-accent"
+      />
+    </label>
   );
 }
 
@@ -112,15 +108,17 @@ export default function InfoPage({ pages }) {
   const page = pages[lang];
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = LANGS.find((l) => l.code === lang)?.tag ?? lang;
     document.title = `${page.title} · ${ui[lang].site}`;
   }, [lang, page.title]);
 
   const setLang = (next) => {
     setLangState(next);
     storeLang(next);
-    // Keep the URL shareable in the chosen language, without a history entry.
-    window.history.replaceState(null, '', withLang(window.location.pathname, next));
+    // A ?lang= in the address would override the choice on the next visit.
+    if (new URLSearchParams(window.location.search).has('lang')) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
   };
 
   return (
@@ -129,9 +127,9 @@ export default function InfoPage({ pages }) {
         <div className="mx-auto box-border flex w-full max-w-[720px] items-center gap-2.5 px-6 py-4">
           <a href="/" className="flex items-center gap-2.5 text-sb-ink no-underline">
             <Mark size={34} veins accent="var(--sb-accent)" className="flex-none" />
-            <span className="text-[19px] leading-none font-bold">{ui[lang].site}</span>
+            <span className="text-[19px] leading-none font-bold whitespace-nowrap">{ui[lang].site}</span>
           </a>
-          <LangToggle lang={lang} setLang={setLang} />
+          <LangMenu lang={lang} setLang={setLang} />
         </div>
       </header>
       <main className="mx-auto box-border w-full max-w-[720px] flex-1 px-6 pt-10 pb-14">
@@ -139,18 +137,17 @@ export default function InfoPage({ pages }) {
         <div className="mb-8">
           <Paragraphs
             items={page.intro}
-            lang={lang}
             className="m-0 mb-3 text-[17px] leading-relaxed text-body2"
           />
         </div>
         <div className="flex flex-col gap-6">
           {page.sections.map((s) => (
-            <Section key={s.heading} {...s} lang={lang} />
+            <Section key={s.heading} {...s} />
           ))}
         </div>
         {page.outro && (
           <div className="mt-10 border-t border-line pt-6">
-            <Paragraphs items={page.outro} lang={lang} />
+            <Paragraphs items={page.outro} />
           </div>
         )}
       </main>
