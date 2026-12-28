@@ -2,7 +2,9 @@ import { useEffect } from 'react';
 import { LANGS, ui } from '@/content/pages';
 import { marketingUi } from '@/content/marketing/ui';
 import { isOut } from '@/lib/launch';
+import { usePictureUrl } from '@/hooks/usePictureUrl';
 import Mark from '@/components/Mark';
+import Picture from '@/components/Picture';
 import Footer from '@/components/desktop/Footer';
 import LangMenu from '../LangMenu';
 import { useLang } from '../useLang';
@@ -20,6 +22,7 @@ function statusOf({ store, launchAt, devices }, t, date) {
 
 function Block({ block, media, index }) {
   const { heading, text, items, after } = block;
+  const pictureUrl = usePictureUrl();
   const many = items?.length > 3;
   return (
     <section className={`mk-block mk-block-${index + 1}`}>
@@ -45,7 +48,7 @@ function Block({ block, media, index }) {
         {media?.trailer && (
           <video
             src={media.trailer}
-            poster={media.poster}
+            poster={pictureUrl(media.poster)}
             controls
             playsInline
             preload="none"
@@ -54,18 +57,23 @@ function Block({ block, media, index }) {
           />
         )}
         {media?.image && (
-          <img src={media.image} alt="" width="660" height="1434" loading="lazy" className="mk-phone" />
+          <Picture src={media.image} sizes="258px" alt="" width="660" height="1434" loading="lazy" className="mk-phone" />
         )}
       </div>
     </section>
   );
 }
 
+// Widths of the screenshots in marketing.css, whose heights are fluid.
+const WIDE_SHOT = 'clamp(338px, 60vw, 711px)';
+const TALL_SHOT = 'clamp(193px, 24vw, 276px)';
+
 // One page per game: hero, what it is, video, screenshots and a press kit.
 // `hero` and the CSS class mk-<slug> carry the game's own look.
 export default function GamePage({ game, hero }) {
   const Hero = hero;
   const [lang, setLang] = useLang();
+  const pictureUrl = usePictureUrl();
   const t = marketingUi[lang];
   const copy = game.copy[lang];
   const tag = LANGS.find((l) => l.code === lang)?.tag ?? lang;
@@ -107,7 +115,7 @@ export default function GamePage({ game, hero }) {
             <h2 className="mk-h2 mb-6">{t.trailer}</h2>
             <video
               src={game.trailer.video}
-              poster={game.trailer.poster}
+              poster={pictureUrl(game.trailer.poster)}
               controls
               playsInline
               preload="none"
@@ -120,8 +128,8 @@ export default function GamePage({ game, hero }) {
           <h2 className="mk-wrap mk-h2 mb-6">{t.screenshots}</h2>
           <div className={`mk-shots ${game.portraitShots ? 'mk-shots-tall' : ''}`} role="group" aria-label={t.screenshots}>
             {shots.map((src, i) => (
-              <a key={src} href={src} aria-label={t.openShot(i + 1)}>
-                <img src={src} alt="" loading="lazy" />
+              <a key={src} href={pictureUrl(src)} aria-label={t.openShot(i + 1)}>
+                <Picture src={src} sizes={game.portraitShots ? TALL_SHOT : WIDE_SHOT} alt="" loading="lazy" />
               </a>
             ))}
           </div>

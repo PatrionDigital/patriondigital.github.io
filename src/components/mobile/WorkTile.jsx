@@ -1,6 +1,7 @@
 import TypeTag from '@/components/TypeTag';
 import PlayButton from '@/components/PlayButton';
 import NoMedia from '@/components/NoMedia';
+import Picture from '@/components/Picture';
 import { hasText } from '@/lib/works';
 
 export const OPEN_BUTTON =
@@ -26,7 +27,7 @@ export default function WorkTile({ work, onOpen }) {
         className="block min-h-0 flex-auto cursor-pointer overflow-hidden border-0 bg-fill p-0"
       >
         {work.thumb ? (
-          <img src={work.thumb} alt="" className="block h-full w-full object-cover" />
+          <Picture src={work.thumb} box={[360, 310]} alt="" className="block h-full w-full object-cover" />
         ) : (
           <NoMedia work={work} variant="thumb" className="rounded-none" />
         )}
