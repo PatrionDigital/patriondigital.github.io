@@ -15,8 +15,12 @@ const OUTLINE =
   'inline-flex min-h-10 cursor-pointer items-center rounded-[2px] bg-surface px-3.5 text-sm text-ink';
 const SECTION_HEADING = 'm-0 font-mono text-[13px] font-medium uppercase tracking-widest text-muted';
 
+// Every hero is up to 280px tall. An image takes its own width at that height;
+// the title card and videos, which have no width of their own, are 16:9.
+const WIDE_HERO = 'aspect-video w-[498px] max-w-full';
+
 function Hero({ work }) {
-  if (!work.hero) return <NoMedia work={work} variant="hero" />;
+  if (!work.hero) return <NoMedia work={work} variant="hero" className={`min-h-0! ${WIDE_HERO}`} />;
   if (work.hero.type === 'video') {
     return (
       <video
@@ -26,13 +30,12 @@ function Hero({ work }) {
         loop
         playsInline
         aria-label={work.title}
-        className="block h-full w-full object-cover"
+        className={`block object-cover ${WIDE_HERO}`}
       />
     );
   }
-  // contain, not cover: an itch cover (315×250) carries the game's own title,
-  // and cropping it to the wide hero cut that off. It letterboxes on fill.
-  return <Picture src={work.hero.src} box={[760, 280]} contain alt="" className="block h-full w-full object-contain" />;
+  // Never cropped: an itch cover (315×250) carries the game's own title.
+  return <Picture src={work.hero.src} box={[760, 280]} contain alt="" className="block h-auto max-h-[280px] w-auto max-w-full" />;
 }
 
 export default function ItemPage({ work, siblings, onBack, onOpen }) {
@@ -74,10 +77,12 @@ export default function ItemPage({ work, siblings, onBack, onOpen }) {
         initial={reducedMotion ? { opacity: 0 } : { opacity: 0, x: 28 }}
         animate={reducedMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
         transition={{ duration: reducedMotion ? 0.2 : 0.42, ease: [0.22, 1, 0.36, 1] }}
-        className="min-h-0 flex-auto overflow-y-auto"
+        className="@container min-h-0 flex-auto overflow-y-auto"
       >
         <article
-          className="flex flex-col gap-5 rounded-[3px] bg-surface p-6"
+          // With room for both, the facts sit beside the hero; otherwise they
+          // follow the text. Everything else spans the full width.
+          className="grid grid-cols-1 gap-5 rounded-[3px] bg-surface p-6 *:col-span-full @min-[640px]:grid-cols-[minmax(0,max-content)_minmax(220px,1fr)]"
           style={{
             border: '1.5px solid var(--c-line)',
             borderTop: `5px solid ${game ? 'var(--c-game)' : 'var(--c-tool)'}`,
@@ -85,7 +90,7 @@ export default function ItemPage({ work, siblings, onBack, onOpen }) {
         >
           <div
             data-part="hero"
-            className="h-[280px] overflow-hidden rounded-[2px] bg-fill"
+            className={`justify-self-start self-start overflow-hidden rounded-[2px] ${facts.length > 0 ? '@min-[640px]:col-[1]! @min-[640px]:row-[1]' : ''}`}
           >
             <Hero work={work} />
           </div>
@@ -110,36 +115,35 @@ export default function ItemPage({ work, siblings, onBack, onOpen }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-start gap-8">
-            <div className="flex min-w-0 flex-[999_1_340px] flex-col gap-3">
-              {paragraphs.map((text, i) => (
-                <p key={i} className="m-0 text-base leading-relaxed">
-                  {text}
-                </p>
-              ))}
-              {features.length > 0 && (
-                <>
-                  <h3 className={`${SECTION_HEADING} mt-2`}>What it does</h3>
-                  <ul className="m-0 flex flex-col gap-1 pl-5">
-                    {features.map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              <SourceCredit parts={work.credit} />
-            </div>
-            {facts.length > 0 && (
-              <dl className="m-0 grid min-w-0 flex-[1_1_220px] grid-cols-[max-content_minmax(0,1fr)] gap-x-3.5 gap-y-2 rounded-[2px] bg-ground p-3.5 text-sm">
-                {facts.map(([k, v]) => (
-                  <div key={k} className="contents">
-                    <dt className="text-muted">{k}</dt>
-                    <dd className="m-0 break-words">{v}</dd>
-                  </div>
-                ))}
-              </dl>
+          <div className="flex min-w-0 max-w-[72ch] flex-col gap-3">
+            {paragraphs.map((text, i) => (
+              <p key={i} className="m-0 text-base leading-relaxed">
+                {text}
+              </p>
+            ))}
+            {features.length > 0 && (
+              <>
+                <h3 className={`${SECTION_HEADING} mt-2`}>What it does</h3>
+                <ul className="m-0 flex flex-col gap-1 pl-5">
+                  {features.map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
+              </>
             )}
+            <SourceCredit parts={work.credit} />
           </div>
+
+          {facts.length > 0 && (
+            <dl className="m-0 grid min-w-0 grid-cols-[max-content_minmax(0,1fr)] gap-x-3.5 content-start gap-y-2 rounded-[2px] bg-ground p-3.5 text-sm @min-[640px]:col-[2]! @min-[640px]:row-[1]">
+              {facts.map(([k, v]) => (
+                <div key={k} className="contents">
+                  <dt className="text-muted">{k}</dt>
+                  <dd className="m-0 break-words">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
           {shots.length > 0 && (
             <div className="flex flex-col gap-2">
