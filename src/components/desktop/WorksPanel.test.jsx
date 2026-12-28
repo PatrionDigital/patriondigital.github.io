@@ -177,8 +177,8 @@ test('card: type tag, title, meta, two-line blurb, links, buttons', () => {
   expect(lucky.style.borderLeft).toContain('var(--c-game)');
 
   const tumbler = within(card('tumbler'));
+  expect(card('tumbler').querySelector('img')).toHaveAttribute('src', '/tools/tumbler.webp');
   expect(tumbler.getByText('TOOL')).toBeInTheDocument();
-  expect(tumbler.getByRole('img', { name: 'Tumbler' })).toBeInTheDocument(); // NoMedia, no thumb
   expect(tumbler.getByText('Used in')).toBeInTheDocument();
   expect(tumbler.getByRole('button', { name: 'Coming soon' })).toBeDisabled();
   expect(card('tumbler').style.borderLeft).toContain('var(--c-tool)');

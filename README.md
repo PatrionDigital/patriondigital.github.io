@@ -63,8 +63,11 @@ Add an entry to `tools` and its slug to `feedOrder`:
   features: ['...'],      // the "What it does" list
   usedIn: ['lucky-line'], // slugs of games that use it
   long: ['...'],          // paragraphs for the item page
+  media: { thumb: '/tools/my-tool.webp', hero: '/tools/my-tool.webp' },
 }
 ```
+
+Tool pictures are 16:9 files in `public/tools/`. The card crops them to about 4:3, so keep the subject in the middle. The current set was generated with Nano Banana 3 on fal.ai: one handmade miniature per tool on a plain navy (#001489) backdrop, in cyan, cream and brass with an amber accent. Without `media` the card shows a plain panel with the tool's name.
 
 ### Add a credit
 
