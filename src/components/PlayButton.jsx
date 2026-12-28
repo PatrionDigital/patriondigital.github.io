@@ -1,10 +1,42 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import { GitHubIcon } from './icons/brand';
+import { AppleIcon, GitHubIcon, SteamIcon } from './icons/brand';
+import { isOut } from '@/lib/launch';
 
 const ITCH_API_SELECTOR = 'script[src="https://static.itch.io/api.js"]';
 
 const BTN = 'inline-flex items-center justify-center gap-2 rounded-[3px] px-4 py-2 font-mono text-sm font-semibold';
+
+const STORES = {
+  steam: { Icon: SteamIcon, label: (out) => (out ? 'Get it on Steam' : 'Wishlist on Steam') },
+  appstore: { Icon: AppleIcon, label: () => 'Get it on the App Store' },
+};
+
+function ComingSoon({ className }) {
+  return (
+    <button
+      type="button"
+      disabled
+      className={`${BTN} cursor-not-allowed opacity-60 ${className}`}
+      style={{ background: 'var(--c-fill)', color: 'var(--c-muted)' }}
+    >
+      Coming soon
+    </button>
+  );
+}
+
+function StoreButton({ store, className }) {
+  const { Icon, label } = STORES[store.kind];
+  return (
+    <a
+      href={store.href}
+      className={`${BTN} ${className}`}
+      style={{ background: 'var(--c-game)', color: 'var(--c-onGame)' }}
+    >
+      <Icon size={16} /> {label(isOut(store.launchAt))}
+    </a>
+  );
+}
 
 export default function PlayButton({ work, className = '' }) {
   const linkRef = useRef(null);
@@ -37,6 +69,9 @@ export default function PlayButton({ work, className = '' }) {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  if (work.comingSoon) return <ComingSoon className={className} />;
+  if (work.store) return <StoreButton store={work.store} className={className} />;
+
   if (work.kind === 'GAME') {
     return (
       <a
@@ -51,16 +86,7 @@ export default function PlayButton({ work, className = '' }) {
   }
 
   if (!work.isPublic) {
-    return (
-      <button
-        type="button"
-        disabled
-        className={`${BTN} cursor-not-allowed opacity-60 ${className}`}
-        style={{ background: 'var(--c-fill)', color: 'var(--c-muted)' }}
-      >
-        Coming soon
-      </button>
-    );
+    return <ComingSoon className={className} />;
   }
 
   const copy = async () => {

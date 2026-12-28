@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import TypeTag from '@/components/TypeTag';
 import PlayButton from '@/components/PlayButton';
+import GameLinks from '@/components/GameLinks';
 import NoMedia from '@/components/NoMedia';
 import { hasText } from '@/lib/works';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
@@ -101,7 +102,10 @@ export default function ItemPage({ work, siblings, onBack, onOpen }) {
               </div>
               <span className="text-sm text-muted">{work.meta}</span>
             </div>
-            <PlayButton work={work} />
+            <div className="flex flex-wrap items-center gap-2">
+              <PlayButton work={work} />
+              <GameLinks work={work} />
+            </div>
           </div>
 
           <div className="flex flex-wrap items-start gap-8">

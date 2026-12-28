@@ -165,3 +165,19 @@ describe('game meta price wording', () => {
   test('missing price omits price', () => expect(meta(undefined)).toBe('Game · browser · on itch.io'));
   test('other price shown', () => expect(meta('$3.00')).toBe('Game · browser · $3.00 on itch.io'));
 });
+
+describe('store and coming-soon games', () => {
+  const build = (game) => buildWorks({ games: [{ slug: 'g', title: 'G', platforms: 'iPhone', ...game }], tools: [], feedOrder: ['g'] })[0];
+  const store = { kind: 'steam', href: 'https://store.example/g', soon: 'Jan 6 on Steam' };
+
+  test('meta names the date before launch and the store after', () => {
+    expect(build({ store: { ...store, launchAt: '2999-01-01T00:00:00Z' } }).meta).toBe('Game · iPhone · Jan 6 on Steam');
+    expect(build({ store: { ...store, launchAt: '2000-01-01T00:00:00Z' } }).meta).toBe('Game · iPhone · on Steam');
+  });
+
+  test('a coming-soon game that is not on itch has no link', () => {
+    const w = build({ comingSoon: true, itch: false });
+    expect(w.meta).toBe('Game · iPhone · coming soon');
+    expect(w.href).toBeNull();
+  });
+});

@@ -1,0 +1,354 @@
+/* Marketing pages. Each game sets the site's own colour variables on its
+   wrapper, so shared components (footer, language menu) take its look. */
+.mk {
+  overflow-x: clip;
+}
+
+.mk-luckyline {
+  --c-ground: #0c0a05;
+  --c-surface: #17120a;
+  --c-ink: #f6edd6;
+  --c-body2: #cfc2a3;
+  --c-muted: #a3956f;
+  --c-line: #3b2d10;
+  --c-lineStrong: #6b5019;
+  --c-footer: #080703;
+  --c-primary: #f7a91e;
+  --c-onPrimary: #150e00;
+  --sb-ink: var(--c-ink);
+  --sb-surface: var(--c-surface);
+  --sb-lineStrong: var(--c-lineStrong);
+  --sb-accent: var(--c-primary);
+}
+
+.mk-chameleons {
+  --red: #e5484d;
+  --yellow: #f3c332;
+  --blue: #3f7df8;
+  --green: #2fa866;
+  --c-ground: #0e0e11;
+  --c-surface: #18181d;
+  --c-ink: #ffffff;
+  --c-body2: #c9c9d1;
+  --c-muted: #9b9ba6;
+  --c-line: #2c2c34;
+  --c-lineStrong: #55555f;
+  --c-footer: #09090b;
+  --c-primary: #6d9dff;
+  --c-onPrimary: #0e0e11;
+  --sb-ink: var(--c-ink);
+  --sb-surface: var(--c-surface);
+  --sb-lineStrong: var(--c-lineStrong);
+  --sb-accent: var(--c-primary);
+}
+
+.mk-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.mk-header {
+  position: relative;
+  z-index: 1;
+  background: var(--c-footer);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.mk-h2 {
+  margin-block: 0;
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+.mk-h2.mb-6 {
+  margin-bottom: 24px;
+}
+
+.mk-h3 {
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.mk-term {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--c-primary);
+}
+
+.mk-link {
+  color: var(--c-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--c-primary);
+  text-underline-offset: 4px;
+}
+.mk-link:hover {
+  color: var(--c-primary);
+}
+
+.mk-btn {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--c-lineStrong);
+  border-radius: 3px;
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mk-btn:hover {
+  border-color: var(--c-primary);
+}
+.mk-btn-main {
+  border-color: var(--c-primary);
+  background: var(--c-primary);
+  color: var(--c-onPrimary);
+}
+.mk-btn-main:hover {
+  filter: brightness(1.1);
+}
+.mk-btn-small {
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+.mk :is(a, button, video, [tabindex]):focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 3px;
+}
+
+.mk-frame {
+  border: 1.5px solid var(--c-line);
+  border-radius: 4px;
+  background: #000;
+  object-fit: cover;
+}
+
+.mk-card {
+  border: 1.5px solid var(--c-line);
+  border-radius: 4px;
+  background: var(--c-surface);
+}
+
+.mk-row {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  text-decoration: none;
+}
+.mk-row:hover span:first-of-type {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mk-press,
+.mk-cta {
+  border-top: 1px solid var(--c-line);
+}
+.mk-press {
+  background: var(--c-footer);
+}
+
+.mk-split {
+  display: grid;
+  align-items: center;
+  gap: 40px;
+  padding-block: 56px;
+}
+@media (min-width: 900px) {
+  .mk-split:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    padding-block: 72px;
+  }
+  .mk-split-flip > :nth-child(2) {
+    order: -1;
+  }
+}
+
+.mk-shots {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  --edge: max(24px, calc((100vw - 1180px) / 2 + 24px));
+  padding: 4px var(--edge) 16px;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--edge);
+}
+.mk-shots a {
+  flex: none;
+  scroll-snap-align: start;
+}
+.mk-shots img {
+  display: block;
+  width: auto;
+  height: clamp(190px, 34vw, 400px);
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+}
+.mk-shots-tall img {
+  height: clamp(420px, 52vw, 600px);
+  aspect-ratio: 1320 / 2868;
+}
+
+/* Lucky Line: the game's dot-matrix face for headings in Latin script. */
+.mk-luckyline .mk-h2 {
+  color: var(--c-primary);
+}
+html:is([lang='en'], [lang='fr'], [lang^='es'], [lang^='pt']) .mk-luckyline .mk-h2 {
+  font-family: 'Doto', var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(30px, 4.6vw, 46px);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.mk-ll-hero {
+  border-bottom: 1px solid var(--c-line);
+  background: radial-gradient(ellipse at 30% 40%, #221a0b, var(--c-ground) 70%);
+}
+/* The logo file has a transparent margin for its glow; pull it out so the
+   lettering lines up with the text below. */
+.mk-ll-logo {
+  box-sizing: border-box;
+  width: calc(100% + 32px);
+  max-width: 580px;
+  margin: -12px 0 -20px -32px;
+}
+/* The first clip is in the hero, so this block is text alone. */
+.mk-luckyline .mk-block-1 .mk-split {
+  padding-block: 64px 24px;
+}
+.mk-luckyline .mk-block-1 .mk-split > div {
+  max-width: 760px;
+}
+
+/* Chameleons: headings are the coloured labels of the App Store screenshots. */
+.mk-chameleons .mk-block .mk-h2 {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--label);
+  color: var(--on-label, #0e0e11);
+  font-size: clamp(22px, 3.2vw, 32px);
+}
+.mk-chameleons .mk-block-1 {
+  --label: var(--yellow);
+}
+.mk-chameleons .mk-block-2 {
+  --label: #37b872;
+}
+.mk-chameleons .mk-block-3 {
+  --label: #6d9dff;
+}
+.mk-chameleons .mk-block-4 {
+  --label: #f26d71;
+}
+.mk-chameleons .mk-block p {
+  max-width: 34em;
+}
+.mk-phone {
+  display: block;
+  width: min(100%, 270px);
+  height: auto;
+  margin-inline: auto;
+  border: 6px solid #2c2c34;
+  border-radius: 34px;
+}
+
+.mk-ch-hero {
+  --cycle: 12s;
+  --wall-min: 12px;
+  --wall-max: 52px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--c-line);
+}
+.mk-ch-wall {
+  position: absolute;
+  inset: 0;
+  border: var(--wall-max) solid var(--blue);
+  animation:
+    mk-wall var(--cycle) infinite,
+    mk-wall-close calc(var(--cycle) / 4) infinite cubic-bezier(0.3, 0, 0.8, 0.6);
+}
+.mk-ch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, clamp(64px, 9vw, 104px));
+  gap: 14px;
+}
+.mk-ch-grid span {
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border-radius: 16%;
+}
+.mk-ch-empty {
+  border: 2px dashed #4a4a54;
+}
+.mk-ch-block {
+  background: var(--blue);
+  animation: mk-block var(--cycle) infinite;
+  animation-delay: calc(var(--i) * 0.16s);
+  animation-fill-mode: backwards;
+}
+
+/* The wall closes, lands, takes the next colour and restarts from the edge at each
+   quarter; blocks follow the colour. It never eases back, as in the game. */
+@keyframes mk-wall {
+  0%, 24.99% { border-color: var(--red); }
+  25%, 49.99% { border-color: var(--yellow); }
+  50%, 74.99% { border-color: var(--blue); }
+  75%, 100% { border-color: var(--green); }
+}
+@keyframes mk-wall-close {
+  0% { border-width: var(--wall-min); }
+  99.99% { border-width: var(--wall-max); }
+  100% { border-width: var(--wall-min); }
+}
+@keyframes mk-block {
+  0%, 6% { background: var(--green); }
+  7%, 31% { background: var(--red); }
+  32%, 56% { background: var(--yellow); }
+  57%, 81% { background: var(--blue); }
+  82%, 100% { background: var(--green); }
+}
+
+/* Keep the words clear of the wall at its thickest. */
+@media (max-width: 1310px) {
+  .mk-ch-hero .mk-wrap {
+    padding-inline: 76px;
+  }
+}
+
+@media (max-width: 767px) {
+  .mk-ch-hero .mk-wrap {
+    padding-inline: 48px;
+    padding-block: 72px;
+  }
+  .mk-ch-grid {
+    grid-template-columns: repeat(3, 64px);
+  }
+  .mk-ch-hero {
+    --wall-min: 8px;
+    --wall-max: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-ch-wall,
+  .mk-ch-block {
+    animation: none;
+  }
+}

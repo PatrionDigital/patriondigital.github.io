@@ -92,8 +92,8 @@ test('the list has a Work heading for screen readers', () => {
 
 test('filter buttons show counts and set the hash', () => {
   render(<Harness />);
-  const all = screen.getByRole('button', { name: 'All 7' });
-  const games = screen.getByRole('button', { name: 'Games 2' });
+  const all = screen.getByRole('button', { name: 'All 8' });
+  const games = screen.getByRole('button', { name: 'Games 3' });
   const tools = screen.getByRole('button', { name: 'Tools 5' });
   expect(all).toHaveAttribute('aria-pressed', 'true');
   expect(tools).toHaveAttribute('aria-pressed', 'false');
@@ -106,7 +106,7 @@ test('filter buttons show counts and set the hash', () => {
   expect(card('lucky-line')).toBeNull();
   expect(card('tumbler')).toBeTruthy();
 
-  fireEvent.click(screen.getByRole('button', { name: 'Games 2' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Games 3' }));
   expect(window.location.hash).toBe('#games');
   expect(card('tumbler')).toBeNull();
 });
@@ -144,7 +144,7 @@ test('pager shows Page x of y and arrows disable at the ends', () => {
 
 test('pager is hidden when there is only one page', () => {
   render(<Harness />);
-  fireEvent.click(screen.getByRole('button', { name: 'Games 2' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Games 3' }));
   expect(screen.queryByText(/^Page \d+ of \d+$/)).toBeNull();
   expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
 });
@@ -157,7 +157,7 @@ test('pages are sticky sheets that peek 14px per depth', () => {
   expect(sheets.map((s) => s.style.height)).toEqual(['632px', '618px', '604px']);
   expect(sheets[0].style.position).toBe('sticky');
   expect(within(sheets[0]).getAllByRole('article')).toHaveLength(3);
-  expect(within(sheets[2]).getAllByRole('article')).toHaveLength(1);
+  expect(within(sheets[2]).getAllByRole('article')).toHaveLength(2);
 });
 
 test('card: type tag, title, meta, two-line blurb, links, buttons', () => {
@@ -167,13 +167,13 @@ test('card: type tag, title, meta, two-line blurb, links, buttons', () => {
   const c = within(lucky);
   expect(c.getByText('GAME')).toBeInTheDocument();
   expect(c.getByRole('heading', { level: 3, name: 'Lucky Line' })).toBeInTheDocument();
-  expect(c.getByText('Game · browser · free on itch.io')).toBeInTheDocument();
+  expect(c.getByText(/^Game · Windows & Mac · .*on Steam$/)).toBeInTheDocument();
   expect(c.getByText(ll.blurb)).toHaveClass('line-clamp-2');
   expect(lucky.querySelector('img').getAttribute('src')).toBe(ll.thumb);
   expect(c.getByText('Built with')).toBeInTheDocument();
   expect(c.getByRole('link', { name: 'Clutch' })).toHaveAttribute('href', '#card-clutch');
   expect(c.getByRole('link', { name: 'Tumbler' })).toHaveAttribute('href', '#card-tumbler');
-  expect(c.getByRole('link', { name: 'Play free on itch.io' })).toHaveAttribute('href', ll.href);
+  expect(c.getByRole('link', { name: /on Steam$/ })).toHaveAttribute('href', ll.store.href);
   expect(lucky.style.borderLeft).toContain('var(--c-game)');
 
   const tumbler = within(card('tumbler'));
@@ -192,7 +192,7 @@ test('card: type tag, title, meta, two-line blurb, links, buttons', () => {
 
 test('Built with link scrolls to that card', () => {
   render(<Harness />);
-  // Clutch (feed index 3) sits on page 2; its "Used in" link goes back to Lucky Line on page 1.
+  // Clutch (feed index 4) sits on page 2; its "Used in" link goes back to Lucky Line on page 1.
   fireEvent.click(within(card('lucky-line')).getByRole('link', { name: 'Clutch' }));
   expect(scrollTo).toHaveBeenLastCalledWith({ top: 650, behavior: 'smooth' });
   expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
@@ -205,10 +205,10 @@ test('Built with link scrolls to that card', () => {
 
 test('a link to a card outside the filter switches to All and jumps there', () => {
   render(<Harness />);
-  fireEvent.click(screen.getByRole('button', { name: 'Games 2' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Games 3' }));
   fireEvent.click(within(card('lucky-line')).getByRole('link', { name: 'Clutch' }));
   expect(window.location.hash).toBe('');
-  expect(screen.getByRole('button', { name: 'All 7' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: 'All 8' })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
 });
 
@@ -219,11 +219,11 @@ test('resize that drops cards per page clamps the page', () => {
   fireEvent.click(next);
   expect(screen.getByText('Page 3 of 3')).toBeInTheDocument();
 
-  // 1 card per page: the card that was on screen (Cairn, the 7th) stays on screen.
+  // 1 card per page: the card that was on screen (Mortise, the 7th) stays on screen.
   resizePanel(200);
-  expect(screen.getByText('Page 7 of 7')).toBeInTheDocument();
+  expect(screen.getByText('Page 7 of 8')).toBeInTheDocument();
 
-  // back to 3 per page: page 7 of 7 must not survive as an out-of-range page.
+  // back to 3 per page: page 7 of 8 must not survive as an out-of-range page.
   resizePanel(640);
   expect(screen.getByText('Page 3 of 3')).toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled();
@@ -317,14 +317,14 @@ test('focusing a card on a covered page brings that page back', () => {
   // focus within the page already on screen does not scroll
   scrollTo.mockClear();
   act(() => {
-    within(card('tumbler')).getByRole('link', { name: /details/i }).focus();
+    within(card('chameleons')).getByRole('link', { name: /details/i }).focus();
   });
   expect(scrollTo).not.toHaveBeenCalled();
 });
 
 test('a jump target is forgotten once used', () => {
   render(<Harness />);
-  fireEvent.click(screen.getByRole('button', { name: 'Games 2' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Games 3' }));
   fireEvent.click(within(card('lucky-line')).getByRole('link', { name: 'Clutch' }));
   expect(screen.getByText('Page 2 of 3')).toBeInTheDocument();
 
@@ -337,6 +337,6 @@ test('a jump target is forgotten once used', () => {
     window.history.replaceState(null, '', '/');
     window.dispatchEvent(new PopStateEvent('popstate'));
   });
-  expect(screen.getByRole('button', { name: 'All 7' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: 'All 8' })).toHaveAttribute('aria-pressed', 'true');
   expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
 });

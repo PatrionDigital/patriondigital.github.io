@@ -33,6 +33,19 @@ All copy lives in `src/content/site.js`. Leave a field out (or empty) to hide it
 
 `npm run build` runs `scripts/fetch-itch.mjs` first, which downloads each game's title, cover, screenshots, tags and price from itch.io into `src/content/itch.generated.json`. Commit that file. If itch.io can't be reached, the build keeps the previous data and still succeeds; a game with no data still gets a card from its slug and title. To refresh the data without building, run `node scripts/fetch-itch.mjs`.
 
+A game sold elsewhere can also have:
+
+- `store`: `{ kind: 'steam' | 'appstore', href, launchAt, soon }`. It becomes the main button. Before `launchAt` a Steam game says "Wishlist on Steam" and shows `soon`; after it, the site changes to "Get it on Steam" by itself.
+- `platforms`, `price` and `released`: text for the meta line and facts.
+- `page`: the game's marketing page, linked from its item page.
+- `itch: false` for a game with no itch.io page, and `comingSoon: true` for one with nothing to link to yet.
+
+### Marketing pages
+
+`/luckyline/` and `/chameleons/` are one-page sites with links, video, screenshots and a press kit, in the same five languages as `/support` and `/privacy`. Copy, facts and downloads are in `src/content/marketing/<game>.js`, shared labels in `ui.js` next to it, and the files in `public/<game>/`. The page itself is `src/pages/marketing/GamePage.jsx`; each game has its own hero and colours. A new one also needs `<game>/index.html`, `src/pages/<game>.jsx` and an entry in `vite.config.js`.
+
+The Lucky Line trailer and key art here are copies with the January 6, 2027 date. The originals in the game's repo say December '26.
+
 ### Add a tool
 
 Add an entry to `tools` and its slug to `feedOrder`:

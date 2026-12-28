@@ -1,5 +1,5 @@
 import { Package } from 'lucide-react';
-import { siX, siBluesky, siYoutube, siGithub, siItchdotio } from 'simple-icons';
+import { siX, siBluesky, siYoutube, siGithub, siItchdotio, siSteam, siApple } from 'simple-icons';
 
 function simple(path, label) {
   const Icon = ({ size = 20, className }) => (
@@ -24,6 +24,8 @@ export const BlueskyIcon = simple(siBluesky.path, 'BlueskyIcon');
 export const YouTubeIcon = simple(siYoutube.path, 'YouTubeIcon');
 export const GitHubIcon = simple(siGithub.path, 'GitHubIcon');
 export const ItchIcon = simple(siItchdotio.path, 'ItchIcon');
+export const SteamIcon = simple(siSteam.path, 'SteamIcon');
+export const AppleIcon = simple(siApple.path, 'AppleIcon');
 
 // Hand-drawn "in" mark (not in simple-icons).
 export const LinkedInIcon = simple(

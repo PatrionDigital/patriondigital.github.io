@@ -74,7 +74,7 @@ test('phone: deep link #/work/gantry opens that item page; back lands on its til
   fireEvent.click(within(page).getByRole('button', { name: '← Works' }));
   expect(window.location.hash).toBe('');
   expect(screen.queryByRole('region', { name: 'Gantry' })).toBeNull();
-  expect(screen.getByLabelText('5 of 7')).toBeInTheDocument();
+  expect(screen.getByLabelText('6 of 8')).toBeInTheDocument();
 });
 
 test('phone: #tools sets the works filter', () => {
@@ -103,16 +103,16 @@ test('phone: Open → pushes the work route and Back closes the item page', () =
   renderApp();
   fireEvent.click(screen.getByRole('button', { name: 'Next' }));
   fireEvent.click(screen.getByRole('button', { name: 'Open →' }));
-  expect(window.location.hash).toBe('#/work/tumbler');
-  expect(screen.getByRole('region', { name: 'Tumbler' })).toBeInTheDocument();
+  expect(window.location.hash).toBe('#/work/chameleons');
+  expect(screen.getByRole('region', { name: 'Chameleons' })).toBeInTheDocument();
 
   goTo('');
-  expect(screen.queryByRole('region', { name: 'Tumbler' })).toBeNull();
-  expect(screen.getByLabelText('2 of 7')).toBeInTheDocument();
+  expect(screen.queryByRole('region', { name: 'Chameleons' })).toBeNull();
+  expect(screen.getByLabelText('2 of 8')).toBeInTheDocument();
   expect(screen.getByRole('region', { name: 'Works' })).toHaveFocus();
 
   // Forward reopens it, even from another section.
   fireEvent.click(within(screen.getByRole('navigation', { name: 'Sections' })).getByRole('button', { name: 'Credits' }));
-  goTo('#/work/tumbler');
-  expect(screen.getByRole('region', { name: 'Tumbler' })).toBeInTheDocument();
+  goTo('#/work/chameleons');
+  expect(screen.getByRole('region', { name: 'Chameleons' })).toBeInTheDocument();
 });

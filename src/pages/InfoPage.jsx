@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { useEffect } from 'react';
 import { LANGS, ui } from '@/content/pages';
-import { pickLang, readStoredLang, storeLang } from './lang';
+import LangMenu from './LangMenu';
+import { useLang } from './useLang';
 import { isExternal, isInternal, parseInline } from './inline';
 import Mark from '@/components/Mark';
 import Footer from '@/components/desktop/Footer';
@@ -68,58 +68,16 @@ function Section({ heading, paragraphs, list, after }) {
   );
 }
 
-// Top-right language menu. A native select, so it works with touch, keyboard
-// and screen readers on every platform.
-function LangMenu({ lang, setLang }) {
-  return (
-    <label className="relative ml-auto flex-none">
-      <span className="sr-only">{ui[lang].language}</span>
-      <select
-        value={lang}
-        onChange={(e) => setLang(e.target.value)}
-        className="h-10 cursor-pointer appearance-none rounded-[2px] border-[1.5px] border-sb-line-strong bg-sb-surface py-0 pr-8 pl-3 font-sans text-[14px] text-sb-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sb-accent"
-      >
-        {LANGS.map((l) => (
-          <option key={l.code} value={l.code} lang={l.tag}>
-            {`${l.flag} ${l.label}`}
-          </option>
-        ))}
-      </select>
-      <ChevronDown
-        size={16}
-        strokeWidth={2}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-sb-accent"
-      />
-    </label>
-  );
-}
-
 // A plain, standalone page in the site's look: the Reflex Blue band, one
 // readable column, and the site footer.
 export default function InfoPage({ pages }) {
-  const [lang, setLangState] = useState(() =>
-    pickLang({
-      search: window.location.search,
-      stored: readStoredLang(),
-      languages: navigator.languages ?? [navigator.language],
-    }),
-  );
+  const [lang, setLang] = useLang();
   const page = pages[lang];
 
   useEffect(() => {
     document.documentElement.lang = LANGS.find((l) => l.code === lang)?.tag ?? lang;
     document.title = `${page.title} · ${ui[lang].site}`;
   }, [lang, page.title]);
-
-  const setLang = (next) => {
-    setLangState(next);
-    storeLang(next);
-    // A ?lang= in the address would override the choice on the next visit.
-    if (new URLSearchParams(window.location.search).has('lang')) {
-      window.history.replaceState(null, '', window.location.pathname);
-    }
-  };
 
   return (
     <div className="flex min-h-screen flex-col bg-ground text-ink">
