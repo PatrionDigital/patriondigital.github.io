@@ -16,7 +16,7 @@ const content = {
     },
   ],
   tools: [
-    { slug: 'beta', title: 'Beta', oneLiner: 'B', version: 'v1.0.0', repo: 'https://github.com/x/Beta', public: true, usedIn: ['alpha'], features: ['Rumble', 'Prompts'], long: ['Tool copy.'] },
+    { slug: 'beta', title: 'Beta', oneLiner: 'B', version: 'v1.0.0', repo: 'https://github.com/x/Beta', public: true, usedIn: ['alpha'], features: ['Rumble', 'Prompts'], long: ['Tool copy.'], credit: [{ text: 'A port of ' }, { text: 'Original', href: 'https://example.com/original' }, { text: ' by Ann Author.' }] },
     { slug: 'gamma', title: 'Gamma', oneLiner: 'G', version: 'v2.0.0', repo: 'https://github.com/x/Gamma', public: false },
     { slug: 'delta', title: 'Delta', oneLiner: 'D', repo: 'https://github.com/x/Delta', public: false },
   ],
@@ -118,4 +118,13 @@ test('focus moves to the item heading on open and when the slug changes', () => 
   expect(screen.getByRole('heading', { level: 2, name: 'Alpha' })).toHaveFocus();
   rerender(<ItemPage work={bySlug('beta')} siblings={works} onBack={() => {}} onOpen={() => {}} />);
   expect(screen.getByRole('heading', { level: 2, name: 'Beta' })).toHaveFocus();
+});
+
+test('tool: credits the original work, with a link, only when there is one', () => {
+  const { unmount } = setup('beta');
+  expect(screen.getByText(/by Ann Author/)).toHaveTextContent('A port of Original by Ann Author.');
+  expect(screen.getByRole('link', { name: 'Original' })).toHaveAttribute('href', 'https://example.com/original');
+  unmount();
+  setup('gamma');
+  expect(document.querySelector('[data-part="source-credit"]')).toBeNull();
 });

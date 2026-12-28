@@ -90,7 +90,7 @@ export const tools = [
   {
     slug: 'tumbler',
     title: 'Tumbler',
-    oneLiner: 'Juice for Unity; first feature NumberFlow, rolling digits for TextMeshPro',
+    oneLiner: 'Juice for Unity; first feature a C# port of NumberFlow, rolling digits for TextMeshPro',
     version: 'v0.1.0',
     repo: repo('Tumbler'),
     media: { thumb: '/tools/tumbler.webp', hero: '/tools/tumbler.webp' },
@@ -103,7 +103,14 @@ export const tools = [
     ],
     usedIn: ['lucky-line', 'riverside-potion'],
     long: [
-      'Tumbler is a small set of juice features for Unity, starting with NumberFlow: a TextMeshPro number that rolls its digits to a new value instead of jumping. It is for developers who want scores, timers and prices to feel alive without hand-animating text. It is a C# port of an idea from the web, built to stay cheap enough to use on dozens of numbers at once.',
+      'Tumbler is a small set of juice features for Unity, starting with a C# port of NumberFlow: a TextMeshPro number that rolls its digits to a new value instead of jumping. It is for developers who want scores, timers and prices to feel alive without hand-animating text. It is built to stay cheap enough to use on dozens of numbers at once.',
+    ],
+    credit: [
+      { text: 'NumberFlow is the work of ' },
+      { text: 'Maxwell Barvian', href: 'https://barvian.me' },
+      { text: '. The version in Tumbler is a C# port of the ' },
+      { text: 'original web component', href: 'https://number-flow.barvian.me' },
+      { text: ', used under its MIT License.' },
     ],
   },
   {

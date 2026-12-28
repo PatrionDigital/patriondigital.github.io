@@ -174,6 +174,8 @@ test('tool item page lists features and copy when present', () => {
   // Tumbler has drafted copy (features and a paragraph) but no shots in content
   expect(page.querySelector('p')).not.toBeNull();
   expect(page.querySelector('ul')).not.toBeNull();
+  // and credits the author of the library it ports
+  expect(within(page).getByRole('link', { name: 'Maxwell Barvian' })).toHaveAttribute('href', 'https://barvian.me');
   expect(page.textContent).not.toMatch(/undefined|\[/);
 });
 

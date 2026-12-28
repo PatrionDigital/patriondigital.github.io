@@ -4,6 +4,7 @@ import TypeTag from '@/components/TypeTag';
 import PlayButton from '@/components/PlayButton';
 import GameLinks from '@/components/GameLinks';
 import NoMedia from '@/components/NoMedia';
+import SourceCredit from '@/components/SourceCredit';
 import Picture from '@/components/Picture';
 import { hasText } from '@/lib/works';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
@@ -126,6 +127,7 @@ export default function ItemPage({ work, siblings, onBack, onOpen }) {
                   </ul>
                 </>
               )}
+              <SourceCredit parts={work.credit} />
             </div>
             {facts.length > 0 && (
               <dl className="m-0 grid min-w-0 flex-[1_1_220px] grid-cols-[max-content_minmax(0,1fr)] gap-x-3.5 gap-y-2 rounded-[2px] bg-ground p-3.5 text-sm">
