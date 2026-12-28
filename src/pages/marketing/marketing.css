@@ -304,7 +304,8 @@ html:is([lang='en'], [lang='fr'], [lang^='es'], [lang^='pt']) .mk-luckyline .mk-
   animation-fill-mode: backwards;
 }
 
-/* The wall takes the next colour at each quarter; blocks follow it. */
+/* The wall closes, lands, takes the next colour and restarts from the edge at each
+   quarter; blocks follow the colour. It never eases back, as in the game. */
 @keyframes mk-wall {
   0%, 24.99% { border-color: var(--red); }
   25%, 49.99% { border-color: var(--yellow); }
@@ -313,7 +314,7 @@ html:is([lang='en'], [lang='fr'], [lang^='es'], [lang^='pt']) .mk-luckyline .mk-
 }
 @keyframes mk-wall-close {
   0% { border-width: var(--wall-min); }
-  92% { border-width: var(--wall-max); }
+  99.99% { border-width: var(--wall-max); }
   100% { border-width: var(--wall-min); }
 }
 @keyframes mk-block {

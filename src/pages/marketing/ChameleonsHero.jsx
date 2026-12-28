@@ -1,7 +1,8 @@
 import StoreLinks from './StoreLinks';
 
 // The game's own idea as the hero: a coloured wall closes in on a 3 x 3 grid,
-// the blocks change to match it, and it springs back. All CSS (marketing.css);
+// the blocks change to match it, and when it lands the target colour changes and it
+// starts again from the edge. Matching never pushes it back. All CSS (marketing.css);
 // with reduced motion it holds still on one matched frame.
 const BLOCKS = [1, 0, 1, 0, 1, 1, 1, 0, 1];
 

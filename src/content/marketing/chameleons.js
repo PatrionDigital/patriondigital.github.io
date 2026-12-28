@@ -61,7 +61,7 @@ const en = {
   blocks: [
     {
       heading: 'The wall is your timer',
-      text: 'There is no clock to watch. The wall around the grid closes in while you play, and its colour is the one you need. Match every block to push it back.',
+      text: 'There is no clock to watch. The wall around the grid closes in while you play, and its colour is the one you need. It never stops, so match every block before it hits. When it does, the target colour changes and it starts again.',
     },
     {
       heading: 'Tap to change colour',
@@ -69,7 +69,7 @@ const en = {
     },
     {
       heading: 'Three lives, and a way back',
-      text: 'Let the wall reach you and you lose a life. Clear a stage to win one back, then see how far the next one takes you.',
+      text: 'If the wall hits and you have not made a match, you lose a life. Clear a stage to win one back, then see how far the next one takes you.',
     },
     {
       heading: 'Five grids, from 3 x 3 to 7 x 7',
@@ -85,7 +85,7 @@ const ja = {
   blocks: [
     {
       heading: '壁がタイマー',
-      text: '時計は出てきません。プレイ中、グリッドを囲む壁が少しずつ迫ってきます。合わせる色は、その壁の色。すべてのブロックを合わせて壁を押し戻しましょう。',
+      text: '時計は出てきません。プレイ中、グリッドを囲む壁が少しずつ迫ってきます。合わせる色は、その壁の色。壁は決して止まりません。迫りきる前に、すべてのブロックの色を合わせましょう。壁が届くと、合わせる色が変わり、また端から迫ってきます。',
     },
     {
       heading: 'タップで色が変わる',
@@ -93,7 +93,7 @@ const ja = {
     },
     {
       heading: 'ライフは3つ、取り戻すチャンスも',
-      text: '壁に追いつかれるとライフが1つ減ります。ステージをクリアすると1つ回復。どこまで進めるか挑戦しましょう。',
+      text: '一度も色を合わせられないまま壁が届くと、ライフが1つ減ります。ステージをクリアすると1つ回復。どこまで進めるか挑戦しましょう。',
     },
     {
       heading: '3×3から7×7まで、5種類のグリッド',
@@ -109,7 +109,7 @@ const fr = {
   blocks: [
     {
       heading: 'Le mur est votre chrono',
-      text: 'Aucune horloge à surveiller. Le mur qui entoure la grille se referme pendant que vous jouez, et sa couleur est celle qu’il vous faut. Accordez tous les blocs pour le repousser.',
+      text: 'Aucune horloge à surveiller. Le mur qui entoure la grille se referme pendant que vous jouez, et sa couleur est celle qu’il vous faut. Rien ne l’arrête : accordez tous les blocs avant l’impact. Ensuite, la couleur à atteindre change et le mur repart du bord.',
     },
     {
       heading: 'Touchez pour changer de couleur',
@@ -117,7 +117,7 @@ const fr = {
     },
     {
       heading: 'Trois vies, et une chance de se refaire',
-      text: 'Si le mur vous rattrape, vous perdez une vie. Terminez un niveau pour en regagner une, puis voyez jusqu’où vous irez.',
+      text: 'Si le mur arrive sans que vous ayez réussi un accord, vous perdez une vie. Terminez un niveau pour en regagner une, puis voyez jusqu’où vous irez.',
     },
     {
       heading: 'Cinq grilles, de 3 x 3 à 7 x 7',
@@ -133,7 +133,7 @@ const es = {
   blocks: [
     {
       heading: 'El muro es tu cronómetro',
-      text: 'No hay reloj que mirar. El muro que rodea la cuadrícula se cierra mientras juegas, y su color es el que necesitas. Iguala todos los bloques para hacerlo retroceder.',
+      text: 'No hay reloj que mirar. El muro que rodea la cuadrícula se cierra mientras juegas, y su color es el que necesitas. Nada lo detiene: iguala todos los bloques antes de que llegue. Cuando llega, el color objetivo cambia y el muro vuelve a empezar desde el borde.',
     },
     {
       heading: 'Toca para cambiar de color',
@@ -141,7 +141,7 @@ const es = {
     },
     {
       heading: 'Tres vidas, y una forma de recuperarlas',
-      text: 'Si el muro te alcanza, pierdes una vida. Supera una fase para recuperar una y descubre hasta dónde llegas.',
+      text: 'Si el muro llega y no has conseguido igualar los bloques, pierdes una vida. Supera una fase para recuperar una y descubre hasta dónde llegas.',
     },
     {
       heading: 'Cinco cuadrículas, de 3 x 3 a 7 x 7',
@@ -157,7 +157,7 @@ const pt = {
   blocks: [
     {
       heading: 'A parede é o seu cronômetro',
-      text: 'Não há relógio para olhar. A parede em volta da grade vai se fechando enquanto você joga, e a cor dela é a que você precisa. Iguale todos os blocos para empurrá-la de volta.',
+      text: 'Não há relógio para olhar. A parede em volta da grade vai se fechando enquanto você joga, e a cor dela é a que você precisa. Nada a detém: iguale todos os blocos antes que ela chegue. Quando ela chega, a cor-alvo muda e a parede recomeça da borda.',
     },
     {
       heading: 'Toque para mudar de cor',
@@ -165,7 +165,7 @@ const pt = {
     },
     {
       heading: 'Três vidas, e um jeito de recuperar',
-      text: 'Se a parede alcançar você, perde-se uma vida. Complete uma fase para ganhar uma de volta e veja até onde consegue ir.',
+      text: 'Se a parede chegar e você não tiver igualado os blocos, você perde uma vida. Complete uma fase para ganhar uma de volta e veja até onde consegue ir.',
     },
     {
       heading: 'Cinco grades, de 3 x 3 a 7 x 7',
