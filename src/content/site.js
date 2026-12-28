@@ -145,9 +145,9 @@ export const tools = [
     slug: 'mortise',
     title: 'Mortise',
     oneLiner: 'Neovim inside the Unity Editor as a real GUI client',
-    version: 'v0.4.0',
+    version: 'v0.4.1',
     repo: repo('Mortise'),
-    public: false,
+    public: true,
     features: [
       'Draws a real Neovim inside a Unity Editor window',
       'Double-clicking a script or console error opens the right line',
@@ -156,6 +156,7 @@ export const tools = [
     ],
     long: [
       "Mortise puts Neovim inside the Unity Editor as a proper graphical client, not a terminal emulator. It is for developers who prefer Neovim and are tired of switching to a separate application to edit a script. It registers as Unity's external script editor, so opening a file just works.",
+      'It is free and open source under the MIT license. It needs Unity 6 and Neovim installed on your machine, and has only been tested on macOS so far.',
     ],
   },
   {
