@@ -116,7 +116,7 @@ export default function PlayButton({ work, className = '' }) {
         style={{ borderColor: 'var(--c-lineStrong)', color: 'var(--c-ink)' }}
       >
         {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-        {copied ? 'Copied' : 'Copy install URL'}
+        <span data-part="copy-label">{copied ? 'Copied' : 'Copy install URL'}</span>
       </button>
     </div>
   );

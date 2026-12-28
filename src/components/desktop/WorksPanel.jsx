@@ -159,6 +159,8 @@ export default function WorksPanel({ route, setRoute }) {
           <WorkCard
             key={work.slug}
             work={work}
+            height={layout.cardH}
+            compact={layout.compact}
             titleOf={titleOf}
             detailsHref={toHash({ ...route, workSlug: work.slug })}
             onDetails={openDetails}
