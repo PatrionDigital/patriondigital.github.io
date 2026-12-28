@@ -58,10 +58,18 @@ export default function PressKit({ game, copy, facts, t }) {
           <div className="min-w-0">
             <h3 className="mk-h3">{t.facts}</h3>
             <dl className="m-0">
-              {facts.map(([k, v]) => (
+              {facts.map(([k, v, href]) => (
                 <div key={k} className="grid grid-cols-[minmax(0,2fr)_minmax(0,5fr)] gap-4 border-t border-line py-3 text-[15px]">
                   <dt className="text-muted">{k}</dt>
-                  <dd className="m-0 text-ink">{v}</dd>
+                  <dd className="m-0 text-ink">
+                    {href ? (
+                      <a href={href} className="mk-link">
+                        {v}
+                      </a>
+                    ) : (
+                      v
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

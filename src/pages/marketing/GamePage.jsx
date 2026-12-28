@@ -70,7 +70,7 @@ export default function GamePage({ game, hero }) {
   const copy = game.copy[lang];
   const tag = LANGS.find((l) => l.code === lang)?.tag ?? lang;
   const date = game.launchAt ? formatDate(game.launchAt, tag) : '';
-  const facts = game.facts[lang].map(([k, v]) => [k, v.replace('{date}', date)]);
+  const facts = game.facts[lang].map(([k, v, href]) => [k, v.replace('{date}', date), href]);
   const status = statusOf(game, t, date);
   // The hero already shows Lucky Line's first clip.
   const media = game.media.map((m, i) => (i === 0 && m.video ? null : inLang(m, lang)));

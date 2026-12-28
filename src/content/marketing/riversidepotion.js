@@ -16,6 +16,7 @@ const facts = {
     ['Price', 'Free with ads; no in-app purchases'],
     ['Languages', 'English, Japanese, French, Spanish, Portuguese (Brazil)'],
     ['Content', '62 recipes, 7 regulars, 18 decorations, 17 Game Center achievements'],
+    ['Built with', 'Unity, with our own Tumbler package', '/#/work/tumbler'],
   ],
   ja: [
     ['開発', 'Patrion Digital'],
@@ -25,6 +26,7 @@ const facts = {
     ['価格', '無料（広告あり、アプリ内課金なし）'],
     ['対応言語', '日本語、英語、フランス語、スペイン語、ポルトガル語（ブラジル）'],
     ['内容', 'レシピ62種類、常連さん7組、かざり18種類、Game Centerの実績17個'],
+    ['開発環境', 'Unity、自社製パッケージ「Tumbler」', '/#/work/tumbler'],
   ],
   fr: [
     ['Développeur', 'Patrion Digital'],
@@ -34,6 +36,7 @@ const facts = {
     ['Prix', 'Gratuit avec publicités ; aucun achat intégré'],
     ['Langues', 'Français, anglais, japonais, espagnol, portugais (Brésil)'],
     ['Contenu', '62 recettes, 7 habitués, 18 décorations, 17 succès Game Center'],
+    ['Conçu avec', 'Unity et Tumbler, notre propre package', '/#/work/tumbler'],
   ],
   es: [
     ['Desarrollo', 'Patrion Digital'],
@@ -43,6 +46,7 @@ const facts = {
     ['Precio', 'Gratis con anuncios; sin compras dentro de la app'],
     ['Idiomas', 'Español, inglés, japonés, francés, portugués (Brasil)'],
     ['Contenido', '62 recetas, 7 clientes habituales, 18 decoraciones, 17 logros de Game Center'],
+    ['Hecho con', 'Unity y Tumbler, nuestro propio paquete', '/#/work/tumbler'],
   ],
   pt: [
     ['Desenvolvimento', 'Patrion Digital'],
@@ -52,6 +56,7 @@ const facts = {
     ['Preço', 'Grátis com anúncios; sem compras no app'],
     ['Idiomas', 'Português (Brasil), inglês, japonês, francês, espanhol'],
     ['Conteúdo', '62 receitas, 7 clientes fiéis, 18 decorações, 17 conquistas do Game Center'],
+    ['Feito com', 'Unity e Tumbler, nosso próprio pacote', '/#/work/tumbler'],
   ],
 };
 
