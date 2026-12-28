@@ -93,6 +93,7 @@ export const tools = [
     oneLiner: 'Juice for Unity; first feature a C# port of NumberFlow, rolling digits for TextMeshPro',
     version: 'v0.1.0',
     repo: repo('Tumbler'),
+    media: { thumb: '/tools/tumbler.webp', hero: '/tools/tumbler.webp' },
     public: false,
     features: [
       'Rolls each digit to its new value, like an odometer',
@@ -119,6 +120,7 @@ export const tools = [
       'Gamepad support beyond the Input System: Stadia as a real Gamepad with rumble, pad families for prompts, Rumble Gym',
     version: 'v0.2.2',
     repo: repo('Clutch'),
+    media: { thumb: '/tools/clutch.webp', hero: '/tools/clutch.webp' },
     public: false,
     features: [
       'Makes the Stadia controller a real Gamepad, with rumble',
@@ -138,6 +140,7 @@ export const tools = [
       'Agentic coding control panel in the Unity Editor: Claude Code sessions, GitHub issues/PRs, MCP scoping',
     version: 'v0.31.0',
     repo: repo('Gantry'),
+    media: { thumb: '/tools/gantry.webp', hero: '/tools/gantry.webp' },
     public: false,
     features: [
       'Runs Claude Code sessions inside the Unity Editor',
@@ -155,6 +158,7 @@ export const tools = [
     oneLiner: 'Neovim inside the Unity Editor as a real GUI client',
     version: 'v0.4.1',
     repo: repo('Mortise'),
+    media: { thumb: '/tools/mortise.webp', hero: '/tools/mortise.webp' },
     public: true,
     features: [
       'Draws a real Neovim inside a Unity Editor window',
@@ -173,6 +177,7 @@ export const tools = [
     oneLiner: 'Typed, reviewable world records: places as diffable JSON imported into assets',
     version: 'v0.2.0',
     repo: repo('Cairn'),
+    media: { thumb: '/tools/cairn.webp', hero: '/tools/cairn.webp' },
     public: false,
     features: [
       'Each place is a short JSON file you write by hand',

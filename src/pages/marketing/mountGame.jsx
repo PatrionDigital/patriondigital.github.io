@@ -8,12 +8,15 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../../index.css';
 import './marketing.css';
+import { PicturesContext } from '@/hooks/usePictureUrl';
 import GamePage from './GamePage.jsx';
 
-export function mountGame(game, Hero) {
+export function mountGame(game, Hero, pictures) {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
-      <GamePage game={game} hero={Hero} />
+      <PicturesContext value={pictures}>
+        <GamePage game={game} hero={Hero} />
+      </PicturesContext>
     </StrictMode>,
   );
 }

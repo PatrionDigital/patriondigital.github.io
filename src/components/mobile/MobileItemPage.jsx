@@ -5,6 +5,7 @@ import PlayButton from '@/components/PlayButton';
 import GameLinks from '@/components/GameLinks';
 import NoMedia from '@/components/NoMedia';
 import SourceCredit from '@/components/SourceCredit';
+import Picture from '@/components/Picture';
 import { hasText } from '@/lib/works';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
 import { EmployerTag } from './CreditTile';
@@ -30,7 +31,7 @@ function Hero({ work }) {
     );
   }
   // contain, as on desktop: keep an itch cover's own title in view.
-  return <img src={work.hero.src} alt="" className="block h-full w-full object-contain" />;
+  return <Picture src={work.hero.src} box={[360, 190]} contain alt="" className="block h-full w-full object-contain" />;
 }
 
 function WorkBody({ work, headingId, headingRef }) {
@@ -85,9 +86,10 @@ function WorkBody({ work, headingId, headingRef }) {
           className="-mx-4 flex flex-none snap-x snap-mandatory gap-2 overflow-x-auto px-4 pb-1"
         >
           {shots.map((src, i) => (
-            <img
+            <Picture
               key={`${src}-${i}`}
               src={src}
+              box={[0, 170]}
               alt={`${work.title} screenshot ${i + 1}`}
               loading="lazy"
               className="block h-[170px] w-auto max-w-[80%] flex-none snap-start rounded-[2px] bg-fill object-cover"

@@ -1,3 +1,4 @@
+import Picture from '@/components/Picture';
 import LoopVideo from './LoopVideo';
 import StoreLinks from './StoreLinks';
 
@@ -7,8 +8,9 @@ export default function LuckyLineHero({ game, copy, t, status }) {
       <div className="mk-wrap grid items-center gap-10 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:py-20">
         <div className="flex flex-col items-start gap-6">
           <h1 className="mk-ll-logo">
-            <img
+            <Picture
               src={game.logo.src}
+              sizes="min(100vw, 580px)"
               width={game.logo.width}
               height={game.logo.height}
               alt={game.title}

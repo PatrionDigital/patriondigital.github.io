@@ -5,6 +5,7 @@ import PlayButton from '@/components/PlayButton';
 import GameLinks from '@/components/GameLinks';
 import NoMedia from '@/components/NoMedia';
 import SourceCredit from '@/components/SourceCredit';
+import Picture from '@/components/Picture';
 import { hasText } from '@/lib/works';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
 
@@ -31,7 +32,7 @@ function Hero({ work }) {
   }
   // contain, not cover: an itch cover (315×250) carries the game's own title,
   // and cropping it to the wide hero cut that off. It letterboxes on fill.
-  return <img src={work.hero.src} alt="" className="block h-full w-full object-contain" />;
+  return <Picture src={work.hero.src} box={[760, 280]} contain alt="" className="block h-full w-full object-contain" />;
 }
 
 export default function ItemPage({ work, siblings, onBack, onOpen }) {
@@ -145,9 +146,10 @@ export default function ItemPage({ work, siblings, onBack, onOpen }) {
               <h3 className={SECTION_HEADING}>Screenshots</h3>
               <div className="grid grid-cols-5 gap-2">
                 {shots.map((src) => (
-                  <img
+                  <Picture
                     key={src}
                     src={src}
+                    box={[150, 120]}
                     alt={`${work.title} screenshot`}
                     loading="lazy"
                     className="block h-[120px] w-full rounded-[2px] bg-fill object-cover"

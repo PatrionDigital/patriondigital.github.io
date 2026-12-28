@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
+import { usePictureUrl } from '@/hooks/usePictureUrl';
 
 // A silent looping clip. It plays only while on screen, and not at all when
 // the visitor prefers reduced motion (they get the poster and the controls).
 export default function LoopVideo({ video, poster, label, className = '' }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
+  const pictureUrl = usePictureUrl();
 
   useEffect(() => {
     const el = ref.current;
@@ -25,7 +27,7 @@ export default function LoopVideo({ video, poster, label, className = '' }) {
     <video
       ref={ref}
       src={video}
-      poster={poster}
+      poster={pictureUrl(poster)}
       muted
       loop
       playsInline

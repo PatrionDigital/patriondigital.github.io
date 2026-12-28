@@ -7,6 +7,9 @@ import { LANGS } from '@/content/pages';
 import { chameleons } from '@/content/marketing/chameleons';
 import { luckyline } from '@/content/marketing/luckyline';
 import { riversidepotion } from '@/content/marketing/riversidepotion';
+import { chameleonsPictures } from '@/pictures/chameleons';
+import { luckylinePictures } from '@/pictures/luckyline';
+import { riversidepotionPictures } from '@/pictures/riversidepotion';
 import { marketingUi } from '@/content/marketing/ui';
 import GamePage from './GamePage';
 import LuckyLineHero from './LuckyLineHero';
@@ -15,9 +18,9 @@ import RiversidePotionHero from './RiversidePotionHero';
 
 const root = process.cwd();
 const pages = [
-  [luckyline, LuckyLineHero],
-  [chameleons, ChameleonsHero],
-  [riversidepotion, RiversidePotionHero],
+  [luckyline, LuckyLineHero, luckylinePictures],
+  [chameleons, ChameleonsHero, chameleonsPictures],
+  [riversidepotion, RiversidePotionHero, riversidepotionPictures],
 ];
 
 beforeEach(() => {
@@ -33,13 +36,13 @@ function localFiles(value, out = []) {
   return out;
 }
 
-describe.each(pages)('$slug', (game, Hero) => {
-  test('every image, video and download exists in public/', () => {
+describe.each(pages)('$slug', (game, Hero, pictures) => {
+  test('every picture has resized copies, and every video and download exists in public/', () => {
     const files = localFiles(game);
     expect(files.length).toBeGreaterThan(8);
     for (const { code } of LANGS) {
       for (const f of files.map((v) => v.replace('{lang}', code))) {
-        expect(existsSync(resolve(root, 'public' + f)), f).toBe(true);
+        expect(pictures[f] !== undefined || existsSync(resolve(root, 'public' + f)), f).toBe(true);
       }
     }
   });
