@@ -1,1 +1,0 @@
-import"./Footer-Ogdad00P.js";import"./ThemeProvider-DfD1ODdJ.js";import{a as e}from"./useLang-D_qGUXka.js";import{t}from"./mount-Cd9pkoQB.js";t(e);
