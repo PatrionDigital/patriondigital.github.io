@@ -82,6 +82,19 @@ test('PlayButton: stops waiting for api.js once unmounted', () => {
   }
 });
 
+test('PlayButton: a Steam game switches from wishlist to get it at launch', () => {
+  const steam = { kind: 'steam', href: 'https://store.example/g' };
+  const { rerender } = render(<PlayButton work={{ ...game, store: { ...steam, launchAt: '2999-01-01T00:00:00Z' } }} />);
+  expect(screen.getByRole('link', { name: 'Wishlist on Steam' })).toHaveAttribute('href', steam.href);
+  rerender(<PlayButton work={{ ...game, store: { ...steam, launchAt: '2000-01-01T00:00:00Z' } }} />);
+  expect(screen.getByRole('link', { name: 'Get it on Steam' })).toBeInTheDocument();
+});
+
+test('PlayButton: a coming-soon game is a disabled Coming soon', () => {
+  render(<PlayButton work={{ ...game, comingSoon: true }} />);
+  expect(screen.getByRole('button', { name: 'Coming soon' })).toBeDisabled();
+});
+
 test('PlayButton: private tool is a disabled Coming soon', () => {
   render(<PlayButton work={privateTool} />);
   expect(screen.getByRole('button', { name: /coming soon/i })).toBeDisabled();

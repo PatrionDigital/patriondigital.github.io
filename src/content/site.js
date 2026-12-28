@@ -9,13 +9,67 @@ export const games = [
   {
     slug: 'lucky-line',
     title: 'Lucky Line',
-    year: 2026,
+    pitch:
+      'Place dice, hit the lucky number, clear the line. Every three lines the number changes. 11 modes, with couch and online versus.',
+    long: [
+      'Lucky Line is a dice puzzle on a 3 by 3 board. Any full row, column or diagonal that adds up to the lucky number clears, but every three lines the number changes and the whole board is checked again.',
+      'The Steam version has 11 modes, including a daily challenge and three versus modes for one screen or online. The browser version is free on itch.io.',
+    ],
+    platforms: 'Windows & Mac',
+    price: 'Browser version free on itch.io',
+    released: 'January 6, 2027 on Steam',
+    page: '/luckyline/',
+    store: {
+      kind: 'steam',
+      href: 'https://store.steampowered.com/app/5845200/Lucky_Line/',
+      // Steam's usual release hour, 10:00 in Seattle.
+      launchAt: '2027-01-06T18:00:00Z',
+      soon: 'Jan 6 on Steam',
+    },
+    media: {
+      thumb: '/luckyline/thumb.jpg',
+      hero: '/luckyline/capsule.jpg',
+      shots: [
+        '/luckyline/shots/lucky-line-classic-chain-amber.webp',
+        '/luckyline/shots/lucky-line-odd-dice-d8.webp',
+        '/luckyline/shots/lucky-line-garbage-duel-send.webp',
+        '/luckyline/shots/lucky-line-hex.webp',
+        '/luckyline/shots/lucky-line-countdown-replicant.webp',
+      ],
+    },
     builtWith: ['clutch', 'tumbler'],
   },
   {
     slug: 'chameleons',
     title: 'Chameleons',
-    year: 2026,
+    pitch:
+      'Tap blocks to match the wall before it closes in. Five grids, chain multipliers, one rule.',
+    long: [
+      'Chameleons is a fast colour-matching game with one rule: make every block match the wall before it closes in. Chain matches to multiply your score, and clear a stage to win back a life.',
+      'Version 2.0 is rebuilt from scratch, with five grids from 3 x 3 to 7 x 7 and a shape for every colour.',
+    ],
+    platforms: 'iPhone & iPad',
+    price: 'Free with ads; one purchase removes them',
+    released: 'December 2026 on the App Store',
+    page: '/chameleons/',
+    store: {
+      kind: 'appstore',
+      href: 'https://apps.apple.com/app/chameleons/id830524470',
+      launchAt: '2026-12-13T00:00:00Z',
+    },
+  },
+  {
+    slug: 'riverside-potion',
+    title: 'Riverside Potion',
+    pitch:
+      'A cozy potion game. Read an order, mix the ingredients and serve the animals of the riverside.',
+    long: [
+      'Riverside Potion is a cozy potion game for iPhone. Read an order, mix the ingredients and serve the animals of the riverside.',
+      'It is coming soon to the App Store.',
+    ],
+    platforms: 'iPhone',
+    itch: false,
+    comingSoon: true,
   },
 ];
 
@@ -115,8 +169,9 @@ export const tools = [
 
 export const feedOrder = [
   'lucky-line',
-  'tumbler',
   'chameleons',
+  'riverside-potion',
+  'tumbler',
   'clutch',
   'gantry',
   'mortise',

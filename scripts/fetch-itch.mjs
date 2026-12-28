@@ -47,7 +47,7 @@ async function main() {
     /* no previous file */
   }
   const { data, failed } = await fetchAll(
-    games.map((g) => g.slug),
+    games.filter((g) => g.itch !== false).map((g) => g.slug),
     { previous },
   );
   writeFileSync(OUT_PATH, JSON.stringify({ ...previous, ...data }, null, 2) + '\n');

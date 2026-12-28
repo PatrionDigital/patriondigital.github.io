@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from 'react';
 import { motion } from 'framer-motion';
 import TypeTag from '@/components/TypeTag';
 import PlayButton from '@/components/PlayButton';
+import GameLinks from '@/components/GameLinks';
 import NoMedia from '@/components/NoMedia';
 import { hasText } from '@/lib/works';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
@@ -60,6 +61,9 @@ function WorkBody({ work, headingId, headingRef }) {
         <span className="text-[13px] text-muted">{work.meta}</span>
       </div>
       <PlayButton work={work} className="min-h-12" />
+      <div className="flex flex-wrap gap-2 empty:hidden">
+        <GameLinks work={work} />
+      </div>
       {paragraphs.map((text, i) => (
         <p key={i} className="m-0 text-[15px] leading-relaxed">
           {text}

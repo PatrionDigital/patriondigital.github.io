@@ -1,3 +1,5 @@
+import { isOut } from './launch.js';
+
 const ITCH_BASE = 'https://patriondigital.itch.io';
 
 export function hasText(value) {
@@ -8,6 +10,20 @@ export function hasText(value) {
 
 function linksOf(label, slugs, titleOf) {
   return { label, slugs, items: slugs.map((slug) => ({ slug, title: titleOf(slug) })) };
+}
+
+const STORE_NAMES = { steam: 'on Steam', appstore: 'on the App Store' };
+
+// "Game · Windows & Mac · Jan 6 on Steam", or the itch.io line for a game
+// that is only there.
+function gameMeta(game, price) {
+  if (game.comingSoon) return `Game · ${game.platforms} · coming soon`;
+  if (game.store) {
+    const { kind, launchAt, soon } = game.store;
+    const status = isOut(launchAt) || !soon ? STORE_NAMES[kind] : soon;
+    return `Game · ${game.platforms} · ${status}`;
+  }
+  return `Game · browser · ${price === '$0.00' ? 'free ' : price ? `${price} ` : ''}on itch.io`;
 }
 
 function buildGame(game, itch, titleOf) {
@@ -21,18 +37,23 @@ function buildGame(game, itch, titleOf) {
   const add = (label, value) => {
     if (hasText(value)) facts.push([label, value]);
   };
-  add('Price', price === '$0.00' ? 'Free' : price);
+  add('Price', game.price ?? (price === '$0.00' ? 'Free' : price));
+  add('Platforms', game.platforms);
   add('Engine', game.engine);
   add('Tags', tags.join(', '));
-  add('Released', game.year ? String(game.year) : '');
+  add('Release', game.released);
+  if (!game.released) add('Released', game.year ? String(game.year) : '');
   add('Built with', builtWith.map(titleOf).join(', '));
   return {
     slug: game.slug,
     kind: 'GAME',
     title: game.title ?? data.title ?? game.slug,
-    meta: `Game · browser · ${price === '$0.00' ? 'free ' : price ? `${price} ` : ''}on itch.io`,
+    meta: gameMeta(game, price),
     blurb: hasText(game.pitch) ? game.pitch : tags.slice(0, 3).join(' · '),
-    href: `${ITCH_BASE}/${game.slug}`,
+    href: game.itch === false ? null : `${ITCH_BASE}/${game.slug}`,
+    store: game.store ?? null,
+    page: game.page ?? null,
+    comingSoon: Boolean(game.comingSoon),
     links: linksOf('Built with', builtWith, titleOf),
     thumb: media.thumb ?? data.cover ?? null,
     hero: heroSrc ? { src: heroSrc, type: media.hero ? (media.heroType ?? 'image') : 'image' } : null,

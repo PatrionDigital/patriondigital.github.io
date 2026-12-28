@@ -62,8 +62,8 @@ test('selector appears above the bar only on Works and Credits', () => {
   renderLayout();
   const works = screen.getByRole('group', { name: 'Show games or tools' });
   expect(within(works).getAllByRole('button').map((b) => b.textContent)).toEqual([
-    'All7',
-    'Games2',
+    'All8',
+    'Games3',
     'Tools5',
   ]);
   expect(within(works).getByRole('button', { name: /All/ })).toHaveAttribute('aria-pressed', 'true');
@@ -85,30 +85,30 @@ test('selector appears above the bar only on Works and Credits', () => {
 
 test('carousel: next/prev loop and pager label updates', () => {
   renderLayout();
-  expect(screen.getByLabelText('1 of 7')).toBeInTheDocument();
+  expect(screen.getByLabelText('1 of 8')).toBeInTheDocument();
   expect(tileTitle()).toBe('Lucky Line');
-  for (let i = 0; i < 7; i += 1) next();
-  expect(screen.getByLabelText('1 of 7')).toBeInTheDocument();
+  for (let i = 0; i < 8; i += 1) next();
+  expect(screen.getByLabelText('1 of 8')).toBeInTheDocument();
   expect(tileTitle()).toBe('Lucky Line');
   prev();
-  expect(screen.getByLabelText('7 of 7')).toBeInTheDocument();
+  expect(screen.getByLabelText('8 of 8')).toBeInTheDocument();
   expect(tileTitle()).toBe('Cairn');
 });
 
 test('the pager status region announces the new position as text', () => {
   renderLayout();
   const status = screen.getByRole('status');
-  expect(within(status).getByText('1 of 7')).toBeInTheDocument();
+  expect(within(status).getByText('1 of 8')).toBeInTheDocument();
   next();
-  expect(within(status).getByText('2 of 7')).toBeInTheDocument();
-  expect(within(status).queryByText('1 of 7')).not.toBeInTheDocument();
+  expect(within(status).getByText('2 of 8')).toBeInTheDocument();
+  expect(within(status).queryByText('1 of 8')).not.toBeInTheDocument();
 });
 
 test('changing selector resets to the first tile', () => {
   renderLayout();
   next();
   next();
-  expect(screen.getByLabelText('3 of 7')).toBeInTheDocument();
+  expect(screen.getByLabelText('3 of 8')).toBeInTheDocument();
   const group = screen.getByRole('group', { name: 'Show games or tools' });
   fireEvent.click(within(group).getByRole('button', { name: /Tools/ }));
   expect(within(group).getByRole('button', { name: /Tools/ })).toHaveAttribute('aria-pressed', 'true');
@@ -116,7 +116,7 @@ test('changing selector resets to the first tile', () => {
   expect(tileTitle()).toBe('Tumbler');
   next();
   fireEvent.click(within(group).getByRole('button', { name: /Games/ }));
-  expect(screen.getByLabelText('1 of 2')).toBeInTheDocument();
+  expect(screen.getByLabelText('1 of 3')).toBeInTheDocument();
   expect(tileTitle()).toBe('Lucky Line');
 });
 
@@ -125,13 +125,12 @@ test('ArrowRight on focused carousel advances', () => {
   const region = screen.getByRole('region', { name: 'Works' });
   region.focus();
   fireEvent.keyDown(region, { key: 'ArrowRight' });
-  expect(screen.getByLabelText('2 of 7')).toBeInTheDocument();
-  expect(tileTitle()).toBe('Tumbler');
+  expect(screen.getByLabelText('2 of 8')).toBeInTheDocument();
+  expect(tileTitle()).toBe('Chameleons');
 });
 
 test('Open → shows the item page; back returns to the same tile', () => {
   renderLayout();
-  next();
   next();
   expect(tileTitle()).toBe('Chameleons');
   fireEvent.click(screen.getByRole('button', { name: 'Open →' }));
@@ -140,7 +139,9 @@ test('Open → shows the item page; back returns to the same tile', () => {
   expect(within(page).getByRole('heading', { level: 2, name: 'Chameleons' })).toHaveFocus();
   expect(within(page).getByText('GAME')).toBeInTheDocument();
   expect(within(page).getByRole('link', { name: 'Play free on itch.io' })).toBeInTheDocument();
-  expect(within(page).getByText('Released')).toBeInTheDocument();
+  expect(within(page).getByRole('link', { name: 'Get it on the App Store' })).toBeInTheDocument();
+  expect(within(page).getByRole('link', { name: 'Game page and press kit' })).toHaveAttribute('href', '/chameleons/');
+  expect(within(page).getByText('Release')).toBeInTheDocument();
   const strip = within(page).getByRole('group', { name: 'Chameleons screenshots' });
   expect(within(strip).getAllByRole('img')).toHaveLength(5);
   // header and bottom bar stay; the selector goes
@@ -150,7 +151,7 @@ test('Open → shows the item page; back returns to the same tile', () => {
 
   fireEvent.click(within(page).getByRole('button', { name: '← Works' }));
   expect(screen.queryByRole('region', { name: 'Chameleons' })).not.toBeInTheDocument();
-  expect(screen.getByLabelText('3 of 7')).toBeInTheDocument();
+  expect(screen.getByLabelText('2 of 8')).toBeInTheDocument();
   expect(tileTitle()).toBe('Chameleons');
   expect(screen.getByRole('region', { name: 'Works' })).toHaveFocus();
   expect(screen.getByRole('group', { name: 'Show games or tools' })).toBeInTheDocument();
@@ -164,7 +165,7 @@ test('tapping the media opens the item page too', () => {
 
 test('tool item page lists features and copy when present', () => {
   renderLayout();
-  next();
+  for (let i = 0; i < 3; i += 1) next();
   fireEvent.click(screen.getByRole('button', { name: 'Open →' }));
   const page = screen.getByRole('region', { name: 'Tumbler' });
   expect(within(page).getByText('TOOL')).toBeInTheDocument();
@@ -236,7 +237,7 @@ test('switching section closes an open item page', () => {
   fireEvent.click(tab('Credits'));
   expect(screen.queryByRole('region', { name: 'Lucky Line' })).not.toBeInTheDocument();
   fireEvent.click(tab('Works'));
-  expect(screen.getByLabelText('1 of 7')).toBeInTheDocument();
+  expect(screen.getByLabelText('1 of 8')).toBeInTheDocument();
 });
 
 test('Contact lists handles explicitly', () => {
