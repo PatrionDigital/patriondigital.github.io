@@ -1,6 +1,7 @@
 import TypeTag from '@/components/TypeTag';
 import PlayButton from '@/components/PlayButton';
 import NoMedia from '@/components/NoMedia';
+import Picture from '@/components/Picture';
 import { hasText } from '@/lib/works';
 
 // A compact card in the desktop works list: thumbnail on the left, then the
@@ -42,7 +43,7 @@ export default function WorkCard({ work, height, compact = false, titleOf, detai
     >
       <div className="w-[150px] flex-none self-stretch overflow-hidden rounded-[2px] bg-fill min-[1120px]:w-[200px]">
         {work.thumb ? (
-          <img src={work.thumb} alt="" loading="lazy" className="block h-full w-full object-cover" />
+          <Picture src={work.thumb} box={[200, 145]} alt="" loading="lazy" className="block h-full w-full object-cover" />
         ) : (
           <NoMedia work={work} variant="thumb" />
         )}
