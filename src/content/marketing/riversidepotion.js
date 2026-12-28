@@ -223,7 +223,7 @@ export const riversidepotion = {
   launchAt: site.store?.launchAt ?? null,
   devices: 'iphone',
   header: { src: `${base}/header.webp`, width: 1920, height: 823 },
-  trailer: { video: `${base}/trailer.mp4`, poster: `${base}/trailer-poster.jpg` },
+  trailer: { video: `${base}/trailer.mp4`, poster: `${base}/trailer-poster.jpg`, youtube: 'https://youtu.be/XjB9UOV7iAg' },
   media: [
     { trailer: `${base}/preview.mp4`, poster: `${base}/preview-poster.jpg` },
     { image: shot('4-recipes') },
