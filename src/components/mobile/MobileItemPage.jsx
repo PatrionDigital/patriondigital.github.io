@@ -60,7 +60,7 @@ function WorkBody({ work, headingId, headingRef }) {
         </h2>
         <span className="text-[13px] text-muted">{work.meta}</span>
       </div>
-      <PlayButton work={work} className="min-h-12" />
+      <PlayButton work={work} className="min-h-12 flex-none" />
       <div className="flex flex-wrap gap-2 empty:hidden">
         <GameLinks work={work} />
       </div>

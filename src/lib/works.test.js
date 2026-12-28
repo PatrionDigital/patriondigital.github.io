@@ -156,7 +156,7 @@ test('real content: no bracket placeholders anywhere', () => {
 test('real content: every feedOrder slug exists', () => {
   const slugs = [...site.games, ...site.tools].map((x) => x.slug);
   expect(site.feedOrder.every((s) => slugs.includes(s))).toBe(true);
-  expect(site.tools.every((t) => t.public === false)).toBe(true);
+  expect(site.tools.filter((t) => t.public).map((t) => t.slug)).toEqual(['mortise']);
 });
 
 describe('game meta price wording', () => {
