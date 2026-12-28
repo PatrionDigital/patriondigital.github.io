@@ -9,7 +9,14 @@ import { useLang } from '../useLang';
 import LoopVideo from './LoopVideo';
 import PressKit from './PressKit';
 import StoreLinks from './StoreLinks';
-import { formatDate } from './text';
+import { formatDate, inLang } from './text';
+
+function statusOf({ store, launchAt, devices }, t, date) {
+  const out = isOut(launchAt);
+  if (store.kind === 'steam') return out ? t.outSteam : t.comingSteam(date);
+  if (!store.href || !out) return t.comingAppStore;
+  return devices === 'iphone' ? t.outIphone : t.outAppStore;
+}
 
 function Block({ block, media, index }) {
   const { heading, text, items, after } = block;
@@ -62,12 +69,12 @@ export default function GamePage({ game, hero }) {
   const t = marketingUi[lang];
   const copy = game.copy[lang];
   const tag = LANGS.find((l) => l.code === lang)?.tag ?? lang;
-  const date = formatDate(game.launchAt, tag);
+  const date = game.launchAt ? formatDate(game.launchAt, tag) : '';
   const facts = game.facts[lang].map(([k, v]) => [k, v.replace('{date}', date)]);
-  const out = isOut(game.launchAt);
-  const status = game.store.kind === 'steam' ? (out ? t.outSteam : t.comingSteam(date)) : t.outAppStore;
+  const status = statusOf(game, t, date);
   // The hero already shows Lucky Line's first clip.
-  const media = game.media.map((m, i) => (i === 0 && m.video ? null : m));
+  const media = game.media.map((m, i) => (i === 0 && m.video ? null : inLang(m, lang)));
+  const shots = game.shots.map((src) => inLang(src, lang));
 
   useEffect(() => {
     document.documentElement.lang = tag;
@@ -96,7 +103,7 @@ export default function GamePage({ game, hero }) {
           <Block key={block.heading} block={block} media={media[i]} index={i} />
         ))}
         {game.trailer && (
-          <section className="mk-wrap py-14 lg:py-20">
+          <section id="trailer" className="mk-wrap py-14 lg:py-20">
             <h2 className="mk-h2 mb-6">{t.trailer}</h2>
             <video
               src={game.trailer.video}
@@ -112,7 +119,7 @@ export default function GamePage({ game, hero }) {
         <section className="py-14 lg:py-20">
           <h2 className="mk-wrap mk-h2 mb-6">{t.screenshots}</h2>
           <div className={`mk-shots ${game.portraitShots ? 'mk-shots-tall' : ''}`} role="group" aria-label={t.screenshots}>
-            {game.shots.map((src, i) => (
+            {shots.map((src, i) => (
               <a key={src} href={src} aria-label={t.openShot(i + 1)}>
                 <img src={src} alt="" loading="lazy" />
               </a>

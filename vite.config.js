@@ -17,6 +17,7 @@ export default defineConfig({
         privacy: path.resolve(__dirname, "privacy/index.html"),
         luckyline: path.resolve(__dirname, "luckyline/index.html"),
         chameleons: path.resolve(__dirname, "chameleons/index.html"),
+        riversidepotion: path.resolve(__dirname, "riversidepotion/index.html"),
       },
       /* eslint-enable no-undef */
     },
