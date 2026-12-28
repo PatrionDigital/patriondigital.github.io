@@ -4,6 +4,7 @@ import TypeTag from '@/components/TypeTag';
 import PlayButton from '@/components/PlayButton';
 import GameLinks from '@/components/GameLinks';
 import NoMedia from '@/components/NoMedia';
+import SourceCredit from '@/components/SourceCredit';
 import { hasText } from '@/lib/works';
 import { useReducedMotion } from '@/hooks/useMediaQuery';
 import { EmployerTag } from './CreditTile';
@@ -76,6 +77,7 @@ function WorkBody({ work, headingId, headingRef }) {
           ))}
         </ul>
       )}
+      <SourceCredit parts={work.credit} />
       {shots.length > 0 && (
         <div
           aria-label={`${work.title} screenshots`}

@@ -91,6 +91,7 @@ function buildTool(tool, titleOf) {
     facts,
     features: tool.features ?? [],
     long: tool.long ?? [],
+    credit: tool.credit ?? null,
     isPublic: Boolean(tool.public),
     installUrl,
   };
