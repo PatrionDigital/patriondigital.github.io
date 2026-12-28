@@ -2,31 +2,47 @@ import { describe, expect, test } from 'vitest';
 import {
   SCROLL_PAD_BOTTOM,
   SHEET_GAP,
-  cardsPerPage,
   clampPage,
+  fitCards,
   pageAt,
   paginate,
   stackLayout,
   stackStyle,
 } from './paging';
 
-describe('cardsPerPage', () => {
-  test('fits 3 cards in the 800px-window panel height', () => {
-    expect(cardsPerPage(640)).toBe(3);
+describe('fitCards', () => {
+  test('fits 3 full-size cards in the 800px-window panel height', () => {
+    expect(fitCards(8, 640)).toEqual({ perPage: 3, compact: false, cardH: 176, gap: 12, pad: 12 });
+  });
+
+  test('shrinks the cards to fit a third in a shorter panel', () => {
+    // (562 - 28 - 8 - 3 - 16 - 2 * 8) / 3 = 163.7
+    expect(fitCards(8, 562)).toEqual({ perPage: 3, compact: true, cardH: 163, gap: 8, pad: 8 });
+    expect(fitCards(8, 502)).toMatchObject({ perPage: 3, compact: true, cardH: 143 });
+  });
+
+  test('shows 2 full-size cards when a third would be too small', () => {
+    expect(fitCards(8, 490)).toMatchObject({ perPage: 2, compact: false, cardH: 176 });
   });
 
   test('never returns 0', () => {
-    expect(cardsPerPage(200)).toBe(1);
-    expect(cardsPerPage(0)).toBe(1);
+    expect(fitCards(8, 200).perPage).toBe(1);
+    expect(fitCards(8, 0).perPage).toBe(1);
+    expect(fitCards(0, 640).perPage).toBe(1);
   });
 
-  test('fits more cards in a taller panel', () => {
-    // (940 - 42 - 8 - 24 + 12) / 188 = 4.67
-    expect(cardsPerPage(940)).toBe(4);
+  test('fits more cards in a taller panel, at full size', () => {
+    expect(fitCards(8, 940)).toMatchObject({ perPage: 4, compact: false });
   });
 
-  test('accepts overrides', () => {
-    expect(cardsPerPage(640, { cardH: 100 })).toBe(5);
+  test('the cards fit inside every sheet', () => {
+    for (let panelH = 340; panelH <= 1400; panelH += 7) {
+      for (let count = 1; count <= 12; count++) {
+        const l = stackLayout(count, panelH);
+        const used = l.perPage * l.cardH + (l.perPage - 1) * l.gap + 2 * l.pad + 3;
+        expect(used, `panelH ${panelH}, ${count} items`).toBeLessThanOrEqual(Math.min(...l.heights));
+      }
+    }
   });
 });
 

@@ -232,8 +232,9 @@ test('resize that drops cards per page clamps the page', () => {
 test('falls back to a 560px panel when unmeasured', () => {
   delete window.ResizeObserver;
   render(<Harness />);
-  // (560 - 42 - 8 - 24 + 12) / 188 = 2.6 → 2 per page
-  expect(screen.getByText('Page 1 of 4')).toBeInTheDocument();
+  // three compact cards per page: (560 - 28 - 8 - 3 - 16 - 2 × 8) / 3 = 163
+  expect(screen.getByText('Page 1 of 3')).toBeInTheDocument();
+  expect(card('lucky-line').style.height).toBe('163px');
 });
 
 test('a covered page shrinks to 0.94 from the top', async () => {

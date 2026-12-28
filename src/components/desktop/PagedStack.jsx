@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { SCROLL_PAD_BOTTOM, STACK_DEFAULTS, SHEET_GAP, stackStyle } from '@/lib/paging';
+import { SCROLL_PAD_BOTTOM, SHEET_GAP, stackStyle } from '@/lib/paging';
 
 const MotionSection = motion.section;
 
@@ -23,7 +23,7 @@ function Sheet({ index, pageCount, layout, scrollY, reducedMotion, onFocusPage, 
     <MotionSection
       aria-label={`Page ${index + 1} of ${pageCount}`}
       onFocusCapture={() => onFocusPage(index)}
-      className="box-border flex flex-none flex-col gap-3 rounded-[4px] bg-sheet"
+      className="box-border flex flex-none flex-col rounded-[4px] bg-sheet"
       style={{
         position: 'sticky',
         top,
@@ -32,7 +32,8 @@ function Sheet({ index, pageCount, layout, scrollY, reducedMotion, onFocusPage, 
         scale,
         transformOrigin: 'top center',
         border: '1.5px solid var(--c-line)',
-        padding: STACK_DEFAULTS.pad,
+        gap: layout.gap,
+        padding: layout.pad,
         boxShadow: '0 -8px 20px rgba(20, 24, 31, 0.10)',
         marginBottom: isLast ? 0 : SHEET_GAP,
       }}
