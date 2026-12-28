@@ -51,8 +51,8 @@ test('game: hero image, screenshots strip has 4 images', () => {
   const work = bySlug('alpha');
   const hero = document.querySelector(`[data-part="hero"] img`);
   expect(hero).toHaveAttribute('src', work.hero.src);
-  // the whole image shows (itch covers carry the game's own title), letterboxed on fill
-  expect(hero).toHaveClass('object-contain');
+  // the whole image shows (itch covers carry the game's own title), at its own shape
+  expect(hero).toHaveClass('h-auto', 'w-auto');
   expect(hero).not.toHaveClass('object-cover');
   const shots = screen.getByRole('heading', { name: 'Screenshots' }).parentElement;
   expect(within(shots).getAllByRole('img')).toHaveLength(4);
