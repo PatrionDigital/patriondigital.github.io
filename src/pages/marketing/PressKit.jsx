@@ -39,11 +39,12 @@ export default function PressKit({ game, copy, facts, t }) {
   const links = [
     [game.store.kind === 'steam' ? 'Steam' : 'App Store', game.store.href],
     ['itch.io', game.itch],
+    [`${t.trailer} (YouTube)`, game.trailer?.youtube],
     ...contact.groups
       .flatMap((g) => g.items)
       .filter((i) => ['x', 'bluesky', 'youtube'].includes(i.key))
       .map((i) => [i.label, i.href]),
-  ];
+  ].filter(([, href]) => href);
 
   return (
     <section id="press" className="mk-press">

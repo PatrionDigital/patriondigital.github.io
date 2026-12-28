@@ -65,9 +65,19 @@ export const games = [
       'A cozy potion game. Read an order, mix the ingredients and serve the animals of the riverside.',
     long: [
       'Riverside Potion is a cozy potion game for iPhone. Read an order, mix the ingredients and serve the animals of the riverside.',
-      'It is coming soon to the App Store.',
+      'Find 62 recipes, meet seven regulars and decorate the stand your way. There is no countdown and no way to lose. It is coming soon to the App Store.',
     ],
     platforms: 'iPhone',
+    price: 'Free with ads; no in-app purchases',
+    released: 'Coming soon to the App Store',
+    page: '/riversidepotion/',
+    media: {
+      thumb: '/riversidepotion/thumb.jpg',
+      hero: '/riversidepotion/key-art.jpg',
+      shots: ['1-counter', '2-result', '3-regulars', '4-recipes', '6-stand', '7-medal'].map(
+        (name) => `/riversidepotion/shots/en-${name}.webp`,
+      ),
+    },
     itch: false,
     comingSoon: true,
   },

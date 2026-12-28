@@ -42,9 +42,11 @@ A game sold elsewhere can also have:
 
 ### Marketing pages
 
-`/luckyline/` and `/chameleons/` are one-page sites with links, video, screenshots and a press kit, in the same five languages as `/support` and `/privacy`. Copy, facts and downloads are in `src/content/marketing/<game>.js`, shared labels in `ui.js` next to it, and the files in `public/<game>/`. The page itself is `src/pages/marketing/GamePage.jsx`; each game has its own hero and colours. A new one also needs `<game>/index.html`, `src/pages/<game>.jsx` and an entry in `vite.config.js`.
+`/luckyline/`, `/chameleons/` and `/riversidepotion/` are one-page sites with links, video, screenshots and a press kit, in the same five languages as `/support` and `/privacy`. Copy, facts and downloads are in `src/content/marketing/<game>.js`, shared labels in `ui.js` next to it, and the files in `public/<game>/`. The page itself is `src/pages/marketing/GamePage.jsx`; each game has its own hero and colours. A new one also needs `<game>/index.html`, `src/pages/<game>.jsx` and an entry in `vite.config.js`.
 
 The Lucky Line trailer and key art here are copies with the January 6, 2027 date. The originals in the game's repo say December '26.
+
+When Riverside Potion is out: in `site.js` replace `comingSoon: true` with a `store` entry and update `released`, change the `Release` fact in `riversidepotion.js`, and swap the trailer, whose end card says "Coming soon", for the final one.
 
 ### Add a tool
 

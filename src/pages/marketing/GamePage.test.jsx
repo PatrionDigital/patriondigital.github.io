@@ -6,15 +6,18 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { LANGS } from '@/content/pages';
 import { chameleons } from '@/content/marketing/chameleons';
 import { luckyline } from '@/content/marketing/luckyline';
+import { riversidepotion } from '@/content/marketing/riversidepotion';
 import { marketingUi } from '@/content/marketing/ui';
 import GamePage from './GamePage';
 import LuckyLineHero from './LuckyLineHero';
 import ChameleonsHero from './ChameleonsHero';
+import RiversidePotionHero from './RiversidePotionHero';
 
 const root = process.cwd();
 const pages = [
   [luckyline, LuckyLineHero],
   [chameleons, ChameleonsHero],
+  [riversidepotion, RiversidePotionHero],
 ];
 
 beforeEach(() => {
@@ -25,7 +28,7 @@ afterEach(() => vi.useRealTimers());
 
 function localFiles(value, out = []) {
   if (typeof value === 'string') {
-    if (/^\/(luckyline|chameleons)\/.+/.test(value)) out.push(value);
+    if (/^\/(luckyline|chameleons|riversidepotion)\/.+/.test(value)) out.push(value);
   } else if (value && typeof value === 'object') Object.values(value).forEach((v) => localFiles(v, out));
   return out;
 }
@@ -34,7 +37,11 @@ describe.each(pages)('$slug', (game, Hero) => {
   test('every image, video and download exists in public/', () => {
     const files = localFiles(game);
     expect(files.length).toBeGreaterThan(8);
-    for (const f of files) expect(existsSync(resolve(root, 'public' + f)), f).toBe(true);
+    for (const { code } of LANGS) {
+      for (const f of files.map((v) => v.replace('{lang}', code))) {
+        expect(existsSync(resolve(root, 'public' + f)), f).toBe(true);
+      }
+    }
   });
 
   test('every language has the same blocks, items and facts as English', () => {
@@ -46,13 +53,13 @@ describe.each(pages)('$slug', (game, Hero) => {
     for (const { code } of LANGS) expect(shape(code), code).toEqual(shape('en'));
   });
 
-  test('renders in every language with the store link', () => {
+  test('renders in every language with its main button', () => {
     for (const { code } of LANGS) {
       window.history.replaceState(null, '', `/?lang=${code}`);
       const { unmount } = render(<GamePage game={game} hero={Hero} />);
       expect(screen.getByRole('heading', { level: 1, name: game.title })).toBeInTheDocument();
-      expect(document.querySelector('main').textContent).not.toMatch(/undefined|\{date\}/);
-      expect(document.querySelector(`a[href="${game.store.href}"]`)).not.toBeNull();
+      expect(document.querySelector('main').textContent).not.toMatch(/undefined|1970|\{\w+\}/);
+      expect(document.querySelector(`main a[href="${game.store.href ?? '#trailer'}"]`)).not.toBeNull();
       unmount();
     }
   });
@@ -75,6 +82,18 @@ test('Lucky Line goes from wishlist to out now when it launches', () => {
   render(<GamePage game={luckyline} hero={LuckyLineHero} />);
   expect(screen.getAllByText('Out now on Steam')).toHaveLength(2);
   expect(screen.queryByText(/Wishlist/)).toBeNull();
+});
+
+test('Riverside Potion is coming soon until it has a store link', () => {
+  const { unmount } = render(<GamePage game={riversidepotion} hero={RiversidePotionHero} />);
+  expect(screen.getAllByText('Coming soon to the App Store for iPhone')).toHaveLength(2);
+  expect(screen.queryByRole('link', { name: /Download on the App Store|browser/ })).toBeNull();
+  expect(document.querySelector('.mk-shots img').getAttribute('src')).toContain('/en-');
+  unmount();
+  const out = { ...riversidepotion, store: { kind: 'appstore', href: 'https://apps.example/rp' } };
+  render(<GamePage game={out} hero={RiversidePotionHero} />);
+  expect(screen.getAllByText('Out now for iPhone')).toHaveLength(2);
+  expect(screen.getAllByRole('link', { name: 'Download on the App Store' })).toHaveLength(2);
 });
 
 test('the language menu changes the page', () => {

@@ -42,6 +42,23 @@
   --sb-accent: var(--c-primary);
 }
 
+.mk-riversidepotion {
+  --c-ground: #fdf4df;
+  --c-surface: #fffaf0;
+  --c-ink: #40241a;
+  --c-body2: #66463a;
+  --c-muted: #80604f;
+  --c-line: #e6cfa6;
+  --c-lineStrong: #b98a56;
+  --c-footer: #f7e6c4;
+  --c-primary: #17706d;
+  --c-onPrimary: #ffffff;
+  --sb-ink: var(--c-ink);
+  --sb-surface: var(--c-surface);
+  --sb-lineStrong: var(--c-lineStrong);
+  --sb-accent: var(--c-primary);
+}
+
 .mk-wrap {
   box-sizing: border-box;
   width: 100%;
@@ -204,6 +221,12 @@
   aspect-ratio: 1320 / 2868;
 }
 
+/* Break Japanese between phrases, not inside a word, where supported. */
+html[lang='ja'] .mk-h2,
+html[lang='ja'] .mk-rp-hero p {
+  word-break: auto-phrase;
+}
+
 /* Lucky Line: the game's dot-matrix face for headings in Latin script. */
 .mk-luckyline .mk-h2 {
   color: var(--c-primary);
@@ -351,4 +374,50 @@ html:is([lang='en'], [lang='fr'], [lang^='es'], [lang^='pt']) .mk-luckyline .mk-
   .mk-ch-block {
     animation: none;
   }
+}
+
+/* Riverside Potion: daylight, the game's paper and wood, and its lettering
+   for headings in Latin script. */
+html:is([lang='en'], [lang='fr'], [lang^='es'], [lang^='pt']) .mk-riversidepotion .mk-h2,
+.mk-rp-title {
+  font-family: 'Grandstander', var(--font-sans);
+  font-weight: 700;
+}
+.mk-riversidepotion .mk-block p {
+  max-width: 34em;
+}
+.mk-riversidepotion .mk-block:nth-of-type(odd) {
+  background: var(--c-surface);
+}
+.mk-riversidepotion .mk-phone {
+  border-color: #6b3f28;
+}
+.mk-riversidepotion .mk-btn {
+  border-radius: 12px;
+}
+.mk-rp-hero {
+  border-bottom: 1px solid var(--c-line);
+}
+.mk-rp-art {
+  position: relative;
+  height: clamp(340px, 43vw, 620px);
+  overflow: hidden;
+}
+.mk-rp-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mk-rp-title {
+  position: absolute;
+  inset: auto 0 4%;
+  margin: 0;
+  padding-inline: 16px;
+  color: #fff6e0;
+  font-size: clamp(46px, 9vw, 124px);
+  line-height: 0.95;
+  text-align: center;
+  -webkit-text-stroke: 0.16em #5a2e1c;
+  paint-order: stroke fill;
 }
