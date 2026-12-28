@@ -80,6 +80,7 @@ export const games = [
     },
     itch: false,
     comingSoon: true,
+    builtWith: ['tumbler'],
   },
 ];
 
@@ -99,7 +100,7 @@ export const tools = [
       'Formats decimals, grouping, signs, prefixes and suffixes',
       'One switch turns every roll off for reduced motion',
     ],
-    usedIn: ['lucky-line'],
+    usedIn: ['lucky-line', 'riverside-potion'],
     long: [
       'Tumbler is a small set of juice features for Unity, starting with NumberFlow: a TextMeshPro number that rolls its digits to a new value instead of jumping. It is for developers who want scores, timers and prices to feel alive without hand-animating text. It is a C# port of an idea from the web, built to stay cheap enough to use on dozens of numbers at once.',
     ],

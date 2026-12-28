@@ -88,6 +88,7 @@ test('Riverside Potion is coming soon until it has a store link', () => {
   const { unmount } = render(<GamePage game={riversidepotion} hero={RiversidePotionHero} />);
   expect(screen.getAllByText('Coming soon to the App Store for iPhone')).toHaveLength(2);
   expect(screen.queryByRole('link', { name: /Download on the App Store|browser/ })).toBeNull();
+  expect(screen.getByRole('link', { name: /Tumbler/ })).toHaveAttribute('href', '/#/work/tumbler');
   expect(document.querySelector('.mk-shots img').getAttribute('src')).toContain('/en-');
   unmount();
   const out = { ...riversidepotion, store: { kind: 'appstore', href: 'https://apps.example/rp' } };
